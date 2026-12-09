@@ -2,7 +2,7 @@
 <title>Module 2 · Foundational Concepts | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
 <a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
 <main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details open><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html" aria-current="page">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 2 · Foundational Concepts</h1>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Architects-Guide-to-Agents.png" width="900" alt="Four reasoning approaches, tool descriptions, diagnostic traces and production trade-offs." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Architects-Guide-to-Agents.png" width="900" alt="Four reasoning approaches, tool descriptions, diagnostic traces and production trade-offs." loading="lazy"></p>
 <p>The poster shows four approaches to the same design choice. Its dollar signs suggest how much work each approach can take. The best fit depends on the task.</p>
 <details>
 <summary>Read the illustrated guide as text</summary>
@@ -35,7 +35,7 @@ These frameworks address:</p>
 <p>The four reasoning paradigms address different needs. Chain-of-Thought produces intermediate reasoning steps. ReAct combines reasoning with actions and their results. Tree of Thoughts explores alternative reasoning paths, while LATS combines tree search with actions and feedback. Compare these features with the task’s needs; the more complex approach is not always the better fit.</p>
 <p><strong>Paradigm 1: Chain-of-Thought Prompting (Wei et al., 2022)</strong></p>
 <p>Wei et al. (2022) studied Chain-of-Thought prompting: showing models examples with intermediate reasoning steps before the answer. They found substantial gains on complex tasks involving arithmetic, commonsense reasoning and symbolic manipulation. In their arithmetic experiments, the largest gains generally appeared in larger models. Some smaller models also improved on particular tasks. The authors described this pattern as an emergent capability. Their results do not establish one size threshold for every model or task. Test whether the approach improves the answers you need.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Chain-of-Thought.png" width="800" alt="Chain-of-Thought prompting, worked examples, strengths and limits." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Chain-of-Thought.png" width="800" alt="Chain-of-Thought prompting, worked examples, strengths and limits." loading="lazy"></p>
 <details>
 <summary>Read the Chain-of-Thought figure as text</summary>
 
@@ -71,7 +71,7 @@ These frameworks address:</p>
 </details>
 <p><strong>Paradigm 2: ReAct - Synergizing Reasoning and Acting (Yao et al., 2022)</strong></p>
 <p>CoT prompting asks the model to work through intermediate steps using its learned knowledge and the information supplied in the prompt. By itself, it does not run tools. ReAct (Yao et al., 2022) adds a loop: the model reasons about what to do (Thought), requests an action (Action), and receives the result from the tool or environment (Observation). That result informs the next step.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/ReAct-Phase.png" width="800" alt="Thought, Act and Observe in a classic ReAct trace." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/ReAct-Phase.png" width="800" alt="Thought, Act and Observe in a classic ReAct trace." loading="lazy"></p>
 <details>
 <summary>Read the three phases as text</summary>
 
@@ -115,7 +115,7 @@ Exploring and evaluating several branches usually requires more model work than 
 LATS can be useful for difficult tasks that benefit from exploring alternative reasoning and action paths. Exploring more branches can add model calls, state-management work and evaluation steps. Before using LATS in production, compare its answer quality, cost and response time with a simpler approach on representative tasks.</p>
 <p><strong>The Four-Paradigm Comparison Attributes</strong></p>
 <p>Use the seven attributes in this figure to compare architectures for a particular task:</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Four-Paradigm-Comparison-Attrbutes.png" width="800" alt="Seven attributes for comparing CoT, ReAct, ToT and LATS." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Four-Paradigm-Comparison-Attrbutes.png" width="800" alt="Seven attributes for comparing CoT, ReAct, ToT and LATS." loading="lazy"></p>
 <p>Read the ratings as rough guides. For example, a tool result can help a ReAct agent check a claim, but the agent can still misread the result.</p>
 <details>
 <summary>Read the seven-attribute comparison as a table</summary>
@@ -230,7 +230,7 @@ ICLR 2023.
 <p>Call the model -> run any requested tools -> return their results to the model -> repeat or finish.</p>
 <p>In a typical tool-calling run, the loop finishes when the model returns a final response without requesting another tool. The written Thought and Action labels in classic ReAct examples need not appear in this trace.</p>
 <p>LangGraph manages the agent’s state, the loop and tool dispatch. With the appropriate setup, it supports checkpointing (saving state so a run can resume), streaming (showing output as it arrives) and multi-agent orchestration (coordinating agents).</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/create_agent_Architecture.png" width="800" alt="Five parts of a tool-calling agent built with create_agent." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/create_agent_Architecture.png" width="800" alt="Five parts of a tool-calling agent built with create_agent." loading="lazy"></p>
 <details>
 <summary>Read the architecture figure as text</summary>
 
@@ -324,7 +324,7 @@ Reference</a>.</p>
 <p>To investigate after a run ends, keep a record that connects its model outputs, tool calls, arguments, results and errors. Console output can disappear when a session ends. Limit access to the records and protect sensitive values.</p>
 <h4 id="patterns-of-reasoning-trace-failure">Patterns of reasoning trace failure</h4>
 <p>Use the figure to locate a possible failure. Several failures can occur in one trace, and different causes can produce the same symptom. Check the messages before choosing a fix.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Reasoning-Trace-Failures.png" width="800" alt="Five reasoning trace failures, with symptoms and possible fixes. A text version follows." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Reasoning-Trace-Failures.png" width="800" alt="Five reasoning trace failures, with symptoms and possible fixes. A text version follows." loading="lazy"></p>
 <details>
 <summary>Read the five failure patterns as text</summary>
 
@@ -383,7 +383,7 @@ Reference</a>.</p>
 <li><strong>Output format constraints</strong> specify the structure of the answer.</li>
 </ul>
 <p>You can configure each dimension separately. They interact when the agent runs. For example, the system instructions and the tool description can both influence whether the model requests a search.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Agent-Prompt-Architecture.png" width="800" alt="Four ways to shape an agent’s behavior, from its instructions to its output format." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Agent-Prompt-Architecture.png" width="800" alt="Four ways to shape an agent’s behavior, from its instructions to its output format." loading="lazy"></p>
 <p>The figure combines examples from different agent designs. In the lab, you pass tools to <code>create_agent</code> separately from the system instructions.</p>
 <details>
 <summary>Read the four prompt dimensions as text</summary>
@@ -442,7 +442,7 @@ Compare how changing the tool description affects tool selection.</p>
 <li>Safety / regulatory risk</li>
 </ol>
 <p>The diagram offers another perspective on putting an architecture into production. It includes scalability and organizational integration. Use the six criteria above when writing your assignment.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Six-Dimensions-Trade-Off_Assessment.png" alt="Production trade-offs: latency, cost per inference, reliability and error rate, scalability, interpretability and explainability, and organizational integration." width="800" loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/d8ae4bbfc9a560ceb366201e9f6b22ba2fbc48da/images/Six-Dimensions-Trade-Off_Assessment.png" alt="Production trade-offs: latency, cost per inference, reliability and error rate, scalability, interpretability and explainability, and organizational integration." width="800" loading="lazy"></p>
 <details>
 <summary>Read the production comparison as text</summary>
 
