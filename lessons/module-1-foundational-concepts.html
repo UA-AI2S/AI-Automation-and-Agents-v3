@@ -3,7 +3,7 @@
 <a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
 <main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details open><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html" aria-current="page">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 1 · Foundational Concepts</h1>
 <h2 id="from-prompts-to-pipelines-thinking-like-an-automation-designer">From Prompts to Pipelines: Thinking Like an Automation Designer.</h2>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/The_New_Frontier.png" width="900" alt="Infographic titled &#x27;The New Frontier: AI Agents &#x26; Automation&#x27; covering the rise of agentic orchestration (multi-agent systems and agentic engineering) and localization and infrastructure trends such as local inference and modular tooling, with a tool-comparison table across orchestration, local inference, and workflow AI categories." loading="lazy">
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/The_New_Frontier.png" width="900" alt="Infographic titled &#x27;The New Frontier: AI Agents &#x26; Automation&#x27; covering the rise of agentic orchestration (multi-agent systems and agentic engineering) and localization and infrastructure trends such as local inference and modular tooling, with a tool-comparison table across orchestration, local inference, and workflow AI categories." loading="lazy">
 </p><h2 id="foundational-concepts-for-module-7-min">Foundational Concepts for Module (~7 min)</h2>
 <p>In Module 1, you move from prompting a model for a response to designing a workflow an agent can carry out. Three ideas carry through the course:</p>
 <ul>
@@ -22,7 +22,7 @@ define an agent as a computer system capable of autonomous action in an environm
 order to meet its design objectives. The critical word is 'autonomous': an agent acts without
 continuous human direction. The LangChain Conceptual Guide operationalizes this definition in
 contemporary practice through a four-stage agent loop:</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Four_Stage_Agent_Loop.png" width="800" alt="Table walking through the four stages of the agent loop (Perceive, Plan, Act, and Observe), describing what the agent does at each stage, the underlying technical mechanism, and a professional consultant analogy." loading="lazy">
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Four_Stage_Agent_Loop.png" width="800" alt="Table walking through the four stages of the agent loop (Perceive, Plan, Act, and Observe), describing what the agent does at each stage, the underlying technical mechanism, and a professional consultant analogy." loading="lazy">
 </p><ul>
 <li><strong>Perceive:</strong> Reads the current environment state.</li>
 <li><strong>Plan:</strong> Decides what action to take next.</li>
@@ -53,7 +53,7 @@ on its own internal state and goals, not external prompts at each step.</li>
 taking initiative to achieve design objectives.</li>
 <li><strong>Social ability:</strong> The agent can interact with other agents (and humans) using defined communication protocols. This is essential for multi-agent systems introduced in Module 4.</li>
 </ul>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Critical_Distinctions.png" width="800" alt="Four examples compared below: a chatbot, a rule-based script, an API call, and a search engine." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Critical_Distinctions.png" width="800" alt="Four examples compared below: a chatbot, a rule-based script, an API call, and a search engine." loading="lazy"></p>
 <details>
 <summary>Read the four examples in the figure</summary>
 
@@ -84,8 +84,8 @@ taking initiative to achieve design objectives.</li>
 <table><thead><tr><th>System in this example</th><th>What it does</th></tr></thead><tbody><tr><td>Single-turn chatbot without tools</td><td>Replies to the prompt. It has no memory across turns and cannot check a payment record or act on the reply.</td></tr><tr><td>Rule-based script</td><td>Follows the steps and branches someone wrote in advance. The rules determine what happens when a payment record is missing.</td></tr><tr><td>One API call</td><td>Sends one request to another system and receives a response. An agent can use that response to choose its next action.</td></tr><tr><td>Search engine</td><td>Retrieves results for a query. The person or agent using it decides whether those results answer the question and what to do next.</td></tr></tbody></table>
 </details>
 <blockquote>
-<p>[!NOTE]
-<strong>Why this matters.</strong> In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.</p>
+<h4 id="why-this-matters">Why this matters</h4>
+<p>In the invoice example, a script can run the same lookup every time. An agent can use the result to decide what to do next. When you design either system, decide which records it can access, how you will check its work, and when a person should approve an action.</p>
 </blockquote>
 <h4 id="ii-learning-resources">ii. Learning Resources</h4>
 <ul>
@@ -105,7 +105,7 @@ taking initiative to achieve design objectives.</li>
 <li>Low-code: build most of a workflow with visual tools and ready-made steps, adding code when customization is needed.</li>
 <li>Code-first: build the workflow mainly by writing code.</li>
 </ul>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Automation_Tools.png" width="800" alt="Comparison of no-code, low-code, and code-first approaches by tools, users, setup effort, flexibility, cost, data governance, and workflow fit. All three data governance cells read: Depends on where the workflow runs and which services it uses." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Automation_Tools.png" width="800" alt="Comparison of no-code, low-code, and code-first approaches by tools, users, setup effort, flexibility, cost, data governance, and workflow fit. All three data governance cells read: Depends on where the workflow runs and which services it uses." loading="lazy"></p>
 <p><strong>Two Critical Observations Emerge From The Comparison.</strong></p>
 <p>First, the paradigms are not hierarchically ranked. No-code is not inferior to code-first; each is appropriate in different contexts. A seasoned
 AI engineer who builds a no-code workflow for a repetitive administrative process is exercising
@@ -142,7 +142,7 @@ not merely to use AI tools, but to understand, evaluate, and create with them.</
 <details>
 <summary>See how the original course diagram grouped the activities</summary>
 <p>The diagram shows evaluation and creation in separate boxes. Ng et al. group them together and include ethics as the fourth aspect. For the current lab tools, follow the <a href="module-1-activities.html">Module 1 Activities instructions</a>.</p>
-<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Four_PIllars_AI_Literacy.png" width="800" alt="Original course diagram connecting knowing AI to the reading, using AI to the labs, evaluating AI to the workflow audit and creating with AI to later modules." loading="lazy"></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Four_PIllars_AI_Literacy.png" width="800" alt="Original course diagram connecting knowing AI to the reading, using AI to the labs, evaluating AI to the workflow audit and creating with AI to later modules." loading="lazy"></p>
 </details>
 <p>Long and Magerko (2020) describe AI literacy as more than knowing how to operate AI tools. It includes recognizing when a system uses AI and considering the ethical and social effects of its decisions. This course also asks you to explain AI concepts accurately to non-specialists. For example, you should be able to explain a tool’s limitations to a colleague before they rely on it. That is why the course develops technical implementation alongside communication and evidence-based reasoning.</p>
 <h4 id="ii-learning-resources-2">ii. Learning Resources</h4>
@@ -157,7 +157,7 @@ not merely to use AI tools, but to understand, evaluate, and create with them.</
 <h4 id="i-chapter-4-lesson">i. Chapter 4 Lesson</h4>
 <p>Jeannette Wing (2006) argues that computational thinking is a skill for everyone, like reading and arithmetic, not just for computer scientists. It includes breaking problems into smaller parts, recognizing patterns, and identifying the details that matter to a solution. In this chapter, you will use the <strong>Workflow Decomposition Framework</strong> to map a work process. You will then use the <strong>Two-Dimensional Automation Assessment</strong> to consider which steps can follow clear rules and what could happen if they go wrong.</p>
 <p><strong>The Workflow Decomposition Framework</strong></p>
-<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Workflow_Automation_Components.png" alt="The six workflow components are described in the table below" width="800" loading="lazy">
+<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Workflow_Automation_Components.png" alt="The six workflow components are described in the table below" width="800" loading="lazy">
 <p>Use these six components to map a workflow for automation: Trigger, Sequential Steps, Tools and Resources, Conditional Branches, Error Handling, and Output.</p>
 
 

@@ -5,7 +5,7 @@
 <h2 id="total-recall-memory-architectures-and-retrieval-augmented-generation">Total Recall: Memory Architectures and Retrieval-Augmented Generation</h2>
 <p><strong>Time:</strong> 8 hours</p>
 
-<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Parametric_vs._Non-Parametric_AI_Memory.png" alt="Diagram comparing the model’s trained weights with an external search index. The table below explains the comparison." width="900" loading="lazy">
+<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Parametric_vs._Non-Parametric_AI_Memory.png" alt="Diagram comparing the model’s trained weights with an external search index. The table below explains the comparison." width="900" loading="lazy">
 <p>The figure compares two places an agent can get information. An external index reflects the documents added to it. Even when it contains the current policy, check which passage the agent retrieved and whether it supports the answer.</p>
 
 
@@ -39,7 +39,7 @@
 
 <table><thead><tr><th></th><th>Parametric memory</th><th>Non-parametric memory</th></tr></thead><tbody><tr><td>Where information lives</td><td>Training encodes patterns in the model’s weights.</td><td>The system can search documents through an external index, such as a vector database, or request a record through an API.</td></tr><tr><td>Updates and cost</td><td>Changing the weights takes more training, such as fine-tuning, and uses computing resources.</td><td>A team can update its records and refresh its index without retraining the model. Keeping the index current takes work.</td></tr><tr><td>Hallucination risk on specialized questions</td><td>For rarely asked questions (the <em>long tail</em>), the risk can be high when the model relies on its weights alone. The model may know a general travel rule but invent a plausible exception for your department. That invented detail is a <em>hallucination</em>.</td><td>The system can retrieve your department’s policy if it has access and finds the relevant passage.</td></tr><tr><td>Source attribution</td><td>An answer from the weights alone does not show which training passage supports it.</td><td>A citation can point you to the policy and passage. Check its date, then check <em>grounding</em>: does the passage actually support the claim?</td></tr></tbody></table>
 <hr>
-<p><a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing">Open the Module 3 presentation slides<br><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Module3_Intro.png" alt="" width="600" loading="lazy"></a></p>
+<p><a href="https://docs.google.com/presentation/d/10N-fLEa_hFvT-3XbgYEpCg24EEENLsOCfVAEq66BfD8/edit?usp=sharing">Open the Module 3 presentation slides<br><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/78a7469e3265a3a98a0d56e86bd2c45a8d193a51/images/Module3_Intro.png" alt="" width="600" loading="lazy"></a></p>
 <hr>
 <h2 id="a-introduction-2-min">a. Introduction (~2 min)</h2>
 <p>In Module 2, your agent looked up information in a packet of practice records. Now imagine asking it about your department’s travel policy. Where would it find the policy if only staff can access it? If you then asked, “Does that policy cover student travel?” how would it know which policy you meant?</p>
