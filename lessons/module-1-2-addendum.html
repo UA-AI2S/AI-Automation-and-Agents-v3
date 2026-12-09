@@ -1,0 +1,584 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 · Reading guides | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details open><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html" aria-current="page">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 1 · Reading guides</h1>
+<h1 id="a-module-12-reading-guides">A: Module 1.2 Reading Guides</h1>
+<h2 id="from-prompts-to-pipelines-thinking-like-an-automation-designer">From Prompts to Pipelines: Thinking Like an Automation Designer</h2>
+<p>These reading guides are designed to accompany the assigned sources for each chapter of Module 1. Work through the guiding questions as you read. They focus your attention on the concepts the chapter lesson and quizzes will assess.</p>
+<hr>
+<h2 id="reading-guide-1--chapter-1-redefining-intelligence--what-ai-agents-actually-are">Reading Guide 1 — Chapter 1: Redefining Intelligence — What AI Agents Actually Are</h2>
+<p><strong>Sources covered:</strong></p>
+<ul>
+<li>Wooldridge, M., &#x26; Jennings, N. R. (1995). Intelligent agents: Theory and practice. <em>The Knowledge Engineering Review, 10</em>(2), 115–152.</li>
+<li>LangChain Conceptual Guide: What are Agents?</li>
+<li>Video: "What are Agents?" — IBM Technology</li>
+</ul>
+<p><strong>Estimated study time:</strong> ~40 minutes (readings) + ~15 minutes (video)</p>
+<p><strong>Chapter connection:</strong> These three sources together bridge the foundational theoretical definition of an agent (Wooldridge &#x26; Jennings) with its contemporary engineering implementation (LangChain) and a practitioner-accessible overview (IBM video). First, find the paper’s definition of weak agency and its four properties. Use the Key Terms table as you read. Then identify those properties in the LangChain example.</p>
+<hr>
+<h3 id="overview">Overview</h3>
+<p>Wooldridge and Jennings (1995) is the canonical theoretical treatment of intelligent agents. Written before the modern deep-learning era, it nonetheless defines properties that remain the standard analytical vocabulary for evaluating whether a system qualifies as a "true" agent: autonomy, reactivity, pro-activeness, and social ability. The LangChain Conceptual Guide operationalizes these properties for contemporary LLM-based agent systems, grounding them in the four-stage agent loop (perceive → plan → act → observe) that every automation framework in this course implements. The IBM Technology video serves as a visual synthesis of both sources, suitable for review after reading.</p>
+<hr>
+<h3 id="key-terms-and-concepts">Key Terms and Concepts</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Working Definition</th></tr></thead><tbody><tr><td><strong>Intelligent agent</strong></td><td>A computer system capable of autonomous action in an environment to meet its design objectives (Wooldridge &#x26; Jennings, 1995)</td></tr><tr><td><strong>Autonomy</strong></td><td>The agent operates without continuous human direction, making decisions from its own internal state</td></tr><tr><td><strong>Reactivity</strong></td><td>The agent perceives its environment and responds to changes in a timely fashion. It is not executing a fixed script</td></tr><tr><td><strong>Pro-activeness</strong></td><td>The agent exhibits goal-directed behavior, taking initiative rather than merely reacting to stimuli</td></tr><tr><td><strong>Social ability</strong></td><td>The agent can interact with other agents and humans using defined communication protocols</td></tr><tr><td><strong>Agent loop</strong></td><td>The four-stage cycle: Perceive → Plan → Act → Observe, which underlies every automated agent system</td></tr><tr><td><strong>ReAct pattern</strong></td><td>Reasoning and Acting — a prompting pattern in which the agent alternates between Thought, Action, and Observation steps</td></tr><tr><td><strong>Tool</strong></td><td>An external capability (API, database query, file operation) that an agent can invoke during the Act stage</td></tr><tr><td><strong>Environment</strong></td><td>The external context an agent perceives and acts upon — includes files, databases, APIs, and other agents</td></tr><tr><td><strong>BDI model</strong></td><td>Beliefs–Desires–Intentions — a theoretical model for reasoning about agent internal states (Wooldridge &#x26; Jennings)</td></tr></tbody></table>
+<hr>
+<h3 id="guiding-questions">Guiding Questions</h3>
+<p><strong>Section A — Wooldridge &#x26; Jennings (1995)</strong></p>
+<ol>
+<li>
+<p>Wooldridge and Jennings distinguish between a "weak notion" and a "strong notion" of agency. What additional properties characterize the strong notion, and why does the course adopt the weak notion as its working definition?</p>
+</li>
+<li>
+<p>The paper defines reactivity as responding to changes "in a timely fashion." Why is the phrase "in a timely fashion" analytically significant? What would distinguish a reactive agent from one that is simply reading from a static input?</p>
+</li>
+<li>
+<p>Pro-activeness requires that the agent take initiative to meet its design objectives, not merely respond to stimuli. Identify one scenario in an organizational workflow where this distinction would matter practically.</p>
+</li>
+<li>
+<p>Social ability is defined as the capacity to interact using "agent communication languages." Why does this property become especially important in multi-agent systems (a topic introduced in Module 4)?</p>
+</li>
+<li>
+<p>The authors argue that the term "agent" is overloaded — applied to systems that do not meet all four weak-notion properties. Identify two examples of systems that are commonly called "agents" in commercial contexts but would fail Wooldridge and Jennings' weak-notion criteria.</p>
+</li>
+</ol>
+<p><strong>Section B — LangChain Conceptual Guide: What are Agents?</strong></p>
+<ol start="6">
+<li>
+<p>The LangChain guide describes the agent loop as: Perceive → Plan → Act → Observe. For each of the four agent properties, explain whether the invoice example demonstrates it. Point to the stage or stages that support your answer. If a property is not shown, describe what additional behavior would demonstrate it.</p>
+</li>
+<li>
+<p>In the LangChain framework, what distinguishes a "tool call" from an ordinary function call in a conventional program? What property of the agent determines when and whether a tool is invoked?</p>
+</li>
+<li>
+<p>The Conceptual Guide describes the LLM as the "reasoning engine" of the agent. What specific capability of the LLM enables the Plan stage of the loop? What does this imply about the role of prompt design in agent behavior?</p>
+</li>
+<li>
+<p>The ReAct pattern structures agent reasoning as alternating Thought → Action → Observation cycles. What would happen if the Observation stage were omitted — that is, if the agent acted but received no feedback on the result?</p>
+</li>
+</ol>
+<p><strong>Section C — IBM Technology Video: "What are Agents?"</strong></p>
+<ol start="10">
+<li>
+<p>Compare the video’s explanation of agents with the four properties described by Wooldridge and Jennings. Identify one point of agreement and one important difference. Explain whether that difference changes what someone should expect an agent to do. Cite the paper and a specific moment in the video.</p>
+</li>
+<li>
+<p>The video distinguishes agents from chatbots and from APIs. Summarize the video's explanation of each distinction in one sentence each. Then evaluate: are these distinctions sufficient for a professional making architectural decisions, or do they omit critical nuance?</p>
+</li>
+</ol>
+<hr>
+<h3 id="critical-thinking-prompts">Critical Thinking Prompts</h3>
+<ul>
+<li>
+<p>The agent loop (perceive → plan → act → observe) is structurally similar to the Plan-Do-Check-Act (PDCA) cycle used in organizational quality management. What does this structural parallel suggest about the generalizability of agent-based thinking beyond AI systems?</p>
+</li>
+<li>
+<p>A large language model without tool access cannot take actions in the world — it can only produce text. What does this imply about the relationship between LLMs and agents? Is a standalone LLM an agent by Wooldridge and Jennings' definition?</p>
+</li>
+</ul>
+<hr>
+<h2 id="reading-guide-2--chapter-4-workflow-thinking-as-a-professional-competency">Reading Guide 2 — Chapter 4: Workflow Thinking as a Professional Competency</h2>
+<blockquote>
+<p><strong>Note on sequence:</strong> Reading Guide 2 accompanies Chapter 4. It connects the readings below to workflow decomposition in the Workflow Audit Project. Read Wing's (2006) essay on computational thinking and a short excerpt from Wooldridge (1999). Revisit the Wooldridge &#x26; Jennings (1995) reading used in Chapter 1 for Question 8.</p>
+</blockquote>
+<p><strong>Sources covered:</strong></p>
+<ul>
+<li>Wing, J. M. (2006). Computational thinking. <em>Communications of the ACM, 49</em>(3), 33–35.</li>
+<li>Wooldridge, M. (1999). <em>Intelligent Agents.</em> For Questions 6–7, read the environment-property discussion in <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/mas99.pdf#page=6">Section 1.2, PDF pages 6–7</a>. Stop before Section 1.2.1, “Examples of Agents.”</li>
+<li>Wooldridge, M., &#x26; Jennings, N. R. (1995). <em>Intelligent agents: Theory and practice.</em> For Question 8, re-read <a href="https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/ker95.pdf#page=2">Section 1.1.1, “A Weak Notion of Agency,” p. 116</a> of Reading 2.</li>
+</ul>
+<p><strong>Estimated study time:</strong> ~20 minutes (Wing) + ~20 minutes (Wooldridge's environment-property excerpt and the Wooldridge &#x26; Jennings re-read)</p>
+<p><strong>Chapter connection:</strong> Wing's essay explains why computational thinking is useful beyond programming. This chapter applies that idea to workflow decomposition. Wooldridge &#x26; Jennings describe agents that perceive and act in an environment. The course connects those ideas to workflow triggers (what starts a process) and outputs (what it produces).</p>
+<hr>
+<h3 id="overview-1">Overview</h3>
+<p>The Workflow Decomposition Framework applies computational thinking to familiar work. Mapping a workflow involves breaking it into steps, finding patterns that can become reusable rules, and choosing which details to include. For example, an invoice workflow map describes how invoices arrive, how duplicates are checked, and what information goes to accounting. The framework is this course's application of ideas from Wing (2006) and Wooldridge &#x26; Jennings (1995).</p>
+<hr>
+<h3 id="key-terms-and-concepts-1">Key Terms and Concepts</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Working Definition</th></tr></thead><tbody><tr><td><strong>Computational thinking</strong></td><td>Using ideas from computer science to solve problems, design systems, and understand human behavior (Wing, 2006). In this course, that includes breaking workflows into steps and deciding which details to include.</td></tr><tr><td><strong>Decomposition</strong></td><td>Breaking a complex process into smaller steps that can be described separately.</td></tr><tr><td><strong>Abstraction</strong></td><td>Leaving out irrelevant details to focus on the essential structure of a problem.</td></tr><tr><td><strong>Pattern recognition</strong></td><td>Identifying similarities across problems so you can develop reusable rules. For example, different forms may all need a check that every required field is filled in.</td></tr><tr><td><strong>Trigger</strong></td><td>The event or condition that starts a workflow, such as a form submission or a scheduled time.</td></tr><tr><td><strong>Conditional branch</strong></td><td>A point where the next action depends on a condition: for example, if a form is incomplete, return it; otherwise, send it for review.</td></tr><tr><td><strong>Blast radius</strong></td><td>The scope of downstream consequences if an automated step produces an incorrect output</td></tr><tr><td><strong>Rule-based specification</strong></td><td>A description of rules that specify what to do for each expected input or condition. These rules are deterministic: given the same inputs, they specify the same action.</td></tr><tr><td><strong>Reversibility</strong></td><td>The degree to which the output of a workflow step can be undone or corrected after execution</td></tr><tr><td><strong>Automation potential</strong></td><td>A workflow's suitability for automation, assessed using its rule-based specification score and consequence severity score.</td></tr></tbody></table>
+<hr>
+<h3 id="guiding-questions-1">Guiding Questions</h3>
+<p><strong>Section A — Wing (2006): Computational Thinking</strong></p>
+<ol>
+<li>
+<p>In a later definition, Cuny, Snyder, and Wing describe computational thinking as "the thought processes involved in formulating problems and their solutions so that the solutions are represented in a form that can be effectively carried out by an information-processing agent" (as cited in <a href="https://www.cs.cmu.edu/~CompThink/resources/TheLinkWing.pdf">Wing, 2010, p. 1</a>). Why is the phrase "information-processing agent" significant for this course? What does it imply about the relationship between workflow documentation and agent design?</p>
+</li>
+<li>
+<p>Wing argues that computational thinking is "a fundamental skill for everyone, not just for computer scientists." What specific habits of mind does she claim constitute computational thinking? Identify three of them and explain how each applies to the task of documenting a professional workflow.</p>
+</li>
+<li>
+<p>Wing (2006) discusses using abstraction to manage complexity. What is the difference between appropriate abstraction and inappropriate simplification? Give one example of inappropriate simplification in a workflow specification and one example of appropriate abstraction.</p>
+</li>
+<li>
+<p>The essay was written in 2006, before modern LLMs. Which of Wing's claims about computational thinking appear most durable in an era where LLMs can generate code and automate reasoning tasks? Which claims, if any, require revision in light of current AI capabilities? Consider the reliability of the LLM's output and the human judgment needed to use it.</p>
+</li>
+<li>
+<p>Wing states that computational thinking involves "thinking recursively." A recursive process calls itself to handle a smaller version of the same task. For example, a process can list a folder's files, call itself for each subfolder, and combine the results. For a folder with no subfolders, it returns that folder's file list without another call. This is the <strong>base case</strong>. What would a recursive workflow structure look like, and what challenges would it pose for the Workflow Decomposition Framework used in Module 1? Consider how to represent the self-calls and the base case.</p>
+</li>
+</ol>
+<p><strong>Section B — Agent Environments and Workflow Triggers</strong></p>
+<ol start="6">
+<li>
+<p>Wooldridge (1999), drawing on Russell and Norvig, describes five pairs of environment properties. For this question, use four: accessible vs. inaccessible, deterministic vs. non-deterministic, episodic vs. non-episodic, and static vs. dynamic. Map each pair onto a property of a professional workflow. Which properties matter most for its rule-based dimension in the Module 1 two-dimensional assessment, and why?</p>
+</li>
+<li>
+<p>Identify one professional workflow whose environment is inaccessible, non-deterministic, non-episodic, and dynamic. Explain how these properties complicate automation. Would it score low on the rule-based dimension of the Module 1 two-dimensional assessment? Justify your answer by considering whether clear rules cover its expected inputs and conditions, or whether some steps require human judgment.</p>
+</li>
+<li>
+<p>Wooldridge and Jennings (1995) describe agents perceiving and responding to their environment. In this course's Workflow Mapping Template, the "trigger" field identifies the event or condition that starts a workflow. Why is it important to specify the trigger precisely rather than loosely? What happens to automation reliability if the trigger condition is ambiguous?</p>
+</li>
+</ol>
+<hr>
+<h3 id="critical-thinking-prompts-1">Critical Thinking Prompts</h3>
+<ul>
+<li>
+<p>The Workflow Audit Project requires a workflow map that someone unfamiliar with your job can follow to produce the same output without asking for clarification. How does this requirement relate to Wing's concept of abstraction? What level of abstraction is too high, and what level is too low? Consider which details are needed to carry out the workflow and check its output, and which do not affect the result.</p>
+</li>
+<li>
+<p>Wing (2006) describes computational thinking as a way to solve problems, not just to program computers. What does this imply about the order in which a professional should approach a new automation project? What should come before the first tool is touched?</p>
+</li>
+</ul>
+<hr>
+<h2 id="reading-guide-3--chapter-3-ai-literacy-as-a-new-professional-imperative">Reading Guide 3 — Chapter 3: AI Literacy as a New Professional Imperative</h2>
+<p><strong>Sources covered:</strong></p>
+<ul>
+<li>Ng, D. T. K., Leung, J. K. L., Chu, S. K. W., &#x26; Qiao, M. S. (2021). Conceptualizing AI literacy: An exploratory review. <em>Computers and Education: Artificial Intelligence, 2</em>, 100041.</li>
+<li>Long, D., &#x26; Magerko, B. (2020, April). What is AI literacy? Competencies and design considerations. <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em> (pp. 1–16).</li>
+</ul>
+<p><strong>Estimated study time:</strong> ~35 minutes (Ng et al.) + ~30 minutes (Long &#x26; Magerko)</p>
+<p><strong>Chapter connection:</strong> These two papers together construct the professional competency model that underlies this course's learning objectives. Ng et al. (2021) provides the four-pillar framework; Long and Magerko (2020) provides the 17-competency taxonomy. Both papers inform the course's argument that AI literacy is a multi-domain professional imperative, not a purely technical credential.</p>
+<hr>
+<h3 id="overview-2">Overview</h3>
+<p>Ng et al. (2021) conducted a systematic review of the AI literacy literature and synthesized a four-pillar model: (1) Know and understand AI, (2) Use and apply AI, (3) Evaluate and create AI, and (4) AI ethics. Ng et al. connect the first three aspects to Bloom’s taxonomy, a framework for describing levels of thinking. In this course, ethical questions should guide learning and practice from the start. Long and Magerko (2020) complement this with seventeen specific competencies organized into five families, grounded in empirical research and design practice. Together, these frameworks answer the question: what does it mean to be professionally literate in AI, as distinct from merely being able to use AI tools?</p>
+<hr>
+<h3 id="key-terms-and-concepts-2">Key Terms and Concepts</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Working Definition</th></tr></thead><tbody><tr><td><strong>AI literacy</strong></td><td>A set of competencies that enables individuals to critically evaluate AI technologies, communicate and collaborate with AI, and use AI as a tool online, at home, and in the workplace (Long &#x26; Magerko, 2020)</td></tr><tr><td><strong>Four-pillar model</strong></td><td>Ng et al.’s four aspects: Know &#x26; Understand AI -> Use &#x26; Apply AI -> Evaluate &#x26; Create AI. AI Ethics applies throughout.</td></tr><tr><td><strong>Competency family</strong></td><td>A group of related competencies. Long &#x26; Magerko organize their framework around five themes: What is AI?; What can AI do?; How does AI work?; How should AI be used?; How do people perceive AI?</td></tr><tr><td><strong>Critical thinking about AI</strong></td><td>The capacity to evaluate AI systems' outputs, limitations, and societal impacts — not merely to operate them</td></tr><tr><td><strong>Algorithmic bias</strong></td><td>Systematic error in AI output that arises from biased training data, flawed design choices, or non-representative evaluation</td></tr><tr><td><strong>Explainability</strong></td><td>The degree to which an AI system's decisions can be understood and communicated to affected stakeholders</td></tr><tr><td><strong>Human-AI collaboration</strong></td><td>People and AI systems working together, with human judgment guiding how AI capabilities are used for the task.</td></tr><tr><td><strong>Data literacy</strong></td><td>The ability to read, work with, analyze, and communicate with data. These skills support AI literacy, especially when judging the data used to train or evaluate a model.</td></tr></tbody></table>
+<hr>
+<h3 id="guiding-questions-2">Guiding Questions</h3>
+<p><strong>Section A — Ng et al. (2021): Conceptualizing AI Literacy</strong></p>
+<ol>
+<li>
+<p>Ng et al. connect the first three aspects of AI literacy to levels of thinking in Bloom’s taxonomy. Why does the "Know and Understand AI" pillar logically precede the "Use and Apply AI" pillar? What happens when practitioners skip the foundational pillar and go directly to tool use?</p>
+</li>
+<li>
+<p>Using Ng et al.’s discussion of AI ethics, explain how fairness or privacy should shape both using an AI tool and evaluating its outputs. Give one workplace example.</p>
+</li>
+<li>
+<p>Ng et al. distinguish AI literacy from digital literacy and data literacy, arguing that AI literacy requires domain-specific competencies not captured by existing frameworks. What specific properties of AI systems necessitate a distinct literacy framework?</p>
+</li>
+<li>
+<p>Compare AI literacy learning in K-12 education with graduate-level professional learning. Which aspects of Ng et al.’s framework would you emphasize for each group, and why? Consider learners’ prior knowledge, learning goals, and responsibilities when using AI.</p>
+</li>
+<li>
+<p>Ng et al. note that AI literacy research is still emerging and that the field lacks consensus on assessment instruments. What are the implications of this gap for a course that attempts to assess AI literacy competencies?</p>
+</li>
+</ol>
+<p><strong>Section B — Long &#x26; Magerko (2020): What is AI Literacy?</strong></p>
+<ol start="6">
+<li>
+<p>Long and Magerko identify 17 AI literacy competencies organized into five families. Which competency family most directly maps onto what this course calls "workflow thinking"? Justify your answer by citing specific competencies.</p>
+</li>
+<li>
+<p>The paper distinguishes between competencies that involve understanding AI (conceptual) and competencies that involve using AI (operational). Why does Long and Magerko argue that both are necessary for genuine literacy, rather than operational competency alone?</p>
+</li>
+<li>
+<p>Long and Magerko include "Recognizing AI" as a core competency — the ability to identify when and how AI is embedded in systems encountered in daily life. Why is this competency professionally significant in contexts where AI is embedded in commercial products and enterprise software?</p>
+</li>
+<li>
+<p>Choose one of Long and Magerko’s design considerations. What does it suggest a person needs to know or be able to do to be AI literate? Explain how this differs from focusing only on how AI works or on rules for using it.</p>
+</li>
+<li>
+<p>Both papers were published before the widespread public availability of large language model interfaces (2022–2023). Identify two competencies from Long and Magerko's framework that have become significantly more important since then, and explain why.</p>
+</li>
+</ol>
+<hr>
+<h3 id="critical-thinking-prompts-2">Critical Thinking Prompts</h3>
+<ul>
+<li>
+<p>Using Long and Magerko’s definition of AI literacy, compare entering a formula in a spreadsheet with asking an AI tool to summarize a report. What must you check in each case? Explain how AI collaboration changes the judgments you make about accuracy and appropriate use.</p>
+</li>
+<li>
+<p>Based on the Module 1 learning objectives, which aspects of Ng et al.’s framework does this module emphasize? Use actions from the objectives to explain your answer. How could ethical concerns affect those actions?</p>
+</li>
+</ul>
+<hr>
+<h2 id="reading-guide-4--chapter-2-the-automation-ecosystem--three-paradigms-one-spectrum">Reading Guide 4 — Chapter 2: The Automation Ecosystem — Three Paradigms, One Spectrum</h2>
+<blockquote>
+<p><strong>Note on sequence:</strong> Reading Guide 4 accompanies Chapter 2 because Reading 4 (Automation Landscape Overview) is the primary source for this chapter. The AI literacy papers (Long &#x26; Magerko; Ng et al.) appear in the Chapter 2 resource list as contextual background for evaluating paradigm choices; they are covered in depth in Reading Guide 3.</p>
+</blockquote>
+<p><strong>Sources covered:</strong></p>
+<ul>
+<li>Reading 4: Automation Landscape Overview <em>(internal course reading)</em></li>
+<li>Long, D., &#x26; Magerko, B. (2020) and Ng et al. (2021) <em>(as contextual framework for paradigm evaluation — see Reading Guide 3 for full treatment)</em></li>
+</ul>
+<p><strong>Estimated study time:</strong> ~30 minutes (Automation Landscape Overview) + ~10 minutes (review of AI literacy frameworks as evaluative lens)</p>
+<p><strong>Chapter connection:</strong> In the Workflow Audit Project, you will use these terms to explain why you chose a particular automation approach.</p>
+<hr>
+<h3 id="overview-3">Overview</h3>
+<p>The Automation Landscape Overview maps three paradigms (no-code, low-code, and code-first) across six comparison dimensions: technical skill requirement, system flexibility, development speed, cost at scale, data governance risk, and maintenance burden. Use those six dimensions to explain your choice. Which features of your workflow make one approach a better fit?</p>
+<p>Use the AI literacy frameworks (Long &#x26; Magerko; Ng et al.) to assess each option against your workflow, your team’s skills, and your organization’s requirements.</p>
+<hr>
+<h3 id="key-terms-and-concepts-3">Key Terms and Concepts</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Working Definition</th></tr></thead><tbody><tr><td><strong>No-code</strong></td><td>Connect ready-made steps through a visual interface. For example, build an n8n workflow using ready-made steps without writing code.</td></tr><tr><td><strong>Low-code</strong></td><td>Build most of a workflow with visual tools and ready-made steps, adding code when customization is needed. For example, add a custom Python step to a visual workflow.</td></tr><tr><td><strong>Code-first</strong></td><td>Build the workflow mainly by writing code. Libraries and frameworks can supply reusable components. For example, write a Python workflow using LangChain.</td></tr><tr><td><strong>Data governance</strong></td><td>The policies, controls, and accountability structures governing how data is stored, accessed, transmitted, and used within an automation system</td></tr><tr><td><strong>Vendor lock-in</strong></td><td>Dependency on a proprietary platform's architecture, data formats, or APIs that constrains migration to alternative tools</td></tr><tr><td><strong>Scalability</strong></td><td>A system's capacity to handle increasing task volume without proportional increases in cost or engineering effort</td></tr><tr><td><strong>Orchestration</strong></td><td>Coordinating multiple agents, tools, or workflow steps to execute a complex process — the domain of low-code and code-first frameworks</td></tr><tr><td><strong>Self-hosted</strong></td><td>Running an automation tool on infrastructure your organization controls, without relying on the tool provider to host it. The workflow can still use external services when needed.</td></tr><tr><td><strong>Paradigm selection criteria</strong></td><td>The workflow and organizational properties that justify choosing one automation paradigm over another</td></tr></tbody></table>
+<p>These labels describe how a workflow is built. No-code avoids writing code, but users still need to understand the workflow and configure its steps. Low-code requires programming skills for custom steps; code-first requires them to build and maintain the workflow. Flexibility depends on the tool and implementation. Data governance depends on where the system runs, which services receive data, and how access and data use are controlled.</p>
+<hr>
+<h3 id="guiding-questions-3">Guiding Questions</h3>
+<p><strong>Section A — Automation Landscape Overview</strong></p>
+<ol>
+<li>
+<p>The reading presents the three paradigms as positions on a single spectrum defined by two axes: required technical skill and system flexibility. Why are these two axes correlated rather than independent? Identify one scenario in which a team might need high flexibility but also has low technical skill — how should a practitioner handle this constraint?</p>
+</li>
+<li>
+<p>Data governance is described as the most commonly underweighted factor in paradigm selection. Under what conditions could no-code automation introduce higher data governance risk than code-first automation for the same workflow? Consider where the workflow runs, which third parties receive data, and who controls access.</p>
+</li>
+<li>
+<p>The reading argues that no-code is not inferior to code-first — each is appropriate in different contexts. Construct one concrete example where a no-code solution is strictly preferable to a code-first solution, and justify your reasoning using at least two paradigm comparison dimensions.</p>
+</li>
+<li>
+<p>Frameworks such as LangChain and CrewAI can be self-hosted or connected to local models. These options can support data governance. What specific organizational conditions must be met for self-hosting to be a realistic option?</p>
+</li>
+<li>
+<p>The reading distinguishes between the visual abstraction layer of n8n and the programmatic abstraction layer of LangChain. What does each abstraction layer make easy, and what does each abstraction layer make difficult or impossible?</p>
+</li>
+<li>
+<p>Cost at scale is listed as a paradigm comparison dimension. How does task-based cloud pricing affect the cost of no-code automation as workflow execution volume grows? What information would you need to determine whether a low-code or code-first approach becomes less expensive, and at what volume? Include usage charges, hosting costs, and staff time for development and maintenance.</p>
+</li>
+</ol>
+<p><strong>Section B — AI Literacy as a Lens for Paradigm Evaluation</strong></p>
+<ol start="7">
+<li>
+<p>Using Long and Magerko's (2020) competency framework as a lens: which AI literacy competencies are most critical for a practitioner who must select between automation paradigms for an organizational workflow? Name at least two specific competencies and explain their relevance.</p>
+</li>
+<li>
+<p>Ng et al.'s (2021) four-pillar model places "Evaluate and Create AI" above "Use and Apply AI." How does this hierarchy apply to paradigm selection — in what sense is selecting a paradigm an evaluative act rather than merely an operational one?</p>
+</li>
+</ol>
+<hr>
+<h3 id="critical-thinking-prompts-3">Critical Thinking Prompts</h3>
+<ul>
+<li>
+<p>The no-code/low-code/code-first taxonomy implies that technical skill level is the primary differentiator. Is this the most important differentiator from a professional practice standpoint, or would a different primary axis (e.g., organizational risk tolerance, team size, workflow change frequency) produce a more useful taxonomy?</p>
+</li>
+<li>
+<p>An organization's automation tooling choices tend to persist longer than expected because of migration costs, team familiarity, and technical debt. What does this imply about the professional responsibility of the practitioner who makes the initial paradigm selection recommendation?</p>
+</li>
+</ul>
+<hr>
+<h2 id="reading-guide-5--chapter-5-responsible-ai--from-principle-to-practice-starting-now">Reading Guide 5 — Chapter 5: Responsible AI — From Principle to Practice, Starting Now</h2>
+<p><strong>Sources covered:</strong></p>
+<ul>
+<li>National Institute of Standards and Technology. (2023). <em>Artificial Intelligence Risk Management Framework (AI RMF 1.0)</em>. NIST AI 100-1.</li>
+<li>Floridi, L., Cowls, J., Beltrametti, M., Chatila, R., et al. (2018). AI4People — An ethical framework for a good AI society: Opportunities, risks, principles, and recommendations. <em>Minds and Machines, 28</em>(4), 689–707.</li>
+</ul>
+<p><strong>Estimated study time:</strong> ~40 minutes (NIST AI RMF — selected sections) + ~30 minutes (Floridi et al.)</p>
+<p><strong>Chapter connection:</strong> The NIST AI RMF gives you a way to manage risk. Floridi et al. give you ethical principles for judging those practices. You will use both when making design decisions later in the course.</p>
+<p><strong>NIST AI RMF 1.0:</strong></p>
+<ul>
+<li>Read Section 3, <em>AI Risks and Trustworthiness</em>, in full.</li>
+<li>Read the introduction to Section 5, <em>AI RMF Core</em>.</li>
+<li>For Govern (5.1), Measure (5.3), and Manage (5.4), read the introductory text before each category table.</li>
+<li>Read Map (5.2) in detail, including its category and subcategory table.</li>
+</ul>
+<p><strong>Floridi et al.:</strong> Read the paper in full.</p>
+<hr>
+<h3 id="overview-4">Overview</h3>
+<p>The NIST AI Risk Management Framework (AI RMF 1.0, 2023) is a voluntary framework for managing AI risks. It describes four core functions: Govern, Map, Measure, and Manage, along with seven characteristics of trustworthy AI.</p>
+<p>Organizations use Map to identify an AI system's context, risks, and affected stakeholders before deployment. They revisit this assessment throughout the system's lifecycle. The Workflow Audit Project applies part of Map: you document workflows and assess the consequences of automation errors.</p>
+<p>Floridi et al.'s AI4People framework draws on international AI ethics guidance to identify five principles: beneficence, non-maleficence, autonomy, justice, and explicability. In this course, we use these principles as design constraints, not just statements of intent. They guide specific architectural and governance decisions.</p>
+<hr>
+<h3 id="key-terms-and-concepts-4">Key Terms and Concepts</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Term</th><th>Working Definition</th></tr></thead><tbody><tr><td><strong>AI RMF</strong></td><td>NIST Artificial Intelligence Risk Management Framework — a voluntary framework for managing AI-related risks across the system lifecycle</td></tr><tr><td><strong>Govern</strong></td><td>The NIST AI RMF function that establishes organizational policies, accountability structures, and culture for AI risk management</td></tr><tr><td><strong>Map</strong></td><td>The NIST AI RMF function that identifies the AI system's context, risks, stakeholders, and potential impacts before deployment. Organizations revisit this assessment throughout the system's lifecycle.</td></tr><tr><td><strong>Measure</strong></td><td>The NIST AI RMF function that analyzes and assesses identified risks using quantitative and qualitative methods</td></tr><tr><td><strong>Manage</strong></td><td>The NIST AI RMF function that implements risk treatment plans, monitors outcomes, and responds to emerging risks</td></tr><tr><td><strong>Trustworthy AI</strong></td><td>NIST's seven characteristics: (1) valid and reliable; (2) safe; (3) secure and resilient; (4) accountable and transparent; (5) explainable and interpretable; (6) privacy-enhanced; and (7) fair with harmful bias managed</td></tr><tr><td><strong>Beneficence</strong></td><td>AI should benefit people and society (Floridi et al.)</td></tr><tr><td><strong>Non-maleficence</strong></td><td>AI should not harm people — "do not harm" as a design constraint (Floridi et al.)</td></tr><tr><td><strong>Autonomy</strong></td><td>AI should preserve and enhance human agency, not diminish it (Floridi et al.)</td></tr><tr><td><strong>Justice</strong></td><td>AI's benefits and risks should be equitably distributed across populations (Floridi et al.)</td></tr><tr><td><strong>Explicability</strong></td><td>In Floridi et al.'s framework, affected parties should be able to understand AI decisions (intelligibility) and identify who is accountable for them (accountability).</td></tr><tr><td><strong>Human-in-the-loop</strong></td><td>A design pattern in which a human reviews or approves an agent's proposed action before it is executed</td></tr><tr><td><strong>Accountability</strong></td><td>Being answerable for an AI system's actions and outcomes. Responsibilities depend on each person's or organization's role. Legal liability depends on the applicable law and the facts of the case.</td></tr></tbody></table>
+<hr>
+<h3 id="guiding-questions-4">Guiding Questions</h3>
+<p><strong>Section A — NIST AI RMF 1.0 (2023)</strong></p>
+<ol>
+<li>
+<p>The NIST AI RMF distinguishes between four core functions: Govern, Map, Measure, Manage. These are presented as complementary and iterative, not sequential stages. What does this non-sequential structure imply about how organizations should integrate AI risk management into existing workflows?</p>
+</li>
+<li>
+<p>The Map function involves identifying an AI system's context, risks, and affected stakeholders. How does the Module 1 Workflow Audit Project apply parts of the Map function? Identify specific workflow audit fields and explain how they relate to Map activities.</p>
+</li>
+<li>
+<p>The NIST AI RMF lists seven characteristics of trustworthy AI. Select three of these characteristics and explain how each translates into a specific design decision for an automated workflow (e.g., what would "reliable" require of a workflow that sends invoices to vendors?).</p>
+</li>
+<li>
+<p>The framework is described as voluntary for most organizations. What are the practical incentives for organizations to adopt a voluntary standard, and what are the risks of non-adoption specifically in the context of deploying AI agents in business processes?</p>
+</li>
+<li>
+<p>The NIST AI RMF was released in January 2023. Which aspects, if any, do you expect will need the most significant revision over the next five years? Base your answer on developments in AI and the risks they create. Explain whether the framework already addresses those risks and, if not, whether it needs revision or clearer guidance on applying it.</p>
+</li>
+</ol>
+<p><strong>Section B — Floridi et al. (2018): AI4People</strong></p>
+<ol start="6">
+<li>
+<p>Floridi et al. synthesize five ethical principles for AI. For each principle, identify the specific policy documents and ethical traditions the authors draw on. The authors build on existing ethical frameworks rather than treating AI ethics as entirely new. Why does this choice matter to how they develop their framework?</p>
+</li>
+<li>
+<p>Non-maleficence means "do not harm." Here, distributed causality means that harm can result from decisions and actions spread across people, organizations, and the AI system. If an AI agent's error harms a user, how should moral responsibility be assessed across the developer, the deploying organization, and the AI system itself? Distinguish causing harm from being morally responsible for it. Consider what the people and organizations involved controlled, could reasonably have known, and could have done to prevent harm.</p>
+</li>
+<li>
+<p>The principle of autonomy in AI4People refers to preserving human autonomy — not the autonomy of the AI system. How does this distinguish AI4People's use of "autonomy" from Wooldridge and Jennings' use of the same term? Why might this terminological overlap cause confusion in professional practice?</p>
+</li>
+<li>
+<p>Floridi et al. describe explicability as combining intelligibility and accountability. Affected parties should be able to understand AI decisions and identify who is accountable for them. How does explicability enable the other four ethical principles? What becomes harder to assess when a system's decisions cannot be explained or it is unclear who is accountable for them?</p>
+</li>
+<li>
+<p>The paper was published in 2018. The AI4People project involved consultation across civil society, industry, and government. Evaluate the principle of justice as defined by Floridi et al. in light of AI developments since 2018. Examples include large language models, automated hiring tools, and predictive policing. Consider the principle's aims: correcting past injustices such as unfair discrimination, sharing AI's benefits, and preventing new harms, including damage to social support systems. Does the principle still provide useful guidance? Explain whether anything needs to be added to the principle itself or clarified in how it is applied.</p>
+</li>
+</ol>
+<hr>
+<h3 id="critical-thinking-prompts-4">Critical Thinking Prompts</h3>
+<ul>
+<li>
+<p>The course's foundational ethical principle is: "The AI did it is never a complete ethical or legal answer." Map this principle onto Floridi et al.'s five principles. Which principle most directly grounds this claim? Which of the NIST AI RMF's four functions most directly implements it?</p>
+</li>
+<li>
+<p>Chapter 4's two-dimensional automation assessment uses Dimension 2 (consequence severity) as a risk management tool. It asks how serious the consequences of an automation error could be. How does this put non-maleficence into practice? Is assessing consequence severity enough for an ethical assessment, or are the other four AI4People principles also needed?</p>
+</li>
+</ul>
+<hr>
+<hr><nav class="turn" aria-label="Previous and next pages"><a href="module-1-foundational-concepts.html">← Foundational Concepts</a><a href="module-1-activities.html">Activities →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1.2-Addendum">View this lesson on the wiki</a></article></main></html>

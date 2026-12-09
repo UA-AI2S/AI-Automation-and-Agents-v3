@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 · Overview | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details open><summary>Module 5</summary><a href="module-5-overview.html" aria-current="page">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 5 · Overview</h1>
+<h2 id="responsible-agentic-ai-production-deployment-evaluation-and-responsible-ai">Responsible Agentic AI: Production Deployment, Evaluation, and Responsible AI</h2>
+<p><strong>Time:</strong> 8 hours</p>
+
+<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/AI_Agents_Technical_Debt_Comparison.png" width="900" alt="Five kinds of technical debt, their remedies and five infrastructure layers. Expand the description below for examples." loading="lazy">
+<details>
+<summary>Read the examples in the diagram</summary>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Hidden technical debt</th><th>What could go wrong</th><th>What to check or change</th></tr></thead><tbody><tr><td>Component entanglement</td><td>A prompt change breaks the parser that reads the answer.</td><td>Agree on an output format and validate it at the handoff.</td></tr><tr><td>Unstable data dependencies</td><td>Rebuilding the search index quietly changes which passages the agent finds.</td><td>Run familiar questions against the new index and check the passages before release.</td></tr><tr><td>Feedback loops</td><td>An agent saves a mistaken answer in shared memory and keeps drawing on it.</td><td>Track where saved content came from and check it before reusing it.</td></tr><tr><td>Configuration debt</td><td>Prompt, model, and temperature settings are scattered across files.</td><td>Keep a versioned configuration and review changes.</td></tr><tr><td>Undeclared downstream consumers</td><td>Another team’s dashboard relies on an output field that disappears.</td><td>Document and version the output format, and track who uses it.</td></tr></tbody></table>
+<p>The figure also shows five infrastructure layers. Containers package the application and its dependencies. An orchestrator monitors and restarts instances. A gateway handles incoming requests, authentication, encrypted connections, and rate limits. A secrets manager stores credentials outside the application image. Autoscaling adjusts the number of running instances as demand changes.</p>
+</details>
+<hr>
+<p><b>Presentation slides:</b> <a href="https://docs.google.com/presentation/d/1c_35wWwBOuPe8UNgX1xHRQQtzN7k5AIqz3APMWy2Xgk/edit?usp=sharing"><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Module5_Intro.png" width="600" alt="" loading="lazy"><br>Open the Module 5 presentation slides</a></p>
+<hr>
+<h2 id="a-introduction">a. Introduction</h2>
+<p>The agents you built in this course ran in a notebook. In Module 5, you’ll consider what it takes to run an agent for real users, how to evaluate its performance, and who oversees it.</p>
+<p>This module introduces five areas:</p>
+<ul>
+<li><strong>Production readiness:</strong> Recognize the hidden technical debt in agent systems and the infrastructure layers that serving real users requires.</li>
+<li><strong>Evaluation:</strong> Evaluate a change across six dimensions: task accuracy, safety and alignment, resource efficiency, robustness, fairness and bias, and observability.</li>
+<li><strong>Observability:</strong> Turn on LangSmith tracing and open one run. Follow the tool calls, see where the agent spent time, and look for the first step that went wrong.</li>
+<li><strong>Security:</strong> Identify and mitigate the OWASP Top 10 risks for LLM applications and for agentic applications, using the agent architectures you already built as concrete examples.</li>
+<li><strong>Governance:</strong> Examine how the EU AI Act applies to an agent’s intended use. Use the voluntary NIST AI Risk Management Framework to identify risks, plan safeguards, and assign oversight.</li>
+</ul>
+<p>You’ll use LangSmith to instrument a research agent and compare configurations in a controlled experiment. For the capstone discussion, return to your own agent design. Explain how you would secure, oversee, monitor, and evaluate it in production.</p>
+<hr>
+<h2 id="b-topics-covered">b. Topics Covered</h2>
+<ul>
+<li>From prototype to production: hidden technical debt and the production infrastructure stack</li>
+<li>Multi-dimensional agent evaluation: the six dimensions, LLM-as-judge, and automated checks that can block a release when performance drops (CI/CD quality gates)</li>
+<li>Agent observability: traces, agent-specific signals, and instrumentation with LangSmith</li>
+<li>Security risks for LLM applications: the OWASP Top 10, prompt injection, excessive agency, and vector store attacks</li>
+<li>Responsible AI governance: EU AI Act risk tiers, NIST AI RMF, governance artifacts, and human-in-the-loop</li>
+</ul>
+<hr>
+<h2 id="c-learning-objectives">c. Learning Objectives</h2>
+<ul>
+<li><strong>Explain</strong> what changes between a prototype agent and a production deployment, and what each infrastructure layer solves (LO 1)</li>
+<li><strong>Evaluate</strong> an agent across the six evaluation dimensions, using automated tests and LLM-as-judge where appropriate, and identify where automated metrics fall short (LO 2)</li>
+<li><strong>Instrument</strong> a LangGraph agent with LangSmith tracing and analyze latency, token, and error data from real traces (LO 3)</li>
+<li><strong>Identify</strong> OWASP Top 10 risks (LLM and Agentic) in an agent system and specify layered mitigations for the highest-priority risks (LO 4)</li>
+<li><strong>Classify</strong> an agent system under the EU AI Act tiers, and specify NIST AI RMF mitigations, oversight checkpoints, and the governance artifacts needed to document them (LO 5)</li>
+</ul>
+<h2 id="d-module-5-checklist">d. Module 5 Checklist</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">Chapter</th><th align="left">Type</th><th align="left">Primary LOs</th><th align="left">Deliverable</th></tr></thead><tbody><tr><td align="center"><strong>1</strong></td><td align="left">From Prototype to Production — What Changes and Why</td><td align="left">LO 1</td><td align="left">Chapter 1 Quiz</td></tr><tr><td align="center"><strong>2</strong></td><td align="left">Evaluating AI Agents — Beyond "Does It Work?"</td><td align="left">LO 2</td><td align="left">Chapter 2 Quiz</td></tr><tr><td align="center"><strong>3</strong></td><td align="left">Observability — Seeing Inside Your Running Agent</td><td align="left">LO 3</td><td align="left">Chapter 3 Quiz</td></tr><tr><td align="center"><strong>4</strong></td><td align="left">Security Risks for LLM Applications — The OWASP Top 10</td><td align="left">LO 4</td><td align="left">Chapter 4 Quiz</td></tr><tr><td align="center"><strong>5</strong></td><td align="left">Responsible AI — Governance, Compliance, and Accountability</td><td align="left">LO 5</td><td align="left">Chapter 5 Quiz</td></tr><tr><td align="center"><strong>Lab</strong></td><td align="left">Guided Lab Exercise</td><td align="left">LO 3</td><td align="left">Checkpoint in your notebook: confirm ten LangSmith traces and complete the Observability Report</td></tr><tr><td align="center"><strong>Project</strong></td><td align="left">Hands-On Project</td><td align="left">LO 2, 3</td><td align="left">Compare configurations across three evaluation dimensions. Submit the combined lab and project notebook once in the Module 5 LMS assignment.</td></tr><tr><td align="center"><strong>Discussion</strong></td><td align="left"><strong>Course Capstone:</strong> Responsible Deployment Plan for your own agent system</td><td align="left">LO 1–5</td><td align="left">Discussion Post + Peer Reply</td></tr></tbody></table>
+<h2 id="e-grade-weight-summary">e. Grade Weight Summary</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Grade Weight Summary</th></tr></thead><tbody><tr><td align="left">The five chapter quizzes make up 100% of the module grade. Each counts for 20%.</td></tr><tr><td align="left">For the certificate, post your capstone plan and reply to at least one classmate. Give a specific observation, question, or suggestion about their plan. The discussion counts for completion and carries no grade.</td></tr></tbody></table>
+<hr>
+<p>Created: 05/09/2026 (C. Lizárraga) <br>
+Updated: 10/121/2026 (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-4-activities.html">← Activities</a><a href="module-5-foundational-concepts.html">Foundational Concepts →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-5%3A-Overview">View this lesson on the wiki</a></article></main></html>

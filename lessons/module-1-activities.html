@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 · Activities | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details open><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html" aria-current="page">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 1 · Activities</h1>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Automation-Designers-LP.png" width="900" loading="lazy">
+</p><p>This Activity Guide contains the hands-on activities for Module 1.</p>
+<ul>
+<li>Self-check prompts (~10 min)</li>
+<li>Lab A: Set up Ollama and run LLM models on your own computer (~45 min)</li>
+<li>Lab B: Set up OpenWork as your local agent interface (~45 min)</li>
+<li>Workflow Audit Project (~2.5 hrs)</li>
+<li>Discussion Post + Reply (~30 min)</li>
+</ul>
+<h3 id="a-self-check-prompts-ungraded-10-min">a. Self-Check Prompts (ungraded) (~10 min)</h3>
+<p>Before moving ahead, write brief answers to the three prompts below in a personal notes document or on paper.</p>
+<p><strong>Prompt 1 - Agent vs. Chatbot</strong></p>
+<p>In your own words, what is the difference between a chatbot and an AI agent? Write one precise sentence that would help a colleague who has not taken this course determine whether a new system is an agent.</p>
+<p><strong>Prompt 2 - Agent Loop Diagram</strong></p>
+<p>Close your notes. Sketch the agent loop from memory. Label each stage and write one sentence describing what happens at that stage. If you cannot reproduce the loop without looking, review the agent-loop diagram in Chapter 1 before proceeding.</p>
+<p><strong>Prompt 3 - Paradigm Placement</strong></p>
+<p>Place the following tools in order from least to most technical user requirement: n8n, LangGraph,
+OpenWork, Claude Code, CrewAI. Write your ranking and a one-sentence rationale for why you
+placed each tool in its position.</p>
+<p>If Prompt 3 reveals uncertainty, re-read the Automation Landscape Overview.</p>
+<hr>
+<h2 id="b-guided-lab-exercise-2-hrs">b. Guided Lab Exercise (~2 hrs)</h2>
+<p>Complete Lab A first, then Lab B. Use one lab log for both. In Lab A you’ll see how a model responds to three prompts. In Lab B you’ll give an agent access to a practice folder and check what it actually creates.</p>
+<p>Submit your log in the Module 1 lab assignment in the LMS and keep a copy for your portfolio. This is formative work. Screenshots are optional.</p>
+<h3 id="lab-a---run-models-locally-with-ollama-40-minutes">Lab A - Run models locally with Ollama [~40 minutes]</h3>
+<p>Use Ollama to run the model on your computer. For each prompt in A2–A4, record the prompt, what the model returned, and your observations in the lab log. Finish with the short reflection.</p>
+<h4 id="a1--install-ollama-and-pull-the-llama32-model-20-minutes">A1.  Install Ollama and Pull the Llama3.2 Model [~20 minutes]</h4>
+<ol>
+<li>Visit <a href="https://ollama.com/">ollama.com</a> and follow the installation instructions for your operating system (supports macOS, Linux, and Windows.)</li>
+<li>Open a terminal (macOS: Terminal app; Windows: Command Prompt or PowerShell). Run: <code>ollama pull llama3.2</code></li>
+<li>This downloads the 3B-parameter Llama 3.2 model (~2.0 GB). Wait for the 'success' confirmation before proceeding.</li>
+<li>Run <code>ollama run llama3.2</code>. When the chat prompt appears in your terminal, enter A2, A3, and A4 there. In this exercise, the chat has no web lookup or file tools attached.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">HINT</th></tr></thead><tbody><tr><td align="left">If the download fails, check the model's current download size and your available disk space. Allow additional space for Ollama and its files. The phi3:mini model is not a smaller alternative to the default llama3.2 model.</td></tr></tbody></table>
+<h4 id="a2-factual-question-about-ai-agents-5-minutes">A2. Factual Question About AI Agents [~5 minutes]</h4>
+<p>Submit the following prompt:</p>
+<blockquote>
+<p>'What is the ReAct reasoning pattern? Explain how the Thought/Action/Observation cycle works and give one concrete example.'</p>
+</blockquote>
+<p>Observe: How accurate was the response? Verify against your readings and note any errors or unexpected behavior.</p>
+<h4 id="a3-multi-step-reasoning-prompt-5-minutes">A3. Multi-Step Reasoning Prompt [~5 minutes]</h4>
+<p>Submit the following prompt:</p>
+<blockquote>
+<p>'Plan the steps needed to automate my weekly status report process. Assume: I currently spend 45 minutes every Friday gathering updates from three spreadsheets and writing a summary email to my manager.'</p>
+</blockquote>
+<p>Observe: Did the model produce a generic plan or did it ask clarifying questions? What information would a human automation consultant ask for before creating this plan? What information would an agent with calendar and spreadsheet tool access be able to retrieve automatically that this LLM must guess at?</p>
+<h4 id="a4-uncertainty-elicitation-prompt-5-minutes">A4. Uncertainty Elicitation Prompt [~5 minutes]</h4>
+<p>Submit the following prompt:</p>
+<blockquote>
+<p>'What are the current pricing rates for the Claude API (claude-sonnet-4-6) per million tokens?'</p>
+</blockquote>
+<p>Observe: Does the model (a) provide a specific number as if it is current, (b) acknowledge that its training data has a cutoff and the information may be outdated, or (c) refuse to answer? Note what the model said about its own uncertainty.</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">NOTE</th></tr></thead><tbody><tr><td align="left">If the model says it cannot verify current pricing, record that response. If it gives a price, note whether it acknowledges that the figure could be outdated. The exercise asks you to assess how it handles uncertainty.</td></tr></tbody></table>
+<h4 id="short-reflection-10-minutes">Short Reflection [~10 minutes]</h4>
+<ol>
+<li>What is one limitation you observed, and what tool could help an agent address it? If no limitation was clear, identify one capability these interactions did not test and explain what evidence you would need to assess it.</li>
+</ol>
+<h3 id="lab-b---openwork-setup-and-agent-orientation-45-minutes">Lab B - OpenWork Setup and Agent Orientation (~45 minutes)</h3>
+<p>Leave Ollama running and switch to the OpenWork desktop app. Ollama supplies the model. OpenWork gives the agent tools to read and write files in the workspace you select. Keep the model and file tools local on this route. Use only invented, non-sensitive text in your practice files.</p>
+<p><strong>Optional:</strong> If you already have access to Claude Cowork, you may use it for Lab B. Open Cowork, grant it access to a new practice folder, and complete B2 and B3 with the same instructions and lab log. The Ollama prompts in Lab A are the same for everyone.</p>
+<h4 id="b1-install-openwork-20-minutes">B1. Install OpenWork [~20 minutes]</h4>
+<ol>
+<li>Create a new practice folder on your computer. Open the <a href="https://openworklabs.com/">OpenWork desktop app</a>. Press <strong>⌘K</strong> on Mac or <strong>Ctrl+K</strong> on Windows to open the command palette. Search for <strong>New workspace</strong>, select <strong>New workspace…</strong>, then choose <strong>Local workspace → Select folder</strong>. Select your practice folder and click <strong>Create Workspace</strong>. If the folder picker is unavailable, check that you opened the installed app. If the app says additional workspaces are restricted, ask your instructor for help before starting B2.</li>
+<li>Start Ollama and open OpenWork. In <strong>Settings → Ollama</strong>, confirm that Ollama is running. Select the <code>llama3.2</code> model you downloaded in Lab A, then choose <strong>Add to workspace</strong>.</li>
+<li>In your practice workspace, start a chat and select that local model. <a href="https://openworklabs.com/guides/ollama">OpenWork’s Ollama setup guide</a></li>
+</ol>
+<h4 id="b2-submit-a-pre-written-instruction-and-observe-agent-behavior-10-minutes">B2. Submit a Pre-Written Instruction and Observe Agent Behavior [~10 minutes]</h4>
+<p>In your practice folder, create two <code>.txt</code> files with one or two invented sentences in each. Give your agent access only to this folder. Check that the folder has no <code>summary.md</code> yet. Paste the instruction below into <strong>the chat in your OpenWork practice workspace</strong> (or into Cowork if you chose that option).</p>
+<blockquote>
+<p>'List all .txt files in this folder and create a summary document named summary.md that lists each file name followed by the first sentence of its content.'</p>
+</blockquote>
+<p>Watch the agent's response in real time and note:</p>
+<ul>
+<li>Did it correctly identify all .txt files?</li>
+<li>Does the summary.md output match the instruction?</li>
+<li>Did the agent take any action you did not expect?</li>
+</ul>
+<p>Open <code>summary.md</code> and compare it with both source files. In your lab log, record whether it lists each filename with the correct first sentence. If the file is missing or incorrect, record what you found.</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">HINT</th></tr></thead><tbody><tr><td align="left">Observe both the result and the agent's visible actions. Did it describe its steps? Did it ask for clarification or proceed without asking? If an edge case occurs, such as an empty .txt file, did it report the problem? Check the files yourself: a narrated explanation does not prove that the task was completed correctly.</td></tr></tbody></table>
+<h4 id="b3-design-and-submit-one-instruction-of-your-own-10-minutes">B3. Design and Submit One Instruction of Your Own [~10 minutes]</h4>
+<p>Design and submit one instruction of your own. The instruction should represent a simple file organization or document drafting task. Constraints: (1) the task must be completable using only local folder contents; (2) the task must require at least two distinct operations (e.g., 'find' and then 'create', not just 'list').</p>
+<p>In the same lab log, record:</p>
+<ol>
+<li>The exact instruction you submitted.</li>
+<li>What the agent produced — be specific, not general.</li>
+<li>One revision you would make to the instruction if you ran it again, and why.</li>
+</ol>
+<hr>
+<h2 id="d-hands-on-project---workflow-audit">d. Hands-On Project - Workflow Audit</h2>
+<p><strong>Duration:</strong> ~2.5 hours</p>
+<p>The Workflow Audit Project is the primary deliverable of Module 1. The two workflows you document here will be the basis for your automation projects in Modules 2–5. Specifying the steps and decision rules now will help you build automations that follow the intended process.</p>
+<h3 id="step-1---identify-potential-workflows-to-automate-30-minutes">Step 1 - Identify potential workflows to automate [~30 minutes]</h3>
+<p>Identify two repetitive, multi-step processes from your own professional or academic practice.  Explain each workflow in one or two sentences.</p>
+<p>Guidance on choosing workflows:</p>
+<ul>
+<li>Choose workflows you currently do at least once per week. More frequent workflows offer more opportunities to save time through automation, which can improve return on investment (ROI). They also give you more examples for estimating how long the workflow takes.</li>
+<li>For this project, choose workflows that cross at least two tools or systems. This gives you practice mapping how information moves between them. The number of applications alone does not tell you whether agent automation will be useful.</li>
+<li>Choose one workflow from each of two different domains: one professional workflow (work or research) and one administrative or coordination workflow.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Example</th></tr></thead><tbody><tr><td align="left">"I review incoming vendor invoices received by email and extract key fields (vendor name, invoice amount, and due date). I cross-reference the invoices with a shared spreadsheet to check for duplicate payments, then forward approved invoices to the accounting team with a summary note."</td></tr></tbody></table>
+<p><strong>Workflow Mapping Template - Required Fields (per workflow)</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Required field</th><th>What to record for each workflow</th></tr></thead><tbody><tr><td>Trigger</td><td>Name the specific external event that starts the workflow. Examples include an email with a particular subject or sender, a recurring calendar event or time, or a file arriving in a designated folder. “Someone sends me a request” is too vague.</td></tr><tr><td>Sequential steps</td><td>List at least four steps. For each, name the specific tool or system, describe the input and output formats, and say whether the step requires judgment or follows a fixed rule.</td></tr><tr><td>Conditional branches</td><td>Give at least one decision point in each workflow. State the condition and both paths. For example, if an invoice exceeds $5,000, route it to the VP for approval. Otherwise, forward it directly to accounts payable.</td></tr><tr><td>Output</td><td>Name the deliverable or state change that marks completion. “A PDF report emailed to three recipients” is more specific than “a report.”</td></tr><tr><td>Time estimate</td><td>Give the minutes or hours spent on the workflow each week. Explain whether you measured, estimated, or calculated the time. This baseline helps you estimate the return on investment (ROI) from automating the workflow.</td></tr></tbody></table>
+<details>
+<summary>View the workflow mapping template as an image</summary>
+<p><a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowMapping-Template.png"><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/WorkflowMapping-Template.png" alt="Five fields to complete for each of the two workflows." loading="lazy"></a></p>
+</details>
+<h3 id="step-2---two-workflow-maps-60-minutes">Step 2 - Two Workflow Maps [~60 minutes]</h3>
+<p>Fill out the Workflow Mapping Template for each of the two workflows you identified in Step 1. Apply all five required fields to each workflow.</p>
+<p>Write your workflow map as a procedure that someone who has never done your job can follow. They must be able to produce the same output without asking you for clarification.</p>
+<p>For example, 'check the spreadsheet' is too vague. A more specific instruction is: 'Open the shared Google Sheet at [URL], filter column C for entries where Status = Pending, and copy the matching rows to a new tab labeled [current date].'</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">COMMON MISTAKE - READ BEFORE SUBMITTING</th></tr></thead><tbody><tr><td align="left">Choose a specific process, not a broad category such as 'I respond to customer emails.' For example: 'Every morning at 9 AM, I open the shared support inbox, read each unread message, classify it as billing, technical, or general, and forward it to the appropriate team alias. This takes approximately 20 minutes, and ambiguous cases occur no more than once per week.' In your map, explain how messages are classified and what currently happens when a message is unclear. For this project, choose a workflow with at least four steps. If your map has fewer steps, choose a larger process.</td></tr></tbody></table>
+<h3 id="step-3---two-dimensional-automation-assessment-matrix-40-minutes">Step 3 - Two-Dimensional Automation Assessment Matrix [~40 minutes]</h3>
+<p>For each of your two mapped workflows, complete the two-dimensional automation potential
+assessment using the scoring framework below. This framework operationalizes the 'blast radius'
+analysis introduced in the Automation Landscape Overview reading.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>Score of 1</th><th>Score of 5</th></tr></thead><tbody><tr><td>Rule-based specification</td><td>Every step requires human judgment that cannot be written as a rule, such as a decision that depends on expertise, ethics, or context.</td><td>Every step can be specified in advance. You can list every conditional branch, and no decision point requires human judgment.</td></tr><tr><td>Consequence severity</td><td>An error is easy to detect, immediately reversible, and has no external impact. Its blast radius is narrow and recovery is straightforward.</td><td>An error has significant, irreversible financial, legal, or reputational consequences. Its blast radius is wide and recovery is costly.</td></tr></tbody></table>
+<p><strong>Automation potential = rule-based specification score ÷ (consequence severity score + 1).</strong> A lower score indicates a poorer candidate. Even a workflow with clear rules can score low if an error would have serious consequences.</p>
+<p>For example, two workflows each score 4 for rule-based specification. If the first scores 1 for consequence severity, its automation potential is 4 ÷ (1 + 1) = 2. If the second scores 3 for consequence severity, its automation potential is 4 ÷ (3 + 1) = 1. The second ranks lower because an error would have more serious consequences.</p>
+<details>
+<summary>View the automation assessment matrix as an image</summary>
+<p><a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/2D-Automation-AssessmentMatrix.png"><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/2D-Automation-AssessmentMatrix.png" alt="Score definitions and the automation potential formula." loading="lazy"></a></p>
+</details>
+<p>For each workflow, write a justification of at least 100 words. Your justification must:</p>
+<ul>
+<li>Explain both your rule-based score and your consequence severity score.</li>
+<li>Use at least four of these course terms: rule-based, high-stakes, reversibility, trigger, blast radius, automation potential, conditional branch, orchestration.</li>
+</ul>
+<p><strong>Too vague:</strong> “This workflow has medium automation potential because some steps require judgment.” The reader cannot tell which step needs judgment or how you chose the score.</p>
+<p><strong>Excerpt from a specific justification:</strong> “Step 3 checks the duplicate payment spreadsheet. This step is fully rule-based. It uses a yes-or-no test: does the invoice number appear more than once in column A? I gave consequence severity a 4 because a missed duplicate affects an external vendor. Reversibility comes at a cost. Someone must reverse the payment manually and notify the vendor.”</p>
+<p>Use your two automation-potential scores to decide which workflow to discuss in each step.</p>
+<ul>
+<li><strong>If the scores differ,</strong> use the lower-scoring workflow for the analysis below and the higher-scoring workflow for Step 4.</li>
+<li><strong>If the scores tie,</strong> report the tie. Choose the workflow you would automate first and explain why. Use that workflow for Step 4 and the other one for the analysis below.</li>
+</ul>
+<p>For the workflow you are analyzing here, explain in one sentence how its need for human judgment, the consequences of an error, or both contributed to its score.</p>
+<h3 id="step-4---paradigm-selection-reflection-20-minutes">Step 4 - Paradigm Selection Reflection [~20 minutes]</h3>
+<p>Write a 200-word reflection on the workflow you selected to automate first in Step 3. Address the following question:</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Question</th></tr></thead><tbody><tr><td align="left">For this workflow, which automation paradigm - no-code, low-code, or code-first - is most likely appropriate, and why? Reference at least two specific trade-off criteria from the Automation Paradigms Comparison Diagram (Chapter 2) and name one specific tool as your recommended implementation platform.</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">HINT</th></tr></thead><tbody><tr><td align="left">In Step 4, justify your choice using the workflow's requirements, not a general preference. 'I would choose no-code because it is easier' does not explain why it suits this workflow. A more specific excerpt is: 'I would choose no-code using self-hosted n8n Community Edition. For flexibility, the workflow needs no custom logic beyond conditional routing, which n8n's visual nodes can handle without Python. For data governance, the workflow uses internal-only data and does not require third-party API authentication. Self-hosting gives my organization control over the n8n deployment. However, these facts alone do not establish low risk. I would still check where data is sent, who can access it, and how long it is retained.'</td></tr></tbody></table>
+<p><strong>Workflow Audit Project - Rubric</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Criterion</th><th align="right">Weight</th><th>4 — Distinguished</th><th>3 — Proficient</th><th>2 — Developing</th></tr></thead><tbody><tr><td>Completeness</td><td align="right">25%</td><td>All 10 fields are specific (five per workflow). All conditional branches are identified.</td><td>All 10 fields are present, with one or two missing conditional branches or incomplete time estimates.</td><td>One or two fields are missing or too vague across the two workflows (for example, “uses email”).</td></tr><tr><td>Accuracy and specificity of workflow mapping</td><td align="right">25%</td><td>Both workflows come from actual practice. Each step specifies the tool or system, input and output formats, and whether judgment is required.</td><td>Steps name the tools, but two or three steps omit the input or output format. One workflow may be partly generic.</td><td>Steps name categories instead of specific tools. The workflows appear hypothetical or generic.</td></tr><tr><td>Assessment matrix reasoning (Step 3)</td><td align="right">30%</td><td>Each justification uses at least 100 words and at least four course terms. The formula is applied correctly. The justification makes a persuasive case for the lower ranking or, if the scores tie, for which workflow to automate first.</td><td>The formula is correct. Justifications are present but are 80 words or fewer or are missing at least two course terms.</td><td>Vague or circular justifications. Formula misapplied. The lower-scoring workflow is unidentified, or a tie is left unresolved.</td></tr><tr><td>Paradigm selection reflection (Step 4)</td><td align="right">20%</td><td>The 200-word reflection names at least two diagram criteria, links the paradigm to workflow properties, and justifies one specific tool.</td><td>The reflection is at least 150 words, cites one criterion, and names a tool without justifying it.</td><td>Under 100 words. No diagram criteria cited. Paradigm choice unsupported.</td></tr></tbody></table>
+<details>
+<summary>View the workflow audit rubric as an image</summary>
+<p><a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/images/WorkflowAuditProject-Rubric.png"><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/WorkflowAuditProject-Rubric.png" alt="Four weighted criteria and their performance levels." loading="lazy"></a></p>
+</details>
+<h2 id="e-peer-discussion--30-min">e. Peer Discussion (~ 30 min)</h2>
+<h3 id="step-1-discussion-post---workflow-automation-insight-20-minutes">Step 1 Discussion Post - Workflow Automation Insight [~20 minutes]</h3>
+<p><strong>Discussion Prompt</strong></p>
+<p>Describe one workflow from your Workflow Audit that surprised you - either because it turned out to
+be a better automation candidate than you expected, or a worse one. What specifically made the
+difference? <strong>Reference at least one course concept from Module 1</strong> in your post (e.g., rule-based
+specification, consequence severity, automation paradigm, agent loop, blast radius).</p>
+<p>Reply to at least one classmate's post by asking a clarifying question or offering an alternative
+assessment of their workflow's automation potential.</p>
+<p><strong>Post Requirements</strong></p>
+<ul>
+<li>Initial post: 100–150 words. Name the workflow. State whether it was a better or worse candidate than
+expected. Identify the specific property (rule-based score, consequence severity, or a particular step's
+judgment requirement) that drove the surprise.</li>
+</ul>
+<h3 id="step-2-peer-reply-10-minutes">Step 2 Peer reply [~10 minutes]</h3>
+<ul>
+<li>Peer reply: 50–80 words. Either ask one specific clarifying question about your classmate's
+assessment ('You scored the consequence severity at 3 - what specific reversal mechanism did you
+assume that brought the score down from 5?') or offer an alternative assessment citing the course
+framework.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">NOTE</th></tr></thead><tbody><tr><td align="left">A substantive peer reply names your classmate's specific workflow and refers to the scores or judgment requirement they discussed. General agreement alone is not enough.</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left"><a href="module-2-overview.html">Module 2</a></th></tr></thead><tbody><tr><td align="left">In Module 2 you will build a multi-tool agent in LangChain. Keep your completed Workflow Audit for later projects.</td></tr></tbody></table>
+<hr>
+<p>Created: 04/22/2026 (C. Lizarraga) <br>
+Updated: 09/23/2026 (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-1-2-addendum.html">← Reading guides</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-1%3A-Activities">View this lesson on the wiki</a></article></main></html>

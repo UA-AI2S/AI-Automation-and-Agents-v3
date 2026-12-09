@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 · Activities | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details open><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html" aria-current="page">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 3 · Activities</h1>
+<h2 id="total-recall-memory-architectures-and-retrieval-augmented-generation">Total Recall: Memory Architectures and Retrieval-Augmented Generation</h2>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Path-to-AI-Memory.png" alt="Module map covering memory, document retrieval and evaluation." width="900" loading="lazy"></p>
+<p><a href="module-3-foundational-concepts.html">Read the text description of the module map</a>.</p>
+<h2 id="a-self-check-prompts-30-minutes">a. Self-Check Prompts (~30 minutes)</h2>
+<p>Use the prompts below to check what you remember. Work in your notes or on paper. These prompts are for practice and carry no grade. Revisit the relevant reading if you get stuck.</p>
+<p><strong>Prompt 1 - Parametric vs. Non-Parametric Memory</strong></p>
+<p>In your own words, explain the difference between parametric and non-parametric memory. Give one concrete example from a professional domain (healthcare, legal, education, etc.) where non-parametric memory would be essential.</p>
+<p><strong>Prompt 2 - Six-Stage RAG Pipeline</strong></p>
+<p>Name each of the six functional stages of a RAG pipeline with a brief description of what happens at each stage.</p>
+<p><strong>Prompt 3 — Conversational Memory Patterns</strong></p>
+<p>A debugging assistant runs sessions of 40 or more turns, and users often refer to decisions made 25 turns earlier. Which memory pattern (Buffer, Window, Summary, or Hybrid) would you choose? Name one detail that your choice might lose, and how you would detect that loss.</p>
+<p><strong>Prompt 4 — Retrieval Optimization</strong></p>
+<p>Your corpus contains the same policy paragraph in many documents, and answers cite it four times. Which retrieval setting would you try first? Describe what you would look for in the retrieved passages and which RAGAS score could help you judge the change.</p>
+<p><strong>Prompt 5 - RAGAS Diagnostic Interpretation</strong></p>
+<p>Your RAG system scores high on context recall and low on faithfulness. Compare the answer with the retrieved passages. What would you check to decide whether retrieval, generation, or both contributed? Describe one change you would test and why.</p>
+<h2 id="b-guided-lab-exercise--a-rag-agent-with-memory-2-hrs">b. Guided Lab Exercise — A RAG Agent with Memory (~2 hrs)</h2>
+<p><strong>Files and setup</strong></p>
+<ul>
+<li>Open the notebook below in Google Colab using your Google account. It expects two PDFs: <code>Module3_Lab_Corpus.pdf</code> and <code>Module3_Lab_Corpus_2.pdf</code>. For step A3, it refers you to the Lab Notebook template in the course for the five test questions. If you cannot find those materials, ask your instructor before running the notebook.</li>
+<li>The <strong>embedding model</strong> turns text into vectors for retrieval. The <strong>language model</strong> writes answers using the retrieved passages. The notebook defaults to OpenAI, which requires an API key and can incur charges. For the included retrieval exercises, you can instead set both <code>EMBEDDING_PATH</code> and <code>LLM_PROVIDER</code> to <code>"local"</code> in the Configuration cell. Colab then downloads and runs both models.</li>
+</ul>
+<p>In this lab, you will build a retrieval-augmented agent: a LangChain agent, like the one you built in Module 2, whose main tool searches a collection of documents. You will then give it conversational memory so it can answer follow-up questions.</p>
+<p><strong>Open the lab notebook:</strong> <a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module3/Module-3-Lab.ipynb">Module-3-Lab.ipynb</a></p>
+<h3 id="notebook-flow-summary">Notebook Flow Summary</h3>
+<p>The linked notebook covers retrieval in steps A1–A4. It builds a fixed chain that retrieves passages for every question and ends after you add a second document collection. The full assignment below also calls for an agent with memory and a project that uses a language model to evaluate results with RAGAS. If this is the only notebook you received, ask your instructor for the materials for those parts.</p>
+<ol>
+<li><strong>Load documents</strong> with <code>PyPDFLoader</code> (Stage 1), keeping page-level metadata.</li>
+<li><strong>Split and index</strong> the documents with <code>RecursiveCharacterTextSplitter</code> (Stage 2; chunk size is measured in characters), embed them (Stage 3), and store them in a Chroma vector store (Stage 4).</li>
+<li><strong>Build a retrieval tool</strong> that returns the top k = 4 passages with their sources (Stage 5), and give it to a <code>create_agent</code> agent that writes grounded answers (Stage 6). Test it on the five evaluation queries.</li>
+<li><strong>Extend to multiple documents</strong> by adding a second corpus, and observe how retrieval precision changes.</li>
+<li><strong>Add conversational memory.</strong> Attach a checkpointer to the agent, ask a follow-up question that depends on an earlier turn (for example, "What about the second document?"), and record what the agent remembers. Then start a new <code>thread_id</code> and confirm that the memory does not carry over.</li>
+</ol>
+<h2 id="c-hands-on-project-retrieval-optimization-experiment-175-hrs">c. Hands-On Project: Retrieval Optimization Experiment (~1.75 hrs)</h2>
+<p>In this project, you will continue in the same notebook and run a controlled experiment on your RAG agent. You will change <strong>one setting at a time</strong>, keep everything else fixed, and measure the effect with RAGAS.</p>
+<h3 id="what-to-do">What to do</h3>
+<ol>
+<li><strong>Run 1 — Baseline:</strong> chunk_size = 256 characters, chunk_overlap = 25, similarity search, k = 4.</li>
+<li><strong>Run 2 — Larger chunks:</strong> chunk_size = 512 characters; everything else as in Run 1.</li>
+<li><strong>Run 3 — MMR retrieval:</strong> return to chunk_size = 256 and switch to MMR with <code>lambda_mult = 0.5</code>.</li>
+<li><strong>Run 4 (optional) — Metadata filtering:</strong> baseline settings plus a filter that restricts retrieval to one source document.</li>
+<li><strong>Score each run.</strong> Use RAGAS to score faithfulness, answer relevance, context precision, and context recall. Use the same five questions and reference answers for every run.</li>
+<li><strong>Complete the Experiment Log.</strong> Use one row per run. Record the setting, all four RAGAS scores, and average input tokens per query. Compare each variant with Run 1. In one sentence, use an example from a retrieved passage or an answer to explain a likely reason for the difference you observed.</li>
+<li><strong>Interpret the results for a non-technical stakeholder.</strong> In one paragraph, recommend a configuration and explain what the RAGAS scores mean in plain language.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">WHAT TO SUBMIT</th></tr></thead><tbody><tr><td align="left">Submit one <code>.ipynb</code> file through the course assignment. Include the guided lab (Steps 1–5) and the project (Experiment Log and interpretation), with all cells executed and output visible. Filename: <code>Module3_Lab_[YourName].ipynb</code>.</td></tr></tbody></table>
+<h2 id="d-peer-discussion-rag-corpus-design-for-your-domain-30-minutes">d. Peer Discussion: RAG Corpus Design for Your Domain (~30 minutes)</h2>
+<h3 id="part-1-discussion-post-20-min">Part 1: Discussion Post (~20 min)</h3>
+<p>Now that you have hands-on experience building and tuning a RAG pipeline, apply what you learned to your own domain. Post to the Module 3 Discussion Forum addressing the following:</p>
+<p><strong>Section 1 — Domain and Document Sources</strong></p>
+<p>Identify a specific domain where you would deploy a RAG system (your field of study, workplace, or a domain you're familiar with). List 2–3 document sources you would ingest into the knowledge base. For each source, specify: the document type (e.g., PDF reports, HTML documentation, spreadsheets, slide decks), approximate volume (number of documents or pages), and how frequently the content is updated.</p>
+<p><strong>Section 2 — Document Characteristics and Pipeline Challenges</strong></p>
+<p>Identify at least one feature of your documents that needs special handling. Examples include:</p>
+<ul>
+<li>Dense tables or structured data that text splitting could break apart</li>
+<li>Headings and sections whose boundaries fall between fixed-size cuts</li>
+<li>Code mixed with prose, or images paired with captions</li>
+<li>Specialized terms that general-purpose embeddings may represent poorly</li>
+<li>Documents in several languages</li>
+<li>Legal or regulatory text whose exact wording matters</li>
+</ul>
+<p>Use an observation from your experiment to explain how that feature would affect your chunking or retrieval strategy.</p>
+<p><strong>Section 3 — Configuration Choices Informed by Your Experiment</strong></p>
+<p>Name the chunking configuration you would try first and explain why. Choose a retrieval method (similarity search, MMR, or metadata filtering) and identify a feature of your corpus that supports that choice. Refer to a specific observation from your experiment. For example, “For the same question, Run 1 retrieved ___ and Run 3 retrieved ___. That matters for my documents because ___.”</p>
+<h3 id="part-2-peer-reply-10-min">Part 2: Peer Reply (~10 min)</h3>
+<p>Reply to at least one classmate's post. Your reply must do one of the following:</p>
+<ul>
+<li><strong>Identify a chunking or retrieval risk:</strong> Based on the document characteristics they described, identify a specific failure mode their proposed configuration might encounter. Explain why that failure mode is likely given their corpus properties.</li>
+<li><strong>Suggest an alternative approach:</strong> Propose a different chunking strategy, retrieval method, or preprocessing step that could better handle one of their document characteristics. Explain the tradeoff your suggestion introduces.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">WHAT TO SUBMIT</th></tr></thead><tbody><tr><td align="left"><strong>Initial post.</strong> Cover all three sections in your post. Submit it in the course’s Discussion thread before the reply deadline.</td></tr><tr><td align="left"><strong>Peer Reply</strong>: substantive engagement (≥100 words) identifying a risk or suggesting an alternative. Due by the module deadline.</td></tr></tbody></table>
+<hr>
+<p>Created: 05/14/2026 (C. Lizárraga) <br>
+Updated: 09/30/2026 (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-3-2-addendum.html">← Reading guides</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-3%3A-Activities">View this lesson on the wiki</a></article></main></html>

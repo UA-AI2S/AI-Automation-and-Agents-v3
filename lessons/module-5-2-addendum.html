@@ -1,0 +1,230 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 · Reading guides | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details open><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html" aria-current="page">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 5 · Reading guides</h1>
+<h1 id="module-52-reading-guides-and-quizzes">Module 5.2: Reading Guides and Quizzes</h1>
+<h2 id="production-deployment-evaluation-and-responsible-ai">Production Deployment, Evaluation, and Responsible AI</h2>
+<hr>
+<h2 id="chapter-1-reading-guide">Chapter 1 Reading Guide</h2>
+<h3 id="from-prototype-to-production">From Prototype to Production</h3>
+<p><strong>Assigned Reading:</strong> <a href="https://www.langchain.com/blog/the-agent-development-lifecycle">The Agent Development Lifecycle</a> (LangChain)
+<strong>Estimated time:</strong> 30 minutes</p>
+<hr>
+<h4 id="what-to-focus-on">What to Focus On</h4>
+<p><strong>Hidden Technical Debt (Sculley et al., 2015)</strong></p>
+<p>Prototype tests can miss five kinds of technical debt that become costly in production. For each one, identify what it is, how it appears in an agent system, and how to prevent it.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Category</th><th>Core idea</th></tr></thead><tbody><tr><td>Entanglement</td><td>Changing one component breaks another unexpectedly</td></tr><tr><td>Unstable data dependencies</td><td>Upstream data changes silently degrade behavior</td></tr><tr><td>Feedback loops</td><td>The system's outputs influence its future inputs</td></tr><tr><td>Configuration debt</td><td>Parameters scattered with no versioning or documentation</td></tr><tr><td>Undeclared consumers</td><td>Downstream systems depend on your output format without anyone tracking it</td></tr></tbody></table>
+<p><strong>The Production Stack</strong></p>
+<p>The chapter presents five infrastructure layers (containerization, orchestration, API gateway, secrets management, autoscaling). For each, know what it does and why it matters specifically for agents.</p>
+<p><strong>The assigned reading</strong> describes the agent development lifecycle. Look for how a team tests an agent before release. Then find one observation from a production run that could become a test for the next version.</p>
+<hr>
+<h4 id="active-reading-tasks">Active Reading Tasks</h4>
+<p><strong>Task A:</strong> For each of the five debt categories, write one sentence describing how it could appear in an agent system you built or proposed in this course.</p>
+<p><strong>Task B:</strong> Pick two layers from the production stack. For each, describe its job and one problem users could encounter if nothing in the deployment did that job.</p>
+<hr>
+<h2 id="chapter-2-reading-guide">Chapter 2 Reading Guide</h2>
+<h3 id="evaluating-ai-agents">Evaluating AI Agents</h3>
+<p><strong>Estimated time:</strong> 20 minutes (chapter content only)</p>
+<hr>
+<h4 id="what-to-focus-on-1">What to Focus On</h4>
+<p><strong>No Single Metric Is Enough</strong></p>
+<p>The chapter's central argument: accuracy alone is insufficient. Models that rank highly on accuracy often rank poorly on robustness or efficiency (Liang et al., 2022). Know all six evaluation dimensions and be able to give an example failure for each:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>What it measures</th></tr></thead><tbody><tr><td>Task accuracy</td><td>Correct outputs</td></tr><tr><td>Safety &#x26; alignment</td><td>Refuses harmful requests, stays in bounds</td></tr><tr><td>Resource efficiency</td><td>Token cost, latency, API calls</td></tr><tr><td>Robustness</td><td>Performance under unexpected inputs</td></tr><tr><td>Fairness &#x26; bias</td><td>Consistent across demographic groups</td></tr><tr><td>Observability</td><td>Diagnosable when failures happen</td></tr></tbody></table>
+<p><strong>LLM-as-Judge</strong></p>
+<p>When several answers could be correct, an LLM judge can score them against a rubric. Look at how the judge prompt describes the criteria, how its scores compare with human ratings, and where the judge model’s bias could affect a score.</p>
+<p><strong>CI/CD for Agents</strong></p>
+<p>Set release criteria for changes to prompts, tools, and models. Decide which failures block release and which cases need human review.</p>
+<hr>
+<h4 id="active-reading-tasks-1">Active Reading Tasks</h4>
+<p><strong>Task A:</strong> Name a change that improves one evaluation dimension and makes another worse. Which measure would you check before release? Give a threshold and say which result would block deployment.</p>
+<p><strong>Task B:</strong> A team wants to assess whether an agent’s written explanation follows from the evidence it cites. In 2–3 sentences, explain why matching one sample answer word for word would miss good explanations. How would you evaluate them and check the judge’s scores?</p>
+<hr>
+<h2 id="chapter-3-reading-guide">Chapter 3 Reading Guide</h2>
+<h3 id="observability">Observability</h3>
+<p><strong>Assigned Reading:</strong> <a href="https://docs.langchain.com/langsmith/observability-quickstart">LangSmith Observability Quickstart</a>
+<strong>Estimated time:</strong> 30 minutes</p>
+<hr>
+<h4 id="what-to-focus-on-2">What to Focus On</h4>
+<p><strong>Classical Signals + Agent-Specific Signals</strong></p>
+<p>Distinguish a timestamped event (log), a numerical measure (metric), and linked steps for one request (trace). For agents, look for recorded prompts, model responses, tool calls, inter-agent messages, token usage, and retrieval results.</p>
+<p><strong>LangSmith vs. Langfuse</strong></p>
+<p>The lab uses LangSmith’s LangGraph integration. Langfuse supports self-hosting; LangSmith has an enterprise self-hosted option. Check a representative run to see which fields your integration captures.</p>
+<p><strong>OpenTelemetry (OTel)</strong></p>
+<p>OpenTelemetry can send recorded steps to compatible backends. When changing backends, check a sample trace for the request, its child steps and durations, and the model fields you need.</p>
+<p><strong>What to Monitor</strong></p>
+<p>Six signals that indicate production problems:</p>
+<ol>
+<li>Error rate spike</li>
+<li>Token cost anomaly (often runaway loops or unbounded context)</li>
+<li>Retrieval quality degradation</li>
+<li>Safety/guardrail violations</li>
+<li>Tool call failure rate</li>
+<li>Latency above target</li>
+</ol>
+<p><strong>The assigned reading</strong> shows how to set up LangSmith tracing. Open the setup run tagged <code>verification-run</code> and identify the overall request and a recorded step inside it. For the Observability Report, use the ten lab runs tagged <code>module5-lab</code>.</p>
+<hr>
+<h4 id="active-reading-tasks-2">Active Reading Tasks</h4>
+<p><strong>Task A:</strong> Classify each of the following as a log, metric, or trace: (1) the sequence of tool calls during one user query, (2) average tokens per request over 24 hours, (3) a timestamped record that the agent called <code>web_search</code> with a specific query.</p>
+<p><strong>Task B:</strong> Your agent uses five times as many tokens as usual. The code has not changed. Name the monitoring signal and two possible causes from the chapter.</p>
+<hr>
+<h2 id="chapter-4-reading-guide">Chapter 4 Reading Guide</h2>
+<h3 id="security-risks-for-llm-applications">Security Risks for LLM Applications</h3>
+<p><strong>Assigned Video:</strong> <a href="https://www.youtube.com/watch?v=gUNXZMcd2jU">OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed</a> (IBM Technologies)
+<strong>Estimated time:</strong> 30 minutes (chapter) + 20 minutes (video)</p>
+<hr>
+<h4 id="what-to-focus-on-3">What to Focus On</h4>
+<p><strong>OWASP Top 10 for LLM Applications (2026)</strong></p>
+<p>OWASP lists ten major risks for LLM applications. For each risk, learn its name, explain it in plain language, and identify one way it could affect an agent.</p>
+<p>Key entries to internalize:</p>
+<ul>
+<li><strong>LLM01 Prompt Injection:</strong> Input alters the model's behavior in unintended ways</li>
+<li><strong>LLM02 Sensitive Information Disclosure:</strong> System exposes data through unauthorized channels</li>
+<li><strong>LLM03 Excessive Agency:</strong> Agent has too much functionality, too many permissions, or too much autonomy</li>
+<li><strong>LLM09 Vector and Embedding Weaknesses:</strong> Attackers manipulate what the model sees via retrieval, not via instructions</li>
+</ul>
+<p><strong>OWASP Top 10 for Agentic Applications (2026)</strong></p>
+<p>These extend the LLM Top 10 to autonomous agents. The Agentic list focuses on how autonomy, delegation, and multi-step execution amplify risks:</p>
+<p>Key entries to internalize:</p>
+<ul>
+<li><strong>ASI01 Agent Goal Hijack:</strong> Attacker redirects what the agent is trying to do</li>
+<li><strong>ASI06 Memory &#x26; Context Poisoning:</strong> False data planted in memory corrupts future reasoning</li>
+<li><strong>ASI07 Insecure Inter-Agent Communication:</strong> Messages between agents lack authentication</li>
+<li><strong>ASI08 Cascading Failures:</strong> One fault propagates across a multi-agent system</li>
+</ul>
+<p><strong>The Assigned Video</strong> covers the LLM Top 10 from a 2025 perspective. Use the video for examples. Match each name to the 2026 table in the lesson before using its number.</p>
+<hr>
+<h4 id="active-reading-tasks-3">Active Reading Tasks</h4>
+<p><strong>Task A:</strong> Pick an agent system you built or proposed in this course. Identify the three LLM Top 10 risks most relevant to it and explain why in one sentence each.</p>
+<p><strong>Task B:</strong> For each of the following scenarios, identify which Agentic Top 10 entry applies:</p>
+<ol>
+<li>
+<p>An attacker poisons a shared memory store so a downstream agent makes biased decisions.</p>
+</li>
+<li>
+<p>Agent A sends a forged message to Agent B, and Agent B acts on it without verifying the source.</p>
+</li>
+<li>
+<p>A malicious MCP server is loaded at runtime.</p>
+</li>
+</ol>
+<p><strong>Task C:</strong> For the three risks you picked in Task A, write one mitigation each that does not rely on the model behaving well. Use these as starting points for the capstone. You can choose risks from either list there. Explain how each safeguard addresses the risk you selected.</p>
+<hr>
+<h2 id="chapter-5-reading-guide">Chapter 5 Reading Guide</h2>
+<h3 id="responsible-ai-governance-compliance-and-accountability">Responsible AI: Governance, Compliance, and Accountability</h3>
+<p><strong>Assigned Video:</strong> <a href="https://www.youtube.com/watch?v=GELAXU9XReI">AI Governance and the EU AI Act: What Developers Need to Know</a> (~15 minutes)
+<strong>Estimated time:</strong> 25 minutes (chapter) + 15 minutes (video)</p>
+<hr>
+<h4 id="what-to-focus-on-4">What to Focus On</h4>
+<p><strong>NIST AI Risk Management Framework</strong></p>
+<p>NIST (the U.S. National Institute of Standards and Technology) provides guidance for managing AI risks. Know the four functions and what each does:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Govern</strong></td><td>Establish policies, roles, and accountability</td></tr><tr><td><strong>Map</strong></td><td>Identify uses, affected populations, and risks</td></tr><tr><td><strong>Measure</strong></td><td>Develop metrics and testing to produce evidence about the risk profile</td></tr><tr><td><strong>Manage</strong></td><td>Implement mitigations and review effectiveness</td></tr></tbody></table>
+<p>Follow the claims-processing agent through the four functions. Notice how the team identifies risks, measures them, chooses safeguards, and assigns responsibility.</p>
+<p><strong>EU AI Act: Four-Tier Classification</strong></p>
+<p>Know the four tiers (Unacceptable, High Risk, Limited Risk, Minimal Risk), what compliance obligations each carries, and one agent example per tier. Key points:</p>
+<ul>
+<li>Classification depends on deployment context, not architecture</li>
+<li>The same agent could be minimal or high risk depending on what decisions it informs</li>
+<li>Check the infringement and the applicable ceiling before citing a penalty. The chapter explains the €15 million and 3% ceilings and the rule for small and medium-sized enterprises. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99">Article 99</a></li>
+<li>Other jurisdictions are drafting similar frameworks, so this matters globally</li>
+</ul>
+<p><strong>Classifying Your Agent</strong></p>
+<p>Use the four chapter questions to describe the use. Then check a listed criterion, including the conditions for any exception. A person reviewing the output is one fact to consider when checking its influence on a decision.</p>
+<p><strong>Human-in-the-Loop (HITL)</strong></p>
+<p>Use NIST to identify who is responsible. For high-risk systems covered by the Act, consult Article 14 on human oversight. Decide which action needs review, what the reviewer sees, and what happens if the reviewer rejects it.</p>
+<p><strong>Governance Artifacts</strong></p>
+<p>Four documentation types: model cards, system cards, risk registers, and incident response plans. Know what each documents and why they exist (demonstrating accountability).</p>
+<p><strong>The Assigned Video</strong> covers the EU AI Act's four tiers and practical compliance obligations for developers.</p>
+<hr>
+<h4 id="active-reading-tasks-4">Active Reading Tasks</h4>
+<p><strong>Task A:</strong> Use the four questions to describe an agent you built or proposed. In two or three sentences, name the decision it informs, identify the relevant criterion in the Act, and explain how the facts fit. If an important fact is missing, name it.</p>
+<p><strong>Task B:</strong> For the same agent, write one sentence for each NIST RMF function describing what it would look like in practice (using the claims-agent example in the chapter as a model).</p>
+<hr>
+<hr><nav class="turn" aria-label="Previous and next pages"><a href="module-5-foundational-concepts.html">← Foundational Concepts</a><a href="module-5-activities.html">Activities →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-5.2-Addendum">View this lesson on the wiki</a></article></main></html>

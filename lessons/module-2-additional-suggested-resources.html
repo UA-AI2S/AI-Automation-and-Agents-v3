@@ -1,0 +1,428 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 2 · Additional Suggested Resources | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details open><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html" aria-current="page">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 2 · Additional Suggested Resources</h1>
+<h1 id="24-additional-suggested-resources">2.4 Additional Suggested Resources</h1>
+<p>This page complements the Module 2 lessons with reference notes and runnable code examples. It is optional, but it is the most direct bridge between the Chapter 1–3 concepts and the code you write in the Guided Lab and the Hands-On Project.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Version note.</strong> All code on this page uses LangChain 1.x and its <code>create_agent</code> function, which replaces the legacy <code>AgentExecutor</code>, <code>create_react_agent</code> and <code>create_tool_calling_agent</code> APIs. The examples were tested with <code>langchain</code> 1.4. If you find older tutorials that import <code>AgentExecutor</code> from <code>langchain.agents</code>, they will not run on current versions; see the migration table in Section 9.</p>
+</blockquote>
+
+<h2 id="1-primary-llm-agent-reasoning-paradigms">1. Primary LLM Agent Reasoning Paradigms</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Paradigm</th><th align="left">Structure</th><th align="left">Relative cost</th><th align="left">Best suited for</th></tr></thead><tbody><tr><td align="left"><strong>Chain-of-Thought (CoT)</strong></td><td align="left">A single linear sequence of intermediate reasoning steps, using the model's learned (parametric) knowledge and information supplied in the prompt. CoT prompting itself does not call external tools.</td><td align="left">Low: one generation per answer.</td><td align="left">Arithmetic, symbolic and logical problems that benefit from step-by-step deduction and do not require retrieving new information during the task.</td></tr><tr><td align="left"><strong>ReAct (Reason + Act)</strong></td><td align="left">A linear loop that interleaves reasoning (Thought) with tool use (Action) and the tool's result (Observation), repeated until the model can answer.</td><td align="left">Moderate: one model call per loop iteration.</td><td align="left">Multi-hop questions and workflows that need live or external information and adapt as results arrive.</td></tr><tr><td align="left"><strong>Tree of Thoughts (ToT)</strong></td><td align="left">Generates several candidate reasoning steps at each stage, evaluates them (with a heuristic or the model itself), and searches the resulting tree with breadth-first or depth-first search, including backtracking.</td><td align="left">High: many generations and evaluations per problem.</td><td align="left">Problems with a large solution space, where intermediate steps can be evaluated and early mistakes are costly.</td></tr><tr><td align="left"><strong>Language Agent Tree Search (LATS)</strong></td><td align="left">Uses Monte Carlo Tree Search (MCTS) to explore alternative reasoning and action paths. After an unsuccessful attempt, the model can reflect on what to try next. Each node represents the task input and the reasoning, actions and observations along a path so far. The search uses both model evaluations and feedback from the environment to guide exploration.</td><td align="left">High: many model and tool calls per task, plus state management for the tree.</td><td align="left">Tasks such as coding or web navigation where exploring alternatives and checking feedback can justify the extra cost and time.</td></tr></tbody></table>
+<p>Cost labels are a rough guide for the basic approaches shown, not a fixed ranking. Actual cost depends on the model, tokens processed and generated, search settings and tools used.</p>
+<p>Together, these paradigms show how linear reasoning can be extended with tool use, branching search, or both. The Chapter 1 lesson develops this progression, and the Chapter 5 lesson explains how to choose among them.</p>
+<hr>
+<h2 id="2-the-react-loop">2. The ReAct Loop</h2>
+<p>ReAct (Yao et al., 2023) runs a repeated cycle of three phases:</p>
+<ul>
+<li><strong>Thought.</strong> The model reviews the conversation so far, identifies what information is missing, and decides on the next step.</li>
+<li><strong>Action.</strong> The model selects a tool and specifies its arguments.</li>
+<li><strong>Observation.</strong> The tool runs and returns a result, which is added to the agent's context.</li>
+</ul>
+<p>After each Observation, the model decides whether it has enough information. If it does, the loop ends and the agent produces its <strong>final answer</strong>. If not, the cycle repeats with a new Thought. A configured step limit can also end the run. If the agent hits that limit, check whether it actually finished the task.</p>
+<blockquote>
+<p>[!TIP]
+<strong>One loop, three sets of names.</strong> The ReAct paper uses Thought / Action / Observation. Some lessons shorten these to Thought / Act / Observe. In <code>create_agent</code>, an assistant message can include a written reasoning step (Thought) and a <em>tool call</em> (Action). A <em>tool message</em> contains the tool's result (Observation). A tool call may appear without a written Thought. Section 7 shows how to read these messages.</p>
+</blockquote>
+<hr>
+<h2 id="3-react-compared-with-tree-of-thoughts">3. ReAct Compared with Tree of Thoughts</h2>
+<p>The main difference is how each paradigm explores solutions.</p>
+<ul>
+<li><strong>ReAct</strong> follows one path. The agent thinks, acts, observes the result and continues. This pattern is useful in production when the next action depends on what a tool returns.</li>
+<li><strong>Tree of Thoughts</strong> explores several paths. It branches into alternative reasoning steps, scores each branch and pursues the most promising ones, backtracking when a branch fails. The branches can be explored one at a time.</li>
+</ul>
+<p><strong>The trade-off.</strong> Basic ReAct avoids the extra work of searching multiple branches. It can revise its plan after tool results, but an early wrong assumption may still carry through to the final answer. ToT evaluates alternative reasoning paths and can backtrack, but a single problem may take dozens of model calls. The number depends on how many branches the search explores and how far it follows them.</p>
+<p>LATS combines branching search with tool use and self-reflection. It uses both model evaluations and feedback from the environment to guide the search. These steps add work. Actual cost and response time depend on the task, model, number of steps, search settings and tools used.</p>
+<hr>
+<h2 id="4-the-beliefdesireintention-bdi-architecture">4. The Belief–Desire–Intention (BDI) Architecture</h2>
+<p>The BDI architecture is a classic model from agent research that describes an agent's decision-making in terms of three mental states:</p>
+<ul>
+<li><strong>Beliefs.</strong> Information the agent treats as true about its environment, such as a retrieved record showing that a task is in progress. This information may be incomplete or wrong.</li>
+<li><strong>Desires.</strong> Outcomes the agent would like to achieve, such as giving the user an accurate task-status report. The user's request and system prompt can supply objectives, but the agent may have several objectives that cannot all be met.</li>
+<li><strong>Intentions.</strong> The specific plans and action sequences the agent commits to carrying out to pursue its objectives. For example, checking the task's current status with a tool before reporting back.</li>
+</ul>
+<p>BDI is useful as a lens for analyzing modern agents. In <code>create_agent</code>, the message history (Section 5) records the conversation, including tool calls and results. Information in that history, the prompt and the model's learned knowledge can inform its beliefs. The user's request and system prompt can supply objectives (desires). Selected tool calls can express steps in a committed plan (intentions). These examples use BDI vocabulary; they do not establish that the agent implements a formal BDI architecture.</p>
+<hr>
+<h2 id="5-functional-components-of-a-tool-calling-agent-in-create_agent">5. Functional Components of a Tool-Calling Agent in <code>create_agent</code></h2>
+<p>A tool-calling agent can be described by four functional components. The table shows how each one is realized in <code>create_agent</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Component</th><th align="left">Role</th><th align="left">In <code>create_agent</code></th></tr></thead><tbody><tr><td align="left"><strong>Model (LLM backbone)</strong></td><td align="left">Interprets the request, reasons, and decides which tool to call or when to answer.</td><td align="left">The <code>model</code> argument: a chat model instance or a provider string such as <code>"openai:gpt-4o-mini"</code>. The model must support tool calling.</td></tr><tr><td align="left"><strong>Tool registry</strong></td><td align="left">The set of available tools, each with a name, a description and an argument schema that tell the model what it can do.</td><td align="left">The <code>tools</code> argument: functions decorated with <code>@tool</code>, <code>BaseTool</code> objects, or tool schemas. The docstring becomes the tool description.</td></tr><tr><td align="left"><strong>Tool executor</strong></td><td align="left">Runs the tool the model selected, with the arguments the model generated, and returns the result.</td><td align="left">Built in. The agent's tool node executes each tool call and adds the result to the conversation as a <code>ToolMessage</code>.</td></tr><tr><td align="left"><strong>Memory</strong></td><td align="left">Keeps track of the conversation, tool calls and observations so the model has context at each step.</td><td align="left">The agent's <strong>state</strong> includes a <code>messages</code> list that provides short-term memory within a run. A <code>checkpointer</code> saves that state so later invocations with the same conversation identifier (<code>thread_id</code>) can continue the conversation (Section 8.3).</td></tr></tbody></table>
+<p><strong>Information flow during one task</strong></p>
+<ol>
+<li>The user's message, together with the system prompt and any earlier messages in the state, is sent to the model.</li>
+<li>The model reads the available tool descriptions and either answers directly or returns one or more <strong>tool calls</strong>: structured requests containing a tool name and arguments.</li>
+<li>The tool executor runs each requested tool and appends the result to the state as a tool message.</li>
+<li>The updated message list is sent back to the model, which evaluates the new information.</li>
+<li>The loop repeats until the model returns a message with no tool calls. That message is the final answer.</li>
+</ol>
+<p>Because the model returns tool calls as structured data rather than as text, <code>create_agent</code> does not need a separate output parser to turn the model's text into a tool call, and there is no <code>agent_scratchpad</code> placeholder in the prompt. The message list itself is the scratchpad.</p>
+<hr>
+<h2 id="6-building-a-react-agent-with-create_agent">6. Building a ReAct Agent with <code>create_agent</code></h2>
+<p>The example below builds a project-assistant agent with two tools. Both use fixed sample data: <code>get_task_status</code> looks up a sample task, while <code>search_docs</code> returns the same passage for every query.</p>
+<p>Notice how much of the specification work is in the tool docstrings. Chapter 2's five-question discipline covers:</p>
+<ol>
+<li>What the tool does.</li>
+<li>When to use it and when not to.</li>
+<li>Its arguments.</li>
+<li>Its output.</li>
+<li>Its error states.</li>
+</ol>
+<p>The task tool documents <code>NOT_FOUND</code> for a missing task. The simplified search example does not demonstrate a failed search. Section 8.2 introduces tool-error handling.</p>
+<pre><code class="language-python"># pip install -U langchain langchain-openai
+from langchain.agents import create_agent
+from langchain.tools import tool
+
+@tool
+def get_task_status(task_id: str) -> str:
+    """Look up the current status of a project task.
+
+    Use this tool when the user asks about the progress, owner, or due date
+    of a specific task. Do not use it for questions about documentation.
+
+    Args:
+        task_id: The task identifier, for example "task1".
+
+    Returns:
+        A one-line status string, or "NOT_FOUND" if the task does not exist.
+    """
+    statuses = {"task1": "In progress (owner: Ana, due Oct 15)"}
+    return statuses.get(task_id, "NOT_FOUND")
+
+@tool
+def search_docs(query: str) -> str:
+    """Simulate a search of the project documentation using a fixed sample passage.
+
+    Use this tool for questions about procedures, definitions, or policies.
+    Do not use it to check the status of a task.
+
+    Args:
+        query: A short plain-English search phrase (3-10 words).
+
+    Returns:
+        The same one-line sample passage for every query. This example
+        does not search a document collection.
+    """
+    return "Tasks move from 'In progress' to 'Review' when the owner opens a pull request."
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",          # any chat model that supports tool calling
+    tools=[get_task_status, search_docs],
+    system_prompt=(
+        "You are a project assistant. Use the tools to answer questions about "
+        "project tasks and documentation. If a tool returns NOT_FOUND, say so; "
+        "do not guess."
+    ),
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What's the status of task1?"}]}
+)
+print(result["messages"][-1].content)
+</code></pre>
+<p><strong>What changed from the legacy approach</strong></p>
+<ul>
+<li>There is no separate executor object. <code>create_agent</code> returns a runnable agent that contains the loop.</li>
+<li>The system prompt is a plain string passed as <code>system_prompt</code>. There is no prompt template with <code>{input}</code> and <code>{agent_scratchpad}</code> placeholders.</li>
+<li>The agent's input and output are a dictionary with a <code>messages</code> list, not <code>{"input": ...}</code> and <code>{"output": ...}</code>. The final answer is the last message.</li>
+</ul>
+<p>To use a local Ollama model instead of OpenAI, without paying for a model API:</p>
+<ol>
+<li>Install <code>langchain-ollama</code> in the Python environment running this example.</li>
+<li>Install and start Ollama on the computer that will run the model. In that computer's terminal, run <code>ollama pull llama3.2</code> to download the model.</li>
+<li>Add <code>from langchain_ollama import ChatOllama</code> to the imports above.</li>
+<li>In <code>create_agent</code>, replace <code>model="openai:gpt-4o-mini"</code> with <code>model=ChatOllama(model="llama3.2")</code>.</li>
+</ol>
+<p>Choose a model that supports tool calling. If you use a different model, download it and use the same name in <code>ChatOllama</code>.</p>
+<p>The model setting above assumes Python and Ollama run on the same computer. If Python runs in hosted Colab while Ollama runs on your computer, Colab needs network access to your Ollama server. Also set <code>ChatOllama</code>'s <code>base_url</code> to that server's reachable address.</p>
+<hr>
+<h2 id="7-reading-the-reasoning-trace">7. Reading the Reasoning Trace</h2>
+<p>In the legacy <code>AgentExecutor</code>, <code>verbose=True</code> printed intermediate execution logs. With <code>create_agent</code>, inspect <code>result["messages"]</code> to follow the user's request, model responses, tool calls and tool results. The code below adds familiar ReAct labels: <code>ACTION</code> includes the tool name and its arguments (Action Input), <code>OBSERVATION</code> shows the tool result, and <code>FINAL</code> shows the final answer.</p>
+<p>Here, <code>THOUGHT</code> labels model content returned alongside a tool call. That content may include a written reasoning step. A tool call can also appear without it. These messages help you diagnose failures, but they do not guarantee a complete or faithful record of the model's internal reasoning.</p>
+<pre><code class="language-python">for msg in result["messages"]:
+    if msg.type == "human":
+        print(f"USER:        {msg.content}")
+    elif msg.type == "ai" and msg.tool_calls:
+        if msg.content:                                  # optional model content
+            print(f"THOUGHT:     {msg.content}")
+        for call in msg.tool_calls:
+            print(f"ACTION:      {call['name']}({call['args']})")
+    elif msg.type == "tool":
+        print(f"OBSERVATION: {msg.content}")
+    elif msg.type == "ai":
+        print(f"FINAL:       {msg.content}")
+</code></pre>
+<p>Illustrative output with a written Thought (actual output may differ):</p>
+<pre><code class="language-text">USER:        What's the status of task1?
+THOUGHT:     I need the status of task1, so I'll check the task tracker.
+ACTION:      get_task_status({'task_id': 'task1'})
+OBSERVATION: In progress (owner: Ana, due Oct 15)
+FINAL:       task1 is in progress, owned by Ana and due October 15.
+</code></pre>
+<p>To watch the loop as it runs, stream the agent's updates. In the code below, <code>node</code> identifies which part of the agent produced each update:</p>
+<ul>
+<li><code>model</code>: tool calls (Actions), any accompanying written Thought, or the final answer.</li>
+<li><code>tools</code>: tool results (Observations).</li>
+</ul>
+<pre><code class="language-python">for step in agent.stream(
+    {"messages": [{"role": "user", "content": "What's the status of task1?"}]},
+    stream_mode="updates",
+):
+    for node, update in step.items():
+        if update is None:
+            continue
+        for message in update.get("messages", []):
+            print(f"Source: {node}")
+            message.pretty_print()
+</code></pre>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>The Thought may be empty.</strong> With native tool calling, many models return a tool call without any accompanying reasoning text. For Chapter 3 trace analysis, you can ask for a written Thought by adding this sentence to the system prompt in Section 6.</p>
+<p><em>"Before each tool call, state in one sentence what you need and why."</em></p>
+<p>Check the tool name and its arguments against the user’s request. If the model includes a written Thought, check whether the tool call also matches what the model said it needed.</p>
+<p>In production, a tracing tool such as LangSmith can show what each model or tool call received, what it returned, and how long it took. LangSmith can also estimate model costs from token counts and pricing.</p>
+</blockquote>
+<p>When a run goes wrong, use its trace to check for the five failure classes from Chapter 3:</p>
+<ul>
+<li><strong>Faulty reasoning:</strong> If a written Thought is available, check its assumptions and whether its conclusion follows from the evidence.</li>
+<li><strong>Incorrect tool selection:</strong> Check the tool call’s <code>name</code> to see whether the agent chose a tool suited to the task at that step.</li>
+<li><strong>Malformed tool call:</strong> If the agent chose the right tool, check its <code>args</code> for missing arguments, wrong or invented values, and formatting errors.</li>
+<li><strong>Observation misinterpretation:</strong> Compare the tool’s result with the assistant’s next message to see whether the assistant misread it.</li>
+<li><strong>Loop failure:</strong> Look for repeated calls that make no progress, or a final answer given before the agent had enough information.</li>
+</ul>
+<hr>
+<h2 id="8-structured-output-error-handling-limits-and-memory">8. Structured Output, Error Handling, Limits and Memory</h2>
+<h3 id="81-structured-output">8.1 Structured output</h3>
+<p>The project assistant can return a task report alongside its message history. The Pydantic model <code>TaskReport</code> defines the report’s format. It requires a task ID, the status from the tracker, and a confidence rating of <code>Low</code>, <code>Medium</code>, or <code>High</code> for how current that status is.</p>
+<p>In the example, <code>ToolStrategy(TaskReport)</code> gives the model a tool for submitting its final report. By default, if the report fails the format check, LangChain asks the model to correct it. The last line prints the validated report from <code>result["structured_response"]</code>.</p>
+<p>You can also use <code>ProviderStrategy</code> if the provider supports structured output directly. To let LangChain choose the strategy, pass <code>response_format=TaskReport</code>.</p>
+<pre><code class="language-python">from typing import Literal
+from pydantic import BaseModel, Field
+from langchain.agents.structured_output import ToolStrategy
+
+class TaskReport(BaseModel):
+    """Structured answer about a project task."""
+    task_id: str = Field(description="The task identifier that was looked up")
+    status: str = Field(description="Current status as reported by the tracker")
+    confidence: Literal["Low", "Medium", "High"] = Field(
+        description="Confidence that the status is current"
+    )
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",
+    tools=[get_task_status, search_docs],
+    system_prompt="You are a project assistant.",
+    response_format=ToolStrategy(TaskReport),
+)
+
+result = agent.invoke({"messages": [{"role": "user", "content": "Status of task1?"}]})
+print(result["structured_response"])
+# task_id='task1' status='In progress' confidence='High'
+</code></pre>
+<p>Requiring a confidence rating is one example of what Chapter 4 calls <em>output format constraints</em>. If you ask for the rating only in the system prompt, the model may leave it out. Here, <code>response_format</code> tells LangChain to check the report against <code>TaskReport</code>, so a report missing the rating fails validation.</p>
+<h3 id="82-error-handling-and-loop-limits">8.2 Error handling and loop limits</h3>
+<p><strong>Middleware</strong> is code that can monitor the agent’s model and tool calls or change what happens during a call. For example, it can log a call, retry it, stop the run, or pause for human approval.</p>
+<p>In the example below, a custom wrapper runs the tool and catches errors. If the model calls <code>divide</code> with zero as the divisor, the wrapper returns a structured error message (<code>ToolMessage</code>) to the model. The message names the tool, describes the error, and suggests checking the arguments. Two built-in limits allow up to five tool calls and up to ten model calls per run.</p>
+<pre><code class="language-python">import json
+from langchain.agents.middleware import (
+    wrap_tool_call, ToolCallLimitMiddleware, ModelCallLimitMiddleware,
+)
+from langchain_core.messages import ToolMessage
+
+@wrap_tool_call
+def structured_tool_errors(request, handler):
+    """Return a structured error to the agent instead of a raw traceback."""
+    try:
+        return handler(request)
+    except Exception as e:
+        return ToolMessage(
+            content=json.dumps({
+                "status": "error",
+                "tool": request.tool_call["name"],
+                "message": str(e),
+                "recommendation": "Check the arguments or try a different tool.",
+            }),
+            tool_call_id=request.tool_call["id"],
+        )
+
+@tool
+def divide(a: float, b: float) -> float:
+    """Divide a by b. Use for arithmetic only. Raises an error if b is 0."""
+    return a / b
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",
+    tools=[divide],
+    middleware=[
+        structured_tool_errors,
+        ToolCallLimitMiddleware(run_limit=5),     # at most 5 tool calls per run
+        ModelCallLimitMiddleware(run_limit=10),   # at most 10 model calls per run
+    ],
+)
+
+result = agent.invoke(
+    {"messages": [{"role": "user", "content": "What is 1/0?"}]},
+    config={"recursion_limit": 25},               # hard stop on total graph steps
+)
+</code></pre>
+<p>In this example, the tool limiter blocks a sixth tool call and returns an error message to the model, and the model can still respond. If the run needs an eleventh model call, the model limiter ends the run.</p>
+<p>The older <code>AgentExecutor</code> used <code>max_iterations</code> to limit its loop. Here, <code>recursion_limit=25</code> sets a limit on steps across the whole graph. In a simple loop, a model step followed by a tool step uses two steps. Allow extra steps for middleware and the final response. If the graph exceeds its limit, LangGraph raises <code>GraphRecursionError</code>.</p>
+<p>These limits prevent the agent from repeating steps indefinitely, addressing <em>loop failure</em> in Chapter 3. The wrapper tells the model what went wrong when a tool fails, addressing the <em>undocumented error</em> problem in Chapter 2.</p>
+<h3 id="83-memory-across-turns">8.3 Memory across turns</h3>
+<p>By default, each <code>invoke</code> call starts with only the messages you pass in. To let the agent remember earlier turns of a conversation, add a <strong>checkpointer</strong> and identify the conversation with a <code>thread_id</code>:</p>
+<pre><code class="language-python">from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",
+    tools=[get_task_status, search_docs],
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "session-1"}}
+agent.invoke({"messages": [{"role": "user", "content": "My name is Maria."}]}, config=config)
+result = agent.invoke({"messages": [{"role": "user", "content": "What is my name?"}]}, config=config)
+print(result["messages"][-1].content)   # the agent can answer from the earlier turn
+</code></pre>
+<p><code>InMemorySaver</code> keeps memory only while the program runs. Production systems use a database-backed checkpointer. Longer-term memory and retrieval are covered in Module 3.</p>
+<hr>
+<h2 id="9-migrating-from-agentexecutor-to-create_agent">9. Migrating from <code>AgentExecutor</code> to <code>create_agent</code></h2>
+<p>Use this table when you meet legacy code in tutorials, videos, or older notebooks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Legacy (<code>AgentExecutor</code>)</th><th align="left">Current (<code>create_agent</code>)</th></tr></thead><tbody><tr><td align="left"><code>from langchain.agents import AgentExecutor, create_tool_calling_agent</code> (or <code>create_react_agent</code>)</td><td align="left"><code>from langchain.agents import create_agent</code></td></tr><tr><td align="left">Two steps: build an agent, then wrap it in <code>AgentExecutor(agent=..., tools=...)</code></td><td align="left">One step: <code>agent = create_agent(model=..., tools=...)</code></td></tr><tr><td align="left"><code>PromptTemplate</code> or <code>ChatPromptTemplate</code> with <code>{input}</code> and <code>{agent_scratchpad}</code></td><td align="left"><code>system_prompt="..."</code>; the message list replaces the scratchpad</td></tr><tr><td align="left"><code>Tool(name=..., func=..., description=...)</code> from <code>langchain.tools</code></td><td align="left"><code>@tool</code> decorator with a docstring, from <code>langchain.tools</code></td></tr><tr><td align="left">Text output parsed for <code>Action:</code> / <code>Action Input:</code></td><td align="left">Native tool calls returned by the model as structured data</td></tr><tr><td align="left"><code>executor.invoke({"input": "..."})</code> → <code>result["output"]</code></td><td align="left"><code>agent.invoke({"messages": [...]})</code> → <code>result["messages"][-1].content</code></td></tr><tr><td align="left"><code>verbose=True</code></td><td align="left">Inspect or <code>stream</code> the message list; use tracing tools such as LangSmith</td></tr><tr><td align="left"><code>max_iterations=5</code></td><td align="left"><code>config={"recursion_limit": ...}</code> and/or call-limit middleware</td></tr><tr><td align="left"><code>handle_parsing_errors=True</code></td><td align="left">Usually unnecessary with native tool calls; handle tool errors with <code>wrap_tool_call</code> middleware</td></tr><tr><td align="left"><code>memory=ConversationBufferMemory(...)</code></td><td align="left"><code>checkpointer=InMemorySaver()</code> plus a <code>thread_id</code></td></tr><tr><td align="left">Output format requested in the prompt</td><td align="left"><code>response_format=</code> with a Pydantic schema</td></tr></tbody></table>
+<p>If you must run legacy code unchanged, the old classes are available in the separate <code>langchain-classic</code> package. New work in this course should use <code>create_agent</code>.</p>
+<hr>
+<h2 id="10-further-reading">10. Further Reading</h2>
+<ul>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/agents">Agents</a>: the main guide to <code>create_agent</code>.</li>
+<li>LangChain Documentation — <a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent"><code>create_agent</code> API reference</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/tools">Tools</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/middleware/overview">Middleware overview</a> and <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">built-in middleware</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/structured-output">Structured output</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/short-term-memory">Short-term memory</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/streaming">Streaming</a>.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/migrate/langchain-v1">LangChain v1 migration guide</a>.</li>
+<li>Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., &#x26; Cao, Y. (2023). <a href="https://arxiv.org/pdf/2210.03629">ReAct: Synergizing reasoning and acting in language models</a>. <em>International Conference on Learning Representations (ICLR 2023).</em></li>
+<li>Rao, A. S., &#x26; Georgeff, M. P. (1995). <a href="https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf">BDI agents: From theory to practice</a>. <em>Proceedings of the First International Conference on Multi-Agent Systems (ICMAS-95)</em>, 312–319.</li>
+<li>Rao, A. S. (1996, January). <a href="https://link.springer.com/chapter/10.1007/BFb0031845">AgentSpeak (L): BDI agents speak out in a logical computable language. In European workshop on modelling autonomous agents in a multi-agent world</a> (pp. 42-55). Berlin, Heidelberg: Springer Berlin Heidelberg.</li>
+</ul>
+<hr>
+<p>Created: 05/09/2026 (C. Lizárraga) <br>
+Updated: 09/30/2026 (C. Lizárraga)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-2-activities.html">← Activities</a><a href="module-3-overview.html">Overview →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2%3A-Additional-Suggested--Resources">View this lesson on the wiki</a></article></main></html>

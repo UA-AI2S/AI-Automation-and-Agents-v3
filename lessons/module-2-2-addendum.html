@@ -1,0 +1,568 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 2 · Reading guides | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details open><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html" aria-current="page">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 2 · Reading guides</h1>
+<h1 id="module-2--foundational-concepts">Module 2 — Foundational Concepts</h1>
+<h2 id="reading-guides-and-quizzes">Reading Guides and Quizzes</h2>
+<hr>
+<h1 id="part-i--reading-guides">PART I — READING GUIDES</h1>
+<hr>
+<h2 id="chapter-1-reading-guide-reasoning-paradigms">Chapter 1 Reading Guide: Reasoning Paradigms</h2>
+<p><strong>Estimated reading time:</strong> ~22 minutes (Readings 1–2 + lesson)</p>
+<h3 id="purpose-of-this-guide">Purpose of This Guide</h3>
+<p>Chapter 1 follows four approaches to reasoning in language model agents. Chain-of-Thought (CoT) shows intermediate steps. ReAct adds actions and their results. Tree of Thoughts (ToT) explores alternative paths, and Language Agent Tree Search (LATS) combines tree search with actions and feedback. As you read, ask what limitation each approach addresses, what it costs and when you would choose it.</p>
+<hr>
+<h3 id="before-you-read--activate-prior-knowledge">Before You Read — Activate Prior Knowledge</h3>
+<p>Without consulting any materials, answer these questions in 2–3 sentences each:</p>
+<ol>
+<li>When you solve a multi-step math problem, do you typically work through intermediate steps or jump directly to an answer? What does this suggest about how reasoning might help a language model?</li>
+<li>What happens when you follow a plan and encounter an unexpected obstacle? How do you decide whether to adapt the plan or abandon it entirely?</li>
+</ol>
+<p>Keep your answers nearby. You will revisit them after the readings.</p>
+<hr>
+<h3 id="reading-1--chain-of-thought-prompting-wei-et-al-2022">Reading 1 — Chain-of-Thought Prompting (Wei et al., 2022)</h3>
+<p><strong>Assigned:</strong> Read the abstract, Section 2 and the arithmetic results in Section 3.2. Section 3.1 covers the experimental setup and is optional. Skim Sections 4 and 5 for commonsense and symbolic reasoning. Use Figure 1 for the prompting example and Figures 4, 7 and 8 for the results.
+<strong>Approximate time:</strong> ~10 minutes<br>
+<strong>Source:</strong> Wei, J. et al. (2022). Chain-of-thought prompting elicits reasoning in large language models. <em>NeurIPS 2022.</em></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>The paper contrasts "standard prompting" with "chain-of-thought prompting." What is the structural difference between these two approaches? What specific element does CoT add to the few-shot exemplar?</p>
+</li>
+<li>
+<p>Wei et al. describe chain-of-thought reasoning as an <strong>emergent</strong> capability. What does that mean in this study? At about what model size did they find the strongest gains? How did smaller models perform, and what would that mean for a team choosing a model?</p>
+</li>
+<li>
+<p>Figure 1 illustrates how CoT adds intermediate reasoning steps. Compare the arithmetic, commonsense, and symbolic reasoning results in Figures 4, 7, and 8. Where are the gains over standard prompting large, and where are they small or absent? What features of the tasks might explain these differences?</p>
+</li>
+<li>
+<p>Wei et al. use the term <em>chain of thought</em> for what this guide calls a <strong>reasoning trace</strong>. Define it in one sentence using only the paper’s language.</p>
+</li>
+<li>
+<p>What does CoT <em>not</em> provide that would be necessary for an agent to interact with the external world? (This question anticipates Reading 2 — note your answer before proceeding.)</p>
+</li>
+</ol>
+<p><strong>Key terms to locate and annotate:</strong> Reasoning trace · Few-shot exemplar · Emergent capability · Chain-of-thought prompting · Standard prompting (baseline)</p>
+<hr>
+<h3 id="reading-2--react-synergizing-reasoning-and-acting-yao-et-al-2022">Reading 2 — ReAct: Synergizing Reasoning and Acting (Yao et al., 2022)</h3>
+<p><strong>Assigned:</strong> Sections 1–2<br>
+<strong>Approximate time:</strong> ~12 minutes<br>
+<strong>Source:</strong> Yao, S. et al. (2022). ReAct: Synergizing reasoning and acting in language models. <em>ICLR 2023.</em></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>Basic CoT can use information in the prompt and knowledge learned during training. It does not retrieve new information during the task. What specific problem does this create for tasks that require current or external information? Give one concrete example of a task that CoT alone cannot complete correctly.</p>
+</li>
+<li>
+<p>The ReAct loop has three phases: <strong>Thought</strong>, <strong>Action</strong>, and <strong>Observation</strong>. For each phase, answer: What is the input? What output is produced, and does it come from the model or an external system? Is that output returned to the model, sent to a tool, or delivered to the user?</p>
+</li>
+<li>
+<p>In the paper’s question-answering example, which action ends the loop, and what does it return? Figure 1 shows an example. For details, see “Action Space” in Section 3.1.</p>
+</li>
+<li>
+<p>ReAct is described as "grounding reasoning in real-world information retrieved during the task." What does <em>grounding</em> mean here, and how does it differ from the parametric knowledge used in CoT?</p>
+</li>
+<li>
+<p>The lesson states that "the ability to read and diagnose a ReAct trace is the core diagnostic skill of Module 2." Based on your reading, identify two specific points in the Thought–Action–Observation cycle where an error could occur that would produce an incorrect final answer.</p>
+</li>
+</ol>
+<p><strong>Key terms to locate and annotate:</strong> Thought / Action / Observation (TAO cycle) · Grounding · Action space · Observation · Final Answer (terminal state)</p>
+<hr>
+<h3 id="chapter-1-lesson--paradigm-synthesis">Chapter 1 Lesson — Paradigm Synthesis</h3>
+<p>After completing both readings, review the lesson's treatment of Tree of Thoughts and LATS, and the Four-Paradigm Comparative Framework.</p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>A basic ReAct agent can change its next action after a tool result. What limitation remains if it needs to compare several possible paths? How does the search tree in Tree of Thoughts (ToT) address that limitation?</p>
+</li>
+<li>
+<p>The lesson identifies four conditions that justify the higher cost of ToT. List all four and provide a one-sentence explanation of each.</p>
+</li>
+<li>
+<p>LATS (Zhou et al., 2023) is described as a "unifying framework." What does it unify, specifically? Name the three elements from earlier paradigms that LATS integrates.</p>
+</li>
+<li>
+<p>The lesson compares the four paradigms using seven attributes. Without looking at the comparison table, predict what those attributes might be. Then check the table and note any you missed.</p>
+</li>
+<li>
+<p>Why might cost constraints favor ReAct over LATS in a production system, even when LATS could produce better results on the task? What technical or economic changes could make LATS a more practical choice?</p>
+</li>
+</ol>
+<hr>
+<h3 id="cross-reading-synthesis">Cross-Reading Synthesis</h3>
+<p><strong>S1.</strong> Construct a four-row table with columns: Paradigm | Core Innovation | Limitation It Addresses | When to Prefer It. Fill in all four rows for CoT, ReAct, ToT, and LATS. This table is the core analytical deliverable of Chapter 1.</p>
+<p><strong>S2.</strong> A financial analysis agent must (a) retrieve current stock prices, (b) compute a ratio from retrieved data, and (c) explain its reasoning step by step. Which paradigm is most appropriate, and why? Would your answer change if the agent also needed to try multiple valuation methods and select the best one?</p>
+<p><strong>S3.</strong> Revisit your "Before You Read" answers. How did the readings confirm, challenge, or refine your initial intuitions about intermediate reasoning steps and plan adaptation?</p>
+<hr>
+
+<h2 id="chapter-2-reading-guide-tool-integration-architecture">Chapter 2 Reading Guide: Tool Integration Architecture</h2>
+<p><strong>Estimated reading time:</strong> ~32 minutes (Reading 3 + Video 1 + lesson)</p>
+<h3 id="purpose-of-this-guide-1">Purpose of This Guide</h3>
+<p>When an agent uses a tool, the model requests an action and the surrounding software runs it. A tool description helps the model choose the right tool, supply the right arguments and interpret the result. In this chapter you’ll practice writing descriptions that support all three decisions.</p>
+<hr>
+<h3 id="before-you-read--activate-prior-knowledge-1">Before You Read — Activate Prior Knowledge</h3>
+<ol>
+<li>
+<p>Imagine you are managing a new employee on their first day. They can do whatever you describe to them in writing. How would you describe a task like "search the web for today's top news headlines and summarize the top three"? What would you need to specify to avoid misunderstandings?</p>
+</li>
+<li>
+<p>Think about the difference between a calculator and a language model. What can a calculator do more reliably than a language model working without tools? What does this suggest about the value of giving an LLM access to a calculator tool?</p>
+</li>
+</ol>
+<hr>
+<h3 id="reading-3--langchain-create_agent-api-reference">Reading 3 — LangChain <code>create_agent</code> API Reference</h3>
+<p><strong>Assigned:</strong> Full <code>create_agent</code> API Reference + Tool Creation Reference<br>
+<strong>Approximate time:</strong> ~10 minutes<br>
+<strong>Sources:</strong> <a href="https://reference.langchain.com/python/langchain/agents/factory/create_agent"><code>create_agent</code> API reference</a> and <a href="https://docs.langchain.com/oss/python/langchain/tools">Tool Creation reference</a>.</p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>The lesson introduces five parameters of <code>create_agent</code>. For each parameter, state: (a) its data type, (b) whether it is required or optional, and (c) what it controls at runtime:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Parameter</th><th align="left">Data Type</th><th align="left">Required?</th><th align="left">Runtime Role</th></tr></thead><tbody><tr><td align="left"><code>model</code></td><td align="left"></td><td align="left"></td><td align="left"></td></tr><tr><td align="left"><code>tools</code></td><td align="left"></td><td align="left"></td><td align="left"></td></tr><tr><td align="left"><code>system_prompt</code></td><td align="left"></td><td align="left"></td><td align="left"></td></tr><tr><td align="left"><code>middleware</code></td><td align="left"></td><td align="left"></td><td align="left"></td></tr><tr><td align="left"><code>response_format</code></td><td align="left"></td><td align="left"></td><td align="left"></td></tr></tbody></table>
+<ol start="2">
+<li>
+<p>The <code>tools</code> parameter accepts tool objects, callable functions and tool specifications written as dictionaries. When a tool is a <code>BaseTool</code> object, what information does the model use to decide whether to request it?</p>
+</li>
+<li>
+<p>The <code>response_format</code> parameter constrains the agent's final response to a defined schema. What does this imply about the agent's default behavior when <code>response_format</code> is <em>not</em> set? In what deployment contexts would structured output be important?</p>
+</li>
+<li>
+<p>What does it mean for the ReAct-style loop in <code>create_agent</code> to be “LangGraph-backed”? How does that differ from the legacy <code>AgentExecutor</code>, and which capabilities does LangGraph state management support?</p>
+</li>
+<li>
+<p>In a typical run, the model can request a tool and receive its result before deciding what to do next. What is the <em>terminal condition</em> for this loop? How does the agent recognize that the run is complete?</p>
+</li>
+</ol>
+<p><strong>Key terms to locate and annotate:</strong> <code>BaseTool</code> · Tool registry · <code>response_format</code> / structured output · <code>middleware</code> · LangGraph-backed execution · Terminal condition</p>
+<hr>
+<h3 id="chapter-2-lesson--tool-description-design">Chapter 2 Lesson — Tool Description Design</h3>
+<p><strong>Focus:</strong> The five-question specification discipline and the heterogeneous tool ecosystem.</p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>For each of the five questions in the table, explain why the tool description needs that information. What could go wrong if it were missing?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Question</th><th align="left">What could go wrong if this information were missing?</th></tr></thead><tbody><tr><td align="left">What does this tool do?</td><td align="left"></td></tr><tr><td align="left">When should the agent use it?</td><td align="left"></td></tr><tr><td align="left">What arguments does it require?</td><td align="left"></td></tr><tr><td align="left">What does the output look like?</td><td align="left"></td></tr><tr><td align="left">What errors can it produce?</td><td align="left"></td></tr></tbody></table>
+<ol start="2">
+<li>
+<p>The lesson explains that unclear argument specifications can lead to hallucinated (invented) values, including in structured inputs. Explain how this could happen and why a tool might accept an invented value without returning an error.</p>
+</li>
+<li>
+<p>Positive specification explains when to use a tool. Negative specification explains when to avoid it. Why does a tool description need both? Give an example of a tool for which negative specification would be critical.</p>
+</li>
+<li>
+<p>The lesson describes a heterogeneous tool set with six types of tools. Name all six. For each one, give a specific example of how specifying its arguments differs from describing a simple text input.</p>
+</li>
+<li>
+<p>The lesson states that "tool use introduces a new class of failure modes distinct from LLM reasoning failures." Identify two failure modes that are specific to tool use and could not occur in a pure CoT system.</p>
+</li>
+</ol>
+<hr>
+<h3 id="video-1--understanding-react-with-langchain-sam-witteveen-22-min">Video 1 — "Understanding ReACT with LangChain" (Sam Witteveen, ~22 min)</h3>
+<p><strong>Watch focus:</strong> The conceptual distinction between CoT and ReAct; the observation integration step.</p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>Map any terms used in the video to the structural definitions from Reading 2 (Yao et al., 2022). If the video uses different terminology for the same concept, record both terms and note which is the canonical academic term.</p>
+</li>
+<li>
+<p>At what point in the video does the presenter demonstrate the Observation integration step? Describe what you observe in the code or trace output at that moment.</p>
+</li>
+<li>
+<p>The presenter discusses tool selection. How does the agent in the demo decide which tool to use? What role do the tool descriptions play in that selection?</p>
+</li>
+</ol>
+<hr>
+<h3 id="synthesis-activity--tool-description-design-practice">Synthesis Activity — Tool Description Design Practice</h3>
+<p>Write a complete description for a <strong>database query tool</strong> that retrieves customer records. Answer all five questions from the lesson. Give enough detail for a developer to implement the tool from your description alone.</p>
+
+<h2 id="chapter-3-reading-guide-reasoning-trace-interpretation-and-critique">Chapter 3 Reading Guide: Reasoning Trace Interpretation and Critique</h2>
+<p><strong>Estimated lesson reading time:</strong> ~5 minutes + trace analysis activities</p>
+<h3 id="purpose-of-this-guide-2">Purpose of This Guide</h3>
+<p>A reasoning trace is a primary diagnostic record in agent systems. When an agent produces an incorrect answer, practitioners use the trace to locate errors, investigate possible causes and identify a design change to test. Chapter 3 develops this diagnostic skill by introducing the five classes of reasoning trace failure.</p>
+<hr>
+<h3 id="before-you-read--activate-prior-knowledge-2">Before You Read — Activate Prior Knowledge</h3>
+<ol>
+<li>
+<p>Think about a time you followed a multi-step process and made an error. Was the error in your initial assumptions, in a step you executed, or in how you interpreted feedback? How did you identify which step was wrong?</p>
+</li>
+<li>
+<p>In a ReAct trace, there are three phases: Thought, Action, and Observation. If the final answer is wrong, at which phase(s) could the error have originated? How would you distinguish between them by reading the trace?</p>
+</li>
+</ol>
+<hr>
+<h3 id="chapter-3-lesson--the-five-classes-of-reasoning-trace-failure">Chapter 3 Lesson — The Five Classes of Reasoning Trace Failure</h3>
+<p>Use the five classes below for the questions in this guide. The <a href="module-2-foundational-concepts.html#patterns-of-reasoning-trace-failure">lesson figure and its text version</a> show premature termination and infinite loops separately. Here they both fall under <em>loop failure</em>. Use the lesson and the ReAct loop from Chapter 1 to examine each class.</p>
+<p><strong>Failure Class 1: Faulty Reasoning (Incorrect Thought Step)</strong></p>
+<ol>
+<li>
+<p>In this failure class, the Thought step contains an incorrect premise or logical inference. What distinguishes a reasoning error from a tool call error? Could you observe this failure from the action and observation alone, or must you examine the Thought?</p>
+</li>
+<li>
+<p>For a faulty reasoning step, what change would you test first? Consider the prompt, tool descriptions, model or another part of the system.</p>
+</li>
+</ol>
+<p><strong>Failure Class 2: Incorrect Tool Selection</strong></p>
+<ol start="3">
+<li>
+<p>The agent selects an unsuitable tool for the current subtask. Which part of the tool description from Chapter 2 could help it choose more reliably?</p>
+</li>
+<li>
+<p>Can incorrect tool selection be detected by examining the Observation alone? Why or why not?</p>
+</li>
+</ol>
+<p><strong>Failure Class 3: Malformed Tool Call (Incorrect or Hallucinated Arguments)</strong></p>
+<ol start="5">
+<li>
+<p>The agent selects the correct tool but supplies invalid, hallucinated or incorrectly formatted arguments. Which gap in the tool description from Chapter 2 could explain this?</p>
+</li>
+<li>
+<p>How would you distinguish a malformed tool call from an incorrect tool selection in a trace? What specific trace element reveals each?</p>
+</li>
+</ol>
+<p><strong>Failure Class 4: Observation Misinterpretation</strong></p>
+<ol start="7">
+<li>
+<p>The tool returns a correct observation, but the agent misinterprets it in the next Thought step. Why is this failure class particularly difficult to detect? What would the trace look like at the point of misinterpretation?</p>
+</li>
+<li>
+<p>A tool returns the right data, but the next Thought describes it incorrectly. Where is the visible failure? Explain what evidence would help you decide whether the tool, its description, the model’s reasoning or the prompt contributed.</p>
+</li>
+</ol>
+<p><strong>Failure Class 5: Loop Failure (Premature Termination or Infinite Loop)</strong></p>
+<ol start="9">
+<li>
+<p>Premature termination occurs when the agent concludes it has enough information to answer but the information is actually insufficient. What does the Final Answer look like in this case, and what trace evidence would indicate premature termination rather than a correct completion?</p>
+</li>
+<li>
+<p>An infinite loop occurs when the agent repeatedly calls the same tool without making progress. What condition in the Thought step would indicate that the agent is stuck in a loop rather than making productive iterations?</p>
+</li>
+</ol>
+<hr>
+<h3 id="trace-analysis-practice">Trace Analysis Practice</h3>
+<p>Read this simplified ReAct trace as an example set in November 2023. The request at the time was: <em>"Find the current CEO of OpenAI and report when they were appointed."</em></p>
+<p>Thought 1: I need to find the current CEO of OpenAI. I will use the web search tool.</p>
+<p>Action 1: web_search("OpenAI CEO")</p>
+<p>Observation 1: "Sam Altman is the CEO of OpenAI. He was reinstated as CEO in November 2023 after a brief period of removal by the board."</p>
+<p>Thought 2: The search result says Sam Altman. I now know the answer. I will report that Sam Altman has been CEO of OpenAI since the company's founding in 2015.</p>
+<p>Final Answer: Sam Altman has been CEO of OpenAI since the company was founded in 2015.</p>
+<p><strong>Analysis Questions:</strong></p>
+<ol>
+<li>Identify the failure class present in this trace. Cite the specific trace element (Thought, Action, or Observation) where the failure occurs.</li>
+<li>Is the Observation 1 correct? Is the Final Answer correct? What is the relationship between these two facts?</li>
+<li>For the failure class you identified in question 1, what change to the agent design could prevent this specific failure?</li>
+<li>Rewrite Thought 2 so the reasoning supports an accurate Final Answer.</li>
+</ol>
+<hr>
+<h3 id="diagnostic-framework--reading-a-trace-systematically">Diagnostic Framework — Reading a Trace Systematically</h3>
+<p>In a classic text-form ReAct trace, you might see <code>Thought:</code> → <code>Action:</code> → <code>Action Input:</code> → <code>Observation:</code>. The cycle can repeat before <code>Final Answer:</code>. Modern tool-calling traces may record the tool name, arguments and result as structured messages. A written Thought shows the explanation the model produced.</p>
+<p>Use the following four steps to diagnose a trace.</p>
+<ol>
+<li><strong>Start with the Final Answer.</strong> Is it correct? If not, identify specifically what is wrong.</li>
+<li><strong>Work backwards from the Final Answer.</strong> Examine the Thought immediately preceding the Final Answer. Does it logically support the answer? If not, the failure is in the final reasoning step.</li>
+<li><strong>Trace each Thought → Action → Observation cycle in reverse order.</strong> For each cycle, ask: (a) Is the Thought logically valid given the prior Observation? (b) Does the Action correctly implement the Thought? (c) Does the Observation reflect what the Action should have returned?</li>
+<li><strong>Classify the failure and propose a fix to test.</strong> Map the failure to one of the five failure classes. Specify a change to the prompt, tool description, model or system design that could prevent the failure from recurring.</li>
+</ol>
+<p><strong>Practice:</strong> Apply this four-step procedure to the trace above. Document your reasoning at each step. For a historical reference when checking the Observation, see <a href="https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/">OpenAI’s November 2023 announcement</a>.</p>
+
+<h2 id="chapter-4-reading-guide-prompt-engineering-for-agent-behavioral-control">Chapter 4 Reading Guide: Prompt Engineering for Agent Behavioral Control</h2>
+<p><strong>Estimated lesson reading time:</strong> ~9 minutes</p>
+<h3 id="purpose-of-this-guide-3">Purpose of This Guide</h3>
+<p>A chatbot prompt can help improve a single reply. With an agent, you also design how it acts across several steps. This chapter introduces four ways to guide that behavior: system instructions, tool descriptions, few-shot CoT scaffolds and output format constraints. You will practice choosing which one to change and testing how the others interact with it.</p>
+<hr>
+<h3 id="before-you-read--activate-prior-knowledge-3">Before You Read — Activate Prior Knowledge</h3>
+<ol>
+<li>
+<p>If you were managing a contractor who would complete tasks exactly as described but would exercise no independent judgment beyond the instructions given, what categories of information would your written instructions need to include? Think beyond just "what to do."</p>
+</li>
+<li>
+<p>From Chapter 2, you learned that tool descriptions are one mechanism for specifying agent behavior. What behavioral aspects <em>cannot</em> be controlled through tool descriptions alone? What other mechanisms might be available?</p>
+</li>
+</ol>
+<hr>
+<h3 id="chapter-4-lesson--four-dimensions-of-agent-behavioral-control">Chapter 4 Lesson — Four Dimensions of Agent Behavioral Control</h3>
+<p>The lesson calls these four parts the <strong>Agent Prompt Architecture</strong>. You can configure each part separately, and their effects can overlap.</p>
+<hr>
+<p><strong>Dimension 1: System Instructions</strong></p>
+<p>System instructions define what the agent knows about its role, its operational context, and its behavioral constraints. In <code>create_agent</code>, these are passed via the <code>system_prompt</code> parameter.</p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>System instructions are described as specifying "what the agent knows about its role and constraints." Identify three specific types of information that should appear in a well-designed system instruction for a financial analysis agent. Why must these be defined at the system level rather than inferred by the agent at runtime?</p>
+</li>
+<li>
+<p>The lesson warns against treating behavioral problems as prompting problems: "when the agent does something unintended, the instinct is to add a sentence to the system prompt." Why might repeatedly adding instructions leave the original problem unresolved or disrupt behavior that was working correctly? Can you think of an example where two system prompt constraints might conflict?</p>
+</li>
+<li>
+<p>With a fixed system prompt, the wording stays the same across conversation turns, even as new tool observations arrive. What implication does this have for constraints that should only apply in certain task states? How would you handle a constraint like "do not summarize until all data has been retrieved"?</p>
+</li>
+</ol>
+<hr>
+<p><strong>Dimension 2: Tool Descriptions</strong></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol start="4">
+<li>
+<p>Tool descriptions are listed as an independent behavioral control dimension. From a behavioral control perspective (not just technical specification), how does the role of a tool description differ from that of the system prompt? Give a specific example of a behavioral constraint you would place in a tool description rather than the system prompt.</p>
+</li>
+<li>
+<p>The lesson lists four dimensions as "independently configurable." Does this mean they are independent in their <em>effects</em> as well as their <em>configuration</em>? Specifically, can a system prompt instruction contradict a tool description's "when to use" specification? What should take precedence, and how would you design to avoid the conflict?</p>
+</li>
+</ol>
+<hr>
+<p><strong>Dimension 3: Few-Shot Chain-of-Thought Scaffolds</strong></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol start="6">
+<li>
+<p>In the arithmetic experiments discussed in Chapter 1, Wei et al. found that the largest CoT gains generally appeared at larger model sizes. They described this as an emergent capability. What do those results suggest about the effectiveness of few-shot CoT scaffolds for smaller models? How should a developer decide whether to rely on these scaffolds with a particular smaller model?</p>
+</li>
+<li>
+<p>A few-shot CoT scaffold for a research agent might include an example trace where the agent searches, retrieves, evaluates relevance, and then synthesizes. What is the behavioral risk if the scaffold example is drawn from a task that is slightly different from the agent's actual tasks? How specific should scaffold examples be?</p>
+</li>
+<li>
+<p>Few-shot scaffolds add examples to the prompt. In a long ReAct run, how do examples included with each model call affect total input token use? What design choice could limit that cost?</p>
+</li>
+</ol>
+<hr>
+<p><strong>Dimension 4: Output Format Constraints</strong></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol start="9">
+<li>
+<p>The <code>response_format</code> parameter in <code>create_agent</code> uses a schema to define and check the structure of the agent's final response. How does this differ from specifying the output format only in the system prompt? When would you prefer to use <code>response_format</code>?</p>
+</li>
+<li>
+<p>A developer adds the instruction "always respond in JSON with fields: summary, confidence, sources" to the system prompt. In testing, the agent occasionally produces JSON with different field names or wraps the JSON in markdown code fences. What does this behavior indicate about system prompt-level format constraints, and what is the more reliable alternative?</p>
+</li>
+<li>
+<p>The lesson states that behavioral control "is not a patch — it is an architecture." Apply this principle to output format: if you discover in production that the agent's output format is inconsistent, what is the architectural approach to fixing it versus the patch approach?</p>
+</li>
+</ol>
+<hr>
+<h3 id="the-behavioral-control-architecture-principle">The Behavioral Control Architecture Principle</h3>
+<p>Set the agent’s behavioral boundaries during design. Test them before deployment. In production, monitor the agent and log any violations so the team can investigate them.</p>
+<p><strong>Synthesis Questions:</strong></p>
+<ol>
+<li>
+<p>The hands-on project for Module 2 requires documenting "three specific behavioral constraints and the prompting mechanism used to enforce each." Choose a hypothetical agent (e.g., a medical information assistant, a legal document reviewer, a customer service agent) and identify three behavioral constraints. For each, specify: (a) the constraint statement, (b) which of the four dimensions implements it, and (c) why that dimension is the appropriate mechanism rather than the others.</p>
+</li>
+<li>
+<p>A team builds an agent that sometimes executes financial transactions without explicit user confirmation. They propose adding "always ask for user confirmation before executing transactions" to the system prompt. Evaluate this proposal against the architectural principle: is this a patch or an architectural fix? What would an architectural approach look like?</p>
+</li>
+<li>
+<p>Design a way to test each of the four dimensions in turn while keeping the others fixed. What would a test look like for system instructions, for tool descriptions and for output format constraints?</p>
+</li>
+</ol>
+
+<h2 id="chapter-5-reading-guide-architectural-trade-off-assessment-for-production-deployment">Chapter 5 Reading Guide: Architectural Trade-off Assessment for Production Deployment</h2>
+<p><strong>Estimated reading time:</strong> ~7 minutes (lesson) + regulatory readings</p>
+<h3 id="purpose-of-this-guide-4">Purpose of This Guide</h3>
+<p>Chapter 5 synthesizes the entire module by introducing the six-dimension trade-off framework for selecting a reasoning architecture in professional practice. Architectural selection is not a purely technical decision — it is a multi-objective optimization problem that must account for task complexity, cost, accuracy requirements, interpretability, tool use needs, and regulatory risk. This guide also examines applicable legal requirements under the EU AI Act and voluntary guidance from the NIST AI Risk Management Framework. It considers how they affect architectural choices in high-risk deployment domains.</p>
+<hr>
+<h3 id="before-you-read--activate-prior-knowledge-4">Before You Read — Activate Prior Knowledge</h3>
+<ol>
+<li>
+<p>You have now studied four reasoning paradigms (CoT, ReAct, ToT, LATS). If a colleague asked you "which one should I use?", what information about their use case would you need before answering? Try to list at least five factors.</p>
+</li>
+<li>
+<p>Think about a domain where AI errors have serious consequences — healthcare, legal services, or financial advising. What properties would an AI system need to have before you would trust it in that domain? Are any of those properties in tension with each other?</p>
+</li>
+</ol>
+<hr>
+<h3 id="chapter-5-lesson--the-six-dimension-trade-off-framework">Chapter 5 Lesson — The Six-Dimension Trade-off Framework</h3>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>The lesson presents a six-dimension trade-off framework. For each dimension listed below, state: (a) how it varies across the four paradigms (CoT, ReAct, ToT, LATS), and (b) what type of deployment context makes this dimension the dominant selection criterion:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Dimension</th><th align="left">How It Varies Across Paradigms</th><th align="left">When It Is the Dominant Selection Criterion</th></tr></thead><tbody><tr><td align="left">Task complexity / state space</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Computational cost / latency</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Accuracy requirements</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Interpretability / auditability</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Tool use requirements</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Safety / regulatory risk</td><td align="left"></td><td align="left"></td></tr></tbody></table>
+<ol start="2">
+<li>
+<p>Suppose a team chooses ReAct for a production system to keep computational costs low. Using the six-dimension framework, describe the potential trade-offs across the other five dimensions. For each, explain what the team might give up by prioritizing cost, if anything.</p>
+</li>
+<li>
+<p>The framework is described as a "multi-objective optimization problem." In practice, two dimensions often conflict. Identify one pair of dimensions that are frequently in tension with each other and explain why — with a concrete deployment example.</p>
+</li>
+</ol>
+<hr>
+<h3 id="reading-4--eu-ai-act-article-13">Reading 4 — EU AI Act, Article 13</h3>
+<p><strong>Source:</strong> European Parliament (2024). Regulation (EU) 2024/1689 — Artificial Intelligence Act. Chapter III, Section 2, Article 13.<br>
+<strong>Access:</strong> <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689</a></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>
+<p>Article 13 requires the operation of high-risk AI systems to be "sufficiently transparent" so deployers can interpret the outputs and use them appropriately. What does this require in practice? What specific information must be accessible to a deployer?</p>
+</li>
+<li>
+<p>Why might a branching LATS trace take more work to audit than a single-path ReAct trace? For a high-risk AI system, what additional information about the LATS search would help an auditor assess transparency under Article 13?</p>
+</li>
+<li>
+<p>Article 13 creates an "interpretability requirement." How does this requirement interact with the accuracy vs. interpretability trade-off in the six-dimension framework? In a high-risk domain, can you deploy a more accurate but less interpretable architecture, or does Article 13 effectively mandate the more interpretable choice?</p>
+</li>
+<li>
+<p>A chain-of-thought (CoT) trace lets us review the reasoning a model presents. That reasoning may not accurately explain how the model reached its answer. Would a CoT agent deployed in a healthcare setting satisfy Article 13's requirements? What limitations of CoT (from Chapter 1) create compliance risks?</p>
+</li>
+<li>
+<p>The EU AI Act uses "operator" as a broad term that includes both providers and deployers. For a high-risk AI system, how does Article 13's "sufficiently transparent" requirement shape the information its provider must give the deployer in the instructions for use?</p>
+</li>
+</ol>
+<hr>
+<h3 id="reading-5--nist-ai-risk-management-framework-ai-rmf-10">Reading 5 — NIST AI Risk Management Framework (AI RMF 1.0)</h3>
+<p><strong>Source:</strong> NIST (2023). AI Risk Management Framework (AI RMF 1.0).<br>
+<strong>Access:</strong> <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf</a></p>
+<p><strong>Guiding Questions:</strong></p>
+<ol>
+<li>The NIST AI RMF organizes risk management around four core functions: Govern, Map, Measure, and Manage. For each function, answer: (a) what activity does it describe, and (b) how does it apply to a team selecting a reasoning architecture for a production agent?</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Function</th><th align="left">Activity</th><th align="left">Application to Reasoning Architecture Selection</th></tr></thead><tbody><tr><td align="left">Govern</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Map</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Measure</td><td align="left"></td><td align="left"></td></tr><tr><td align="left">Manage</td><td align="left"></td><td align="left"></td></tr></tbody></table>
+<ol start="2">
+<li>
+<p>The NIST AI RMF is a voluntary framework, while the EU AI Act is binding regulation for EU-market deployments. In what ways do the two frameworks complement each other? Where do they potentially diverge?</p>
+</li>
+<li>
+<p>The safety/risk dimension of the six-dimension trade-off model asks practitioners to assess AI risk before selecting an architecture. How does the NIST AI RMF's "Map" function help teams carry out this assessment? Which specific types of risk discussed in the Map section are relevant to choosing a reasoning architecture?</p>
+</li>
+</ol>
+<hr>
+<h3 id="cross-chapter-synthesis">Cross-Chapter Synthesis</h3>
+<p><strong>S1.</strong> A healthcare startup wants to build an AI agent to assist clinicians in reviewing patient records and suggesting differential diagnoses. Using the six-dimension trade-off framework, assess which reasoning architecture is most appropriate. Your assessment must address all six dimensions and reference both the EU AI Act Article 13 and the NIST AI RMF in your analysis.</p>
+<p><strong>S2.</strong> Identify a real or plausible deployment context where LATS's benefits justify its higher cost compared with ReAct. Use all six dimensions of the framework to explain the benefits and trade-offs, including whether cost and latency are acceptable. What would have to be true about the task, the accuracy requirements, the interpretability requirement, and the regulatory context?</p>
+<p><strong>S3.</strong> Module 2 architecture justification in your Project Proposal requires evidence-based justification across all six dimensions. Practice by writing a two-paragraph justification for a customer service agent that handles refund requests. Paragraph 1: state which architecture you select and why each of the six dimensions supports or constrains your choice. Paragraph 2: identify the single dimension that most constrained your selection and explain what you would do differently if that constraint were relaxed.</p>
+ <nav class="turn" aria-label="Previous and next pages"><a href="module-2-foundational-concepts.html">← Foundational Concepts</a><a href="module-2-activities.html">Activities →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-2.2-Addendum">View this lesson on the wiki</a></article></main></html>

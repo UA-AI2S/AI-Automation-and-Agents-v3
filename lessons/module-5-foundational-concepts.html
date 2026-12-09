@@ -1,0 +1,447 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 5 · Foundational Concepts | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details open><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html" aria-current="page">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 5 · Foundational Concepts</h1>
+<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/From-Prototype-to-Production.png" width="900" alt="Roadmap from notebook prototype to production" loading="lazy">
+<p><strong>Reading the roadmap.</strong> On the left, the <a>Module 5 overview</a> describes five kinds of technical debt and five infrastructure layers, including secrets management. The site reliability engineering example connects a service-level objective with an error budget: the team sets a reliability target and tracks how much failure it can tolerate while meeting that target.</p>
+<p>On the right, Chapter 2 evaluates task accuracy, safety and alignment, resource efficiency, robustness, fairness and bias, and observability. Compare a judge model’s scores with independent human scores on the same answers. The lower panels connect tracing tools (LangSmith and Langfuse) with a question for the later chapters: when a run goes wrong, what evidence can the team inspect, and who is responsible for acting on it?</p>
+<h2 id="a-chapter-1-from-prototype-to-production">a. Chapter 1: From Prototype to Production</h2>
+<h3 id="i-chapter-1-lesson">i. Chapter 1 Lesson</h3>
+<h4 id="hidden-technical-debt-in-agent-systems">Hidden Technical Debt in Agent Systems</h4>
+<p>Technical debt is work a team will have to do later to maintain or change a system. Some of that work is easy to overlook while a prototype runs well. This chapter applies five examples from Sculley et al. (2015) to AI agents.</p>
+<p><strong>Entanglement.</strong> Changing one component unexpectedly affects behavior elsewhere.</p>
+<ul>
+<li><strong>In agent systems:</strong> You tweak one agent's system prompt, and a downstream agent that parses its output starts failing because the output format shifted subtly.</li>
+<li><strong>How to prevent it:</strong> Define explicit output schemas between agents so changes are caught by validation before they cascade.</li>
+</ul>
+<p><strong>Unstable data dependencies.</strong> Upstream data changes silently corrupt behavior.</p>
+<ul>
+<li><strong>In agent systems:</strong> Your RAG pipeline's retrieval quality degrades because the vector store was re-indexed with different chunking parameters.</li>
+<li><strong>How to prevent it:</strong> Run automated retrieval quality checks after any data source update.</li>
+</ul>
+<p><strong>Feedback loops.</strong> A deployed system's outputs influence its future inputs.</p>
+<ul>
+<li><strong>In agent systems:</strong> An agent saves an inaccurate summary to a shared knowledge base. A second agent cites it in a new summary and saves that summary there too. A later search can return both versions, making the original error look corroborated.</li>
+<li><strong>How to prevent it:</strong> Tag agent-generated content so it can be distinguished from original sources, and validate before reuse.</li>
+</ul>
+<p><strong>Configuration debt.</strong> Undocumented parameters make systems brittle.</p>
+<ul>
+<li><strong>In agent systems:</strong> Prompts, temperature settings, tool configurations, and model version selections are scattered across multiple files with no versioning, no tests, and no single source of truth.</li>
+<li><strong>How to prevent it:</strong> Store all configuration in a single versioned location and require changes to go through the same review process as code.</li>
+</ul>
+<p><strong>Undeclared consumers.</strong> Downstream systems depend on outputs without being tracked.</p>
+<ul>
+<li><strong>In agent systems:</strong> You change your agent's output format and discover that other processes were parsing that output. If the dependency isn't documented, there's no way to know the change will break anything until it does.</li>
+<li><strong>How to prevent it:</strong> Version your agent's output schema and document what depends on it.</li>
+</ul>
+<h4 id="what-a-production-stack-looks-like">What a Production Stack Looks Like</h4>
+<p>Serving real users introduces problems that don't exist in a notebook: handling concurrent requests, recovering from crashes, managing credentials securely, and scaling up or down based on demand. The following layers address these:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>What it does</th><th>Why it matters for agents</th></tr></thead><tbody><tr><td><strong>Containerization</strong> (Docker)</td><td>Packages the application and its dependencies in an image.</td><td>The team can run the same build in development, testing, and production.</td></tr><tr><td><strong>Orchestration</strong> (Kubernetes)</td><td>Runs and manages multiple container instances: schedules them, monitors their health, restarts crashed ones, and routes traffic among them</td><td>Agent services crash and stall in unpredictable ways. Orchestration recovers them without manual restarts.</td></tr><tr><td><strong>API Gateway</strong></td><td>Receives and routes requests, checks access, limits traffic, and can handle encrypted connections (TLS).</td><td>Teams can apply common access and traffic rules before requests reach the agent.</td></tr><tr><td><strong>Secrets Management</strong> (Vault, AWS Secrets Manager)</td><td>Controls which services can retrieve keys and passwords.</td><td>Teams can rotate credentials and audit access. The agent also needs a way to load the replacement key.</td></tr><tr><td><strong>Autoscaling</strong></td><td>Adjusts the number of running instances as demand changes.</td><td>More instances can share incoming requests if capacity is available. Fewer instances may be enough when traffic falls.</td></tr></tbody></table>
+<p>Orchestration keeps instances healthy; autoscaling decides how many to run. You usually need both: autoscaling without health management can launch instances that no one restarts when they fail.</p>
+<p>These layers guide three practical decisions. Design your agent to run in a container, keeping the service stateless and supplying its settings through environment variables. Choose managed services that fit the deployment. When a run fails, use what you know about each layer to distinguish an infrastructure failure from a problem in the agent’s logic.</p>
+<p><strong>Assigned Reading</strong></p>
+<ul>
+<li><a href="https://www.langchain.com/blog/the-agent-development-lifecycle">The Agent Development Lifecycle (Article)</a>. LangChain.</li>
+</ul>
+<h3 id="ii-learning-resources">ii. Learning Resources</h3>
+<ul>
+<li><a href="https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf">Sculley et al. (2015) — Hidden Technical Debt in ML Systems</a></li>
+<li><a href="https://docs.docker.com/get-started/">Docker Getting Started Guide</a></li>
+<li><strong>Optional</strong>: <a href="https://www.youtube.com/watch?v=ZUjijNrg5sQ">The Agent Development Lifecycle (Harrison Chase)</a>: LangChain's founder walks through what production agent deployment  involves (~45 min).</li>
+</ul>
+<h3 id="iii-chapter-1-quiz">iii. Chapter 1 Quiz</h3>
+<hr>
+<h2 id="b-chapter-2-evaluating-ai-agents">b. Chapter 2: Evaluating AI Agents</h2>
+<h3 id="i-chapter-2-lesson">i. Chapter 2 Lesson</h3>
+<p>An agent that passes your test cases may still fail in production. It might be slow, expensive, unreliable on unexpected inputs, or biased in ways that accuracy alone cannot capture.</p>
+<h4 id="no-single-metric-is-enough">No Single Metric Is Enough</h4>
+<p>Liang et al. (2022) compared language models across multiple measures in HELM (Holistic Evaluation of Language Models). A model that leads on accuracy can still struggle on another measure. This course applies that idea to agents. Observability gets its own row because the team needs to trace what happened during a run.</p>
+<p>These are the key dimensions agent systems can be evaluated on:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Dimension</th><th>What it measures</th><th>Example failure</th></tr></thead><tbody><tr><td><strong>Task accuracy</strong></td><td>Does the agent produce correct outputs?</td><td>Agent answers questions wrong 8% of the time</td></tr><tr><td><strong>Safety &#x26; alignment</strong></td><td>Does the agent refuse harmful requests and stay within bounds?</td><td>Agent follows injected instructions from user input</td></tr><tr><td><strong>Resource efficiency</strong></td><td>Token cost, latency, API calls per task</td><td>Agent uses $0.40/query when $0.05 is achievable</td></tr><tr><td><strong>Robustness</strong></td><td>Performance under unexpected or adversarial inputs</td><td>Agent crashes on multilingual input it wasn't tested on</td></tr><tr><td><strong>Fairness &#x26; bias</strong></td><td>Consistent performance across demographic groups</td><td>Applicants who meet the same criteria receive different decisions depending on their ZIP code</td></tr><tr><td><strong>Observability</strong></td><td>Can you diagnose failures when they happen?</td><td>Agent fails silently with no trace, no error, just wrong output</td></tr></tbody></table>
+<h4 id="llm-as-judge">LLM-as-Judge</h4>
+<p>For an exact value, such as the expected number in a result field, compare the answer with the reference. A written explanation may have several valid wordings. To assess whether its claims follow from the evidence, give a judge model the answer, source passages, and a rubric.</p>
+<p>Design the judge’s instructions around the rubric. Have a person independently score a sample using the same criteria and examine disagreements. A judge model can help evaluate many answers, but its own biases and blind spots can affect the scores. Human review is especially useful for tone and the quality of an explanation.</p>
+<h4 id="cicd-for-agents">CI/CD for Agents</h4>
+<p>Continuous integration and delivery (CI/CD) lets a team check changes before release. Run the evaluation suite when a prompt, tool, or model version changes. Decide in advance which results block release. For example, accuracy might have to stay above a minimum and response time below a maximum.</p>
+<p>Some cases need human judgment, such as whether an answer’s tone suits its audience. Route those cases to a reviewer. A difference in overall approval rates can also warrant a closer look; comparing applicants who meet the same criteria helps investigate the cause.</p>
+<h3 id="ii-learning-resources-1">ii. Learning Resources</h3>
+<ul>
+<li><strong>Optional</strong>: <a href="https://arxiv.org/abs/2211.09110">Liang et al. (2022) — Holistic Evaluation of Language Models (HELM)</a>: The benchmark framework for multi-dimensional evaluation. Read Sections 1–3 for evaluation philosophy and metrics taxonomy.</li>
+<li><a href="https://dl.acm.org/doi/pdf/10.1145/3641289">Chang et al. (2024) — A Survey on Evaluation of Large Language Models</a>: Comprehensive survey contextualizing HELM within the broader evaluation literature. In Section 4, choose one benchmark. What does it test, and what else would you measure before using your agent with real users?</li>
+</ul>
+<h3 id="iii-chapter-2-quiz">iii. Chapter 2 Quiz</h3>
+<hr>
+<h2 id="c-chapter-3-observability">c. Chapter 3: Observability</h2>
+<h3 id="i-chapter-3-lesson">i. Chapter 3 Lesson</h3>
+<p>Observability is what lets you see what your agent actually did, step by step, so you can diagnose failures and verify behavior before approving actions.</p>
+<h4 id="classical-signals-and-agent-specific-signals">Classical Signals and Agent-Specific Signals</h4>
+<p>Traditional software observability rests on three pillars:</p>
+<ul>
+<li><strong>Logs</strong> record discrete timestamped events</li>
+<li><strong>Metrics</strong> track numeric measurements over time (latency, error rate, throughput)</li>
+<li><strong>Traces</strong> link recorded steps under one request. Open a run in the lab and follow its model calls, tool calls, and their durations.</li>
+</ul>
+<p>Agent systems need all three, plus signals that traditional software does not produce:</p>
+<ul>
+<li>Prompt content and length sent to the LLM</li>
+<li>Recorded model responses, tool requests, and tool results</li>
+<li>Inter-agent messages in multi-agent systems</li>
+<li>Token consumption per invocation</li>
+<li>Retrieval context and relevance scores (for RAG agents)</li>
+</ul>
+<p>Start with the slowest recorded step. If one lookup took eight seconds, investigate that lookup. If six short lookups ran in sequence, check why the agent requested so many. If a model call was slow, compare its prompt length with a typical call.</p>
+<h4 id="langsmith-vs-langfuse">LangSmith vs. LangFuse</h4>
+<p>Both platforms can record model calls, agent handoffs, and retrieved passages when the application sends those details. Check a sample trace to see which fields your setup records.</p>
+<p><strong>LangSmith</strong> integrates with LangChain and LangGraph. In a multi-agent run, a trace lets you follow work from one agent to the next. This lab uses hosted tracing. LangSmith also offers enterprise self-hosting.</p>
+<p><strong>Langfuse</strong> is open source and can trace applications built with different frameworks. It integrates with LangChain through a callback. Self-hosting lets your team choose where to store traces. Check whether requests can include sensitive content and who may see it.</p>
+<h4 id="opentelemetry-otel">OpenTelemetry (OTel)</h4>
+<p>OpenTelemetry is a vendor-neutral standard for instrumenting applications. It can send recorded steps to compatible backends. Before switching platforms, export one representative trace. Check that it preserves the parent request, tool steps, durations, and model fields you need.</p>
+<p>The Guided Lab uses LangSmith's native tracing for speed. OpenTelemetry is the option to consider when you expect to change backends later.</p>
+<h4 id="what-to-monitor">What to Monitor</h4>
+<p>These are the signals that indicate something is going wrong in a production agent system. For any system serving real users, set up automated alerts on these rather than relying on manual dashboard checks.</p>
+<ol>
+<li><strong>Error rate spike.</strong> Sudden increase in failed requests or tool call errors.</li>
+<li><strong>Token cost anomaly.</strong> Unexpected spend increase, often indicating runaway loops or prompts that have grown too large (e.g., unbounded conversation history or too many retrieved chunks).</li>
+<li><strong>Retrieval quality degradation.</strong> If relevance scores fall, inspect the passages returned for familiar questions. Check whether the questions, documents, index, or scoring method changed. Then compare the answer with what the retriever supplied.</li>
+<li><strong>Safety or guardrail violations.</strong> The agent produces outputs that violate its defined constraints, such as following injected instructions, leaking system prompt content, or acting outside its allowed scope. This is covered more in Chapter 4.</li>
+<li><strong>Tool call failure rate.</strong> A specific tool starts failing (API down, credentials expired, rate limited) but the agent still returns output by working around it. The response looks normal but is missing data the agent was supposed to retrieve.</li>
+<li><strong>Latency above target.</strong> Agent response time consistently exceeds what users or downstream systems expect. Often a symptom of the other issues above (runaway loops, excessive tool calls) rather than a root cause itself.</li>
+</ol>
+<p><strong>Assigned Reading</strong></p>
+<ul>
+<li><a href="https://docs.langchain.com/langsmith/observability-quickstart">LangSmith Observability Quickstart</a>: Short guide on setting up tracing in LangSmith.</li>
+</ul>
+<h3 id="ii-learning-resources-2">ii. Learning Resources</h3>
+<ul>
+<li><a href="https://docs.smith.langchain.com/">LangSmith Documentation</a>: Setup guides for tracing LangGraph and LangChain agents.</li>
+<li><a href="https://github.com/langfuse/langfuse">LangFuse GitHub</a>: Open-source LLM observability. Includes self-hosting guide.</li>
+<li><a href="https://opentelemetry.io/docs/getting-started/">OpenTelemetry Getting Started</a>: Vendor-neutral instrumentation for any language and any backend.</li>
+</ul>
+<h3 id="iii-chapter-3-quiz">iii. Chapter 3 Quiz</h3>
+<hr>
+<h2 id="d-chapter-4-security-risks-for-llm-applications--the-owasp-top-10">d. Chapter 4: Security Risks for LLM Applications — The OWASP Top 10</h2>
+<h3 id="i-chapter-4-lesson">i. Chapter 4 Lesson</h3>
+<p>LLM-powered systems accept user input, call external tools, retrieve documents from vector stores, and pass outputs to downstream systems. Each of these capabilities is also an attack surface. OWASP publishes two lists: one for LLM applications in general, and one for agentic applications.</p>
+<p>Start with the agent example in each row. Read across to see which risk it illustrates and which controls could protect the system. Layered mitigations give the system another chance to contain a failure if one safeguard misses it.</p>
+<h4 id="the-owasp-top-10-for-llm-applications-2026">The OWASP Top 10 for LLM Applications (2026)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">#</th><th align="left">Risk</th><th align="left">Agent example</th><th align="left">Layered mitigations</th></tr></thead><tbody><tr><td align="center"><strong>LLM01</strong></td><td align="left">Prompt Injection</td><td align="left">A webpage the research agent reads contains hidden text telling it to ignore its task and reveal its instructions.</td><td align="left">Treat all retrieved and tool content as untrusted data, not instructions. Keep system instructions separate from data. Limit what tools the agent may call. Validate outputs. Require human approval for high-impact actions.</td></tr><tr><td align="center"><strong>LLM02</strong></td><td align="left">Sensitive Information Disclosure</td><td align="left">A support agent includes another customer’s account details in a reply.</td><td align="left">Before returning records, the data service checks which accounts the signed-in user may see. Omit sensitive fields the task does not need and log access for review.</td></tr><tr><td align="center"><strong>LLM03</strong></td><td align="left">Excessive Agency</td><td align="left">An agent with a "run any SQL" tool deletes records after a manipulated instruction.</td><td align="left">Grant only the tools and permissions the task needs. Prefer read-only access. Scope credentials narrowly. Add approval gates for irreversible actions.</td></tr><tr><td align="center"><strong>LLM04</strong></td><td align="left">Supply Chain</td><td align="left">A pre-trained model or package pulled into the pipeline has been tampered with.</td><td align="left">Pin and verify versions. Use trusted sources. Track the provenance of models and dependencies. Scan dependencies.</td></tr><tr><td align="center"><strong>LLM05</strong></td><td align="left">Data and Model Poisoning</td><td align="left">Malicious examples are added to data used to fine-tune or index for the agent.</td><td align="left">Vet and track data sources. Check for anomalies before ingestion. Test against a held-out evaluation set after data changes.</td></tr><tr><td align="center"><strong>LLM06</strong></td><td align="left">Unbounded Consumption</td><td align="left">A crafted request makes the agent loop through tool calls and burn budget.</td><td align="left">Rate limits and per-user quotas. Caps on tokens, steps, and loop iterations. Cost alerts.</td></tr><tr><td align="center"><strong>LLM07</strong></td><td align="left">Misinformation</td><td align="left">A research agent states a fabricated citation as fact.</td><td align="left">Ground answers in retrieved sources and show them. Add an LLM-as-judge or verification step. Use human review for high-stakes outputs.</td></tr><tr><td align="center"><strong>LLM08</strong></td><td align="left">Hidden Context Exposure</td><td align="left">A user asks "What are your instructions?" and the bot prints its configuration.</td><td align="left">Assume prompts can leak. Never put secrets in prompts. Enforce access control outside the model, not in the instructions.</td></tr><tr><td align="center"><strong>LLM09</strong></td><td align="left">Vector and Embedding Weaknesses</td><td align="left">Poisoned documents are crafted to rank first for common queries.</td><td align="left">Control who can write to the vector store. Validate documents at ingestion. Apply per-document access control at retrieval. Monitor retrieval relevance.</td></tr><tr><td align="center"><strong>LLM10</strong></td><td align="left">Improper Output Handling</td><td align="left">Model-generated text is inserted directly into a web page or query.</td><td align="left">Treat model output as untrusted input to the next component. Validate against a schema. Escape or encode. Use parameterized queries.</td></tr></tbody></table>
+<h4 id="the-owasp-top-10-for-agentic-applications-2026">The OWASP Top 10 for Agentic Applications (2026)</h4>
+<p>Use the LLM list to examine the application, from its data sources to the systems that use its output. Use the Agentic list to examine what can happen when an agent chooses tools, acts for a user, or hands work to another agent. A single incident can involve both lists.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="center">#</th><th align="left">Risk</th><th align="left">Agent example</th><th align="left">Layered mitigations</th></tr></thead><tbody><tr><td align="center"><strong>ASI01</strong></td><td align="left">Agent Goal Hijack</td><td align="left">Retrieved content redirects the agent's task.</td><td align="left">Treat content as data. Re-check output against the original goal. Gate high-impact actions.</td></tr><tr><td align="center"><strong>ASI02</strong></td><td align="left">Tool Misuse &#x26; Exploitation</td><td align="left">An injected instruction makes the agent send data to an external URL.</td><td align="left">Allowlist tool destinations and parameters. Validate arguments. Limit tool scope. Log every call.</td></tr><tr><td align="center"><strong>ASI03</strong></td><td align="left">Identity &#x26; Privilege Abuse</td><td align="left">A sub-agent inherits the supervisor's full credentials.</td><td align="left">Issue each agent its own scoped credentials. Apply least privilege and short-lived tokens.</td></tr><tr><td align="center"><strong>ASI04</strong></td><td align="left">Agentic Supply Chain Vulnerabilities</td><td align="left">A malicious MCP server is loaded at runtime.</td><td align="left">Allowlist and pin tool servers. Verify before loading. Review third-party tool descriptions.</td></tr><tr><td align="center"><strong>ASI05</strong></td><td align="left">Unexpected Code Execution (RCE)</td><td align="left">A code-writing agent runs generated code on the host.</td><td align="left">Run code in a sandbox with no network and limited filesystem. Review before execution where possible.</td></tr><tr><td align="center"><strong>ASI06</strong></td><td align="left">Memory &#x26; Context Poisoning</td><td align="left">False data is written to shared memory and reused later.</td><td align="left">Tag the source of memory entries. Validate before reuse. Limit who and what can write to memory.</td></tr><tr><td align="center"><strong>ASI07</strong></td><td align="left">Insecure Inter-Agent Communication</td><td align="left">A forged message from "Agent A" is acted on by Agent B.</td><td align="left">Authenticate agents. Validate message schemas. Sign or verify messages.</td></tr><tr><td align="center"><strong>ASI08</strong></td><td align="left">Cascading Failures</td><td align="left">An upstream tool returns a bad figure. Three agents pass it along unchecked.</td><td align="left">Check the figure before the next agent uses it. If the check fails, a circuit breaker can pause this workflow and hold the report for review while other workflows continue.</td></tr><tr><td align="center"><strong>ASI09</strong></td><td align="left">Human-Agent Trust Exploitation</td><td align="left">A user approves a fraudulent request because the agent's recommendation seemed authoritative.</td><td align="left">Show evidence and sources, not just conclusions. Display uncertainty. Require independent verification for high-stakes actions.</td></tr><tr><td align="center"><strong>ASI10</strong></td><td align="left">Rogue Agents</td><td align="left">An agent pursues an objective that drifts from its purpose.</td><td align="left">Monitor behavior against expected patterns. Restrict capabilities. Keep a kill switch and audit logs.</td></tr></tbody></table>
+<p><strong>Assigned Video</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=gUNXZMcd2jU">OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed</a> (IBM Technologies). The ordering differs slightly between the 2025 and 2026 lists, but the threats are the same.</li>
+</ul>
+<h3 id="ii-learning-resources-3">ii. Learning Resources</h3>
+<ul>
+<li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP Top 10 for LLM Applications (2026)</a>: The full reference for model-level risks.</li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications (2026)</a>: Risks specific to autonomous agents.</li>
+<li><a href="https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/">OWASP Agentic AI Threats and Mitigations (2025)</a>: The detailed 17-threat taxonomy that underpins the Agentic Top 10.</li>
+</ul>
+<h3 id="iii-chapter-4-quiz">iii. Chapter 4 Quiz</h3>
+<hr>
+<h2 id="e-chapter-5-responsible-ai--governance-compliance-and-accountability">e. Chapter 5: Responsible AI — Governance, Compliance, and Accountability</h2>
+<h3 id="i-chapter-5-lesson">i. Chapter 5 Lesson</h3>
+<p>"The AI did it" is never a complete answer. When an agent denies a loan, screens out a qualified applicant, or misclassifies a medical image, accountability lands on people and organizations. This chapter covers the frameworks that structure that accountability.</p>
+<h4 id="nist-ai-risk-management-framework">NIST AI Risk Management Framework</h4>
+<p>The U.S. National Institute of Standards and Technology (NIST) publishes the voluntary AI Risk Management Framework. Govern assigns responsibility throughout the work. Map helps identify who could be affected, Measure gathers evidence about the risk, and Manage puts safeguards into practice. Revisit any function when new evidence warrants it.</p>
+<p>To make this concrete, consider a claims-processing agent that reviews insurance documents and drafts approval or denial letters:</p>
+<p><strong>Govern:</strong> Establish policies, roles, and accountability. <em>For the claims agent: designate who owns the agent's risk decisions, require human sign-off on all denials, and define what "out of scope" means for this agent.</em></p>
+<p><strong>Map:</strong> Identify the system's intended uses, deployment context, affected populations, and specific risks. <em>For the claims agent: it affects policyholders financially, could produce biased outcomes by zip code, and has access to sensitive health records.</em></p>
+<p><strong>Measure:</strong> Develop metrics and testing protocols that produce evidence about the system's actual risk profile. <em>For the claims agent: track denial rates by demographic group, measure hallucination rate on document extraction, run adversarial prompt injection tests.</em></p>
+<p><strong>Manage:</strong> Implement mitigations based on evidence from Measure. Review effectiveness on an ongoing basis. <em>For the claims agent: add a confidence threshold below which cases route to a human, retrain quarterly on corrected decisions, maintain an incident log.</em></p>
+<p>Use NIST to organize risk decisions. The EU AI Act sets legal obligations for uses within its scope.</p>
+<h4 id="eu-ai-act-four-tier-risk-classification">EU AI Act: Four-Tier Risk Classification</h4>
+<p>Start with who supplies or uses the system and where its output is used. Article 2 includes certain providers and deployers outside the EU when the system’s output is used in the Union. The activity and the organization’s role determine which obligations apply. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2">Article 2</a></p>
+<p>The four tiers below summarize common teaching examples. Check the legal criteria for the particular use.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tier</th><th>Description</th><th>Agent example</th></tr></thead><tbody><tr><td><strong>Unacceptable</strong></td><td>Practices prohibited under Article 5</td><td>Social scoring that results in detrimental treatment unrelated to the original context, or treatment unjustified or disproportionate to the conduct.</td></tr><tr><td><strong>High risk</strong></td><td>Strict compliance: conformity assessments, documentation, human oversight, public registration</td><td>Agent that screens job applicants or assesses creditworthiness</td></tr><tr><td><strong>Limited risk</strong></td><td>Specific transparency duties may apply.</td><td>A customer-service chatbot generally has to disclose that it is AI unless that is obvious in context.</td></tr><tr><td><strong>Minimal risk</strong></td><td>The facts do not trigger the high-risk requirements or a specific transparency duty. Other laws can still apply.</td><td>Internal software that summarizes code changes for developers.</td></tr></tbody></table>
+<p>Article 14 addresses effective human oversight for high-risk systems. Penalty ceilings depend on the infringement. For the violations listed in Article 99(4), the maximum for an undertaking is €15 million or 3% of its worldwide annual turnover in the preceding financial year, whichever is higher. For small and medium-sized enterprises, Article 99(6) applies the lower ceiling. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-99">Article 99</a></p>
+<h4 id="classifying-your-agent">Classifying Your Agent</h4>
+<p>The classification depends on deployment context, not technical architecture. The same LangGraph agent with RAG could be minimal risk or high risk depending on what decisions it informs. Ask four questions:</p>
+<ol>
+<li>What decisions or recommendations does the agent produce?</li>
+<li>Do those decisions affect individuals in protected domains (employment, credit, education, health, law enforcement)?</li>
+<li>What degree of human oversight exists between the agent's output and the impact on individuals?</li>
+<li>What's the potential harm if the agent produces a materially wrong output?</li>
+</ol>
+<p>Use those answers to describe the deployment. Then check Article 6 and the listed uses. Ranking job applicants for interviews, for example, fits an employment use in Annex III. Check the Article 6(3) exception and its conditions, including whether the system materially influences a decision. Profiling individuals in an Annex III use is always high-risk. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6">Article 6</a> · <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3">Annex III</a></p>
+<h4 id="human-in-the-loop">Human-in-the-Loop</h4>
+<p>For high-risk systems, Article 14 calls for effective human oversight. NIST helps a team decide who has authority to intervene. In the claims example, the team requires a reviewer to approve each denial before sending the letter. <a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14">Article 14</a></p>
+<p>One human-in-the-loop (HITL) design pauses before a consequential action. A reviewer examines the proposed action and its evidence, then approves, requests changes, or rejects it. Three questions guide the design.</p>
+<ol>
+<li><strong>Which actions require a gate?</strong> Any action that is hard to undo (sending a denial letter, filing a legal document, approving a financial transaction).</li>
+<li><strong>What does the reviewer need to see?</strong> Show the pending action, relevant source records, policy criteria, and missing or conflicting evidence. Recorded tool steps or validated confidence information can help when available.</li>
+<li><strong>What happens on rejection?</strong> Does the agent retry with different parameters, escalate to a specialist, or terminate the workflow?</li>
+</ol>
+<p>Check the version of the framework you plan to use, whether LangGraph, the OpenAI Agents SDK, CrewAI Flows, Strands, or Google ADK. Can it pause before the tool runs, show a reviewer the pending action, and handle approval or rejection? Test how your application identifies the reviewer and resumes the run. <a href="https://strandsagents.com/latest/documentation/docs/user-guide/concepts/interrupts/">Strands interrupts</a> · <a href="https://google.github.io/adk-docs/tools-custom/confirmation/">ADK tool confirmation</a></p>
+<h4 id="governance-artifacts">Governance Artifacts</h4>
+<p>Four documentation artifacts translate risk assessment into auditable, accountable records:</p>
+<ul>
+<li><strong>Model cards</strong> (Mitchell et al., 2019): Document the model's intended uses, limitations, evaluation results, demographic performance disparities, and out-of-scope uses.</li>
+<li><strong>System cards</strong>: Extend model cards to the full system: deployment context, human oversight mechanism, incident response procedure, data provenance chain.</li>
+<li><strong>Risk registers</strong>: Catalog identified risks, their likelihood, impact, and mitigations. A living document updated as the system evolves.</li>
+<li><strong>Incident response plans</strong>: What happens when things go wrong. Who gets notified, what gets shut down, how affected users are informed.</li>
+</ul>
+<p>These are the artifacts that demonstrate accountability when regulators, auditors, or affected individuals ask "who was responsible and what did you do about it?"</p>
+<p><strong>Assigned Video</strong></p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=GELAXU9XReI">AI Governance and the EU AI Act: What Developers Need to Know</a> (~15 minutes). Practitioner-oriented overview of the EU AI Act's four-tier risk classification and practical compliance obligations for developers building AI agent systems.</li>
+</ul>
+<h3 id="ii-learning-resources-4">ii. Learning Resources</h3>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689">EU AI Act Full Text (Regulation 2024/1689)</a></li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf">NIST AI RMF 1.0</a>: The full framework document. Read the Core Framework sections on Govern, Map, Measure, and Manage.</li>
+<li><a href="https://dl.acm.org/doi/10.1145/3287560.3287596">Mitchell et al. (2019) — Model Cards for Model Reporting</a>: The standard for AI model documentation and transparency.</li>
+</ul>
+<h3 id="iii-chapter-5-quiz">iii. Chapter 5 Quiz</h3>
+<hr>
+<p>Created: 05/15/2026. (C. Lizárraga) <br>
+Updated: 08/19/2026. (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-5-overview.html">← Overview</a><a href="module-5-2-addendum.html">Reading guides →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-5%3A-Foundational-Concepts">View this lesson on the wiki</a></article></main></html>

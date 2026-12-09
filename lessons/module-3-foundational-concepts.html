@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 · Foundational Concepts | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details open><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html" aria-current="page">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 3 · Foundational Concepts</h1>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Path-to-AI-Memory.png" alt="Module map from memory and document retrieval to evaluation. A text guide follows." width="900" loading="lazy"></p>
+<p><strong>Reading the module map.</strong> Start at the upper left. A model draws on what it learned in training. It can also use information the system retrieves from an external source, such as a department policy.</p>
+<ul>
+<li><strong>Follow a document</strong> through ingestion, text splitting, embedding, storage, retrieval, and answer generation.</li>
+<li><strong>Read the scale</strong> as a trade-off between token use and detail. A buffer keeps each message word for word. A summary can save tokens on later turns, but it may lose the exact wording of an earlier request.</li>
+<li><strong>Follow the right branch</strong> to see what you can test. Change chunk size or overlap, or use maximum marginal relevance (MMR) to select relevant passages with less repetition. Compare the results using faithfulness, answer relevance, context precision, and context recall. For example, to check faithfulness, look for a passage that supports each claim in the answer.</li>
+</ul>
+<h2 id="a-chapter-1-parametric-vs-non-parametric-memory">a. Chapter 1: Parametric vs. Non-Parametric Memory</h2>
+<h3 id="i-chapter-1-lesson-12-min">i. Chapter 1 Lesson (~12 min)</h3>
+<p>Suppose your department revised its travel policy yesterday. Asking a language model about the change does not update its <strong>weights</strong>, the values it learned during training. Knowledge stored in those weights is called <strong>parametric memory</strong>. If the policy changed after training, the model might confidently describe an old rule. It can also produce a plausible but unsupported answer, known as a <em>hallucination</em>.</p>
+<p>Your department can update its policy files without retraining the model. Documents, databases, and other records that a system can look up are forms of <strong>non-parametric memory</strong>. In <strong>retrieval-augmented generation (RAG)</strong>, the system searches those records and supplies relevant passages to the model when it answers. If it retrieves last year’s policy, the answer may still be out of date. Even with the right document, check that the passage supports the claim.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>Parametric memory</th><th>Non-parametric memory</th></tr></thead><tbody><tr><td><strong>Where the knowledge comes from</strong></td><td>The model learns patterns during training. Changing the weights requires additional training.</td><td>A team can maintain documents, databases, or records available through an API and choose which ones the system may search.</td></tr><tr><td><strong>How to check an answer</strong></td><td>An answer based on the weights alone can sound convincing even when it is wrong. It gives you no direct way to trace a claim to its training source.</td><td>You can inspect the retrieved passages. Watch for retrieval failure, where the system misses the relevant document, and context overflow, where the material exceeds what the model can take in. Irrelevant passages also consume space.</td></tr><tr><td><strong>When it helps</strong></td><td>General language and reasoning tasks, especially on familiar topics well represented in training.</td><td>Questions about a current policy, a private record, or information you need to cite or audit.</td></tr></tbody></table>
+<p>Bommasani et al. (2021) explain how broad training data shape the tasks a foundation model can perform. Lewis et al. (2020) show how a model can also draw on an external collection when generating an answer. Their RAG system used an index of Wikipedia passages. A department could use the same principle with its own policy documents.</p>
+<h3 id="ii-learning-resources">ii. Learning Resources</h3>
+<ul>
+<li>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... &#x26; Kiela, D. (2020). <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf">Retrieval-augmented generation for knowledge-intensive nlp tasks</a>. Advances in neural information processing systems, 33, 9459-9474.</li>
+<li>Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... &#x26; Liang, P. (2021). <a href="https://arxiv.org/pdf/2108.07258">On the opportunities and risks of foundation models</a>. arXiv preprint arxiv:2108.07258.</li>
+</ul>
+<p><strong>Video 1: "<a href="https://www.youtube.com/watch?v=T-D1OfcDW1M">What is Retrieval-Augmented Generation (RAG)?</a>"</strong> - IBM Technology (~6 min)</p>
+<ul>
+<li>As you watch, notice what the system looks up and what it passes to the model before the model answers.</li>
+</ul>
+<h3 id="iii-chapter-1-quiz">iii. Chapter 1 Quiz</h3>
+<hr>
+<h2 id="b-chapter-2-the-six-stage-rag-pipeline--architecture-design-decisions-and-downstream-consequences">b. Chapter 2: The Six-Stage RAG Pipeline — Architecture, Design Decisions, and Downstream Consequences</h2>
+<h3 id="i-chapter-2-lesson-8-min">i. Chapter 2 Lesson (~8 min)</h3>
+<p>Gao et al. (2023) describe Naive, Advanced, and Modular RAG. To see what happens to a document, this course breaks one common design into six stages. The first four prepare a collection for search. The final two run when someone asks a question, such as “Who approves an exception to the travel policy?”</p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/SIx-Functional-Stages-RAG.png" width="800" alt="Six stages of document-based RAG. The table below explains what passes between stages and what to check." loading="lazy"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Stage</th><th>Input and output</th><th>Design decision and consequence</th></tr></thead><tbody><tr><td>1. Document ingestion</td><td>A loader turns files, pages or database records into text with metadata.</td><td>Check that the loader extracted the exception clause and its source. Later stages cannot find a clause the loader skipped.</td></tr><tr><td>2. Text splitting</td><td>A splitter divides the text into smaller passages called chunks.</td><td>Large chunks can mix several topics. Small chunks can separate a rule from its exception. Some overlap can keep the two together.</td></tr><tr><td>3. Embedding generation</td><td>An embedding model turns each chunk into a vector of numbers for comparing meaning.</td><td>Check how the model represents specialized terms. Vector size also affects storage and search cost.</td></tr><tr><td>4. Vector indexing</td><td>The system indexes the vectors and keeps a way to recover the associated text and metadata.</td><td>Compare latency, scale, storage cost and persistence. A local FAISS index can be saved and reloaded. Chroma supports persistent storage, and Pinecone offers managed storage. Metadata lets you filter by source or date.</td></tr><tr><td>5. Retrieval</td><td>The retriever embeds the question and selects up to <em>k</em> matching passages.</td><td>Similarity search can return near-duplicates. Maximum marginal relevance (MMR) balances relevance and diversity. Inspect whether the results include the exception and whether they fit the available context.</td></tr><tr><td>6. Augmented generation</td><td>The language model receives the question and retrieved passages and generates an answer.</td><td>Ask it to cite supporting text or acknowledge missing evidence. Compare the answer with the policy before relying on it. The model can still produce an unsupported answer.</td></tr></tbody></table>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Three-RAG-Paradigms2.png" width="800" alt="Three RAG designs, compared in the table below." loading="lazy"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design</th><th>How it searches</th><th>When and why to use it</th></tr></thead><tbody><tr><td>Naive RAG</td><td>Searches once with the original question and passes the results to the generator.</td><td>A useful baseline for a small, well-organized collection. Check for irrelevant passages and answers that go beyond the available evidence.</td></tr><tr><td>Advanced RAG</td><td>Can rewrite or split a question before retrieval. HyDE uses a hypothetical answer to guide search. After retrieval, a system can rerank or compress passages.</td><td>Try this when ambiguous questions or a varied collection give poor results. Compare any improvement with the extra complexity and time.</td></tr><tr><td>Modular RAG</td><td>Can route a question to different sources and combine components such as keyword search (BM25), vector search, rerankers or a knowledge graph.</td><td>Useful when different questions need different sources or search methods. The extra choices take work to maintain and test.</td></tr></tbody></table>
+<p>In the linked notebook, each question triggers a search. With a language model configured, the chain passes the question and labeled passages to the model. Compare this with <strong>agentic RAG</strong>: a system can expose its retriever as a tool, as you saw with tools in Module 2, and let the agent decide when to search.</p>
+<h3 id="ii-learning-resources-1">ii. Learning Resources</h3>
+<ul>
+<li>Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., ... &#x26; Kiela, D. (2020). <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/6b493230205f780e1bc26945df7481e5-Paper.pdf">Retrieval-augmented generation for knowledge-intensive nlp tasks</a>. Advances in neural information processing systems, 33, 9459-9474.</li>
+<li>Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... &#x26; Wang, H. (2023). <a href="https://arxiv.org/pdf/2312.10997">Retrieval-augmented generation for large language models: A survey</a>. arXiv preprint arxiv:2312.10997, 2(1), 32.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">Retrieval Guide</a>, <a href="https://docs.langchain.com/oss/python/integrations/document_loaders">Document Loaders</a>, <a href="https://docs.langchain.com/oss/python/integrations/splitters">Text Splitters</a>, <a href="https://docs.langchain.com/oss/python/integrations/vectorstores">Vector Stores</a>, <a href="https://docs.langchain.com/oss/python/integrations/retrievers">Retrievers</a></li>
+</ul>
+<p><strong>Video 2: "<a href="https://www.youtube.com/watch?v=_HQ2H_0Ayy0">RAG Explained For Beginners</a>"</strong> - KodeKloud (~10 min)</p>
+<ul>
+<li>Watch focus: The full RAG pipeline - document ingestion, text splitting, embedding generation,
+vector store indexing, semantic retrieval, and augmented generation.</li>
+</ul>
+<p><strong>Reading 1: <a href="https://docs.langchain.com/oss/python/deepagents/retrieval">Langchain Retrieval Documentation</a></strong></p>
+<ul>
+<li>Map each LangChain component to the stage of the RAG pipeline where you would use it: document loaders, text splitters, embedding models, vector stores, and retrievers.</li>
+</ul>
+<h3 id="iii-chapter-2-quiz">iii. Chapter 2 Quiz</h3>
+<hr>
+<h2 id="c-chapter-3-conversational-memory-management--four-patterns">c. Chapter 3: Conversational Memory Management — Four Patterns</h2>
+<h3 id="i-chapter-3-lesson-10-min">i. Chapter 3 Lesson (~10 min)</h3>
+<p>Language models are <strong>stateless</strong>: each call sees only the messages sent with it. An agent therefore has no memory of earlier turns unless the system keeps the conversation and sends the relevant part back with every new message. Memory design is the set of decisions about <em>what</em> to keep, <em>how</em> to represent it, and <em>where</em> to store it.</p>
+<h3 id="the-problem-why-memory-matters">The Problem: Why Memory Matters</h3>
+<p>Consider a customer support agent. A user says "I want to return the blue jacket I ordered last week." Three turns later they ask "What's the refund timeline for that item?" Without memory, the agent has no idea what "that item" refers to. It would have to ask again, breaking the conversation.</p>
+<h3 id="how-memory-works-in-a-langchain-agent">How Memory Works in a LangChain Agent</h3>
+<p>In Module 2 you built agents with <code>create_agent</code>. The agent keeps user messages, model replies, tool calls, and tool results in the messages field of its <strong>state</strong>. Its state can also contain other fields. Memory comes from two pieces:</p>
+<ol>
+<li><strong>A checkpointer</strong> saves the state after every step. Each conversation has its own <code>thread_id</code>, so one agent can serve many users without mixing their histories.</li>
+<li><strong>Middleware</strong> (optional) decides how much of that history the model actually sees, for example by dropping or summarizing older messages.</li>
+</ol>
+<p>In this example, both requests use the same thread ID. The checkpointer restores the messages so the agent can use “blue jacket” in the follow-up. The examples assume you have defined a policy-search tool named <code>search_policies</code> and configured the model.</p>
+<pre><code class="language-python">from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+agent = create_agent(
+    model="openai:gpt-4o-mini",
+    tools=[search_policies],          # a policy-search tool you have already defined
+    checkpointer=InMemorySaver(),
+)
+
+config = {"configurable": {"thread_id": "customer-42"}}
+agent.invoke({"messages": [{"role": "user", "content": "I want to return the blue jacket."}]}, config)
+agent.invoke({"messages": [{"role": "user", "content": "What's the refund timeline for that item?"}]}, config)
+</code></pre>
+<h3 id="the-four-memory-patterns">The Four Memory Patterns</h3>
+<p>No single pattern is best. Each one trades token cost against context fidelity:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Pattern</th><th align="left">How it works</th><th align="left">History sent with each model request</th><th align="left">Best use case</th><th align="left">Implementation with <code>create_agent</code></th></tr></thead><tbody><tr><td align="left"><strong>Buffer</strong></td><td align="left">Keeps every message verbatim</td><td align="left">Entire thread, within the model’s input limit</td><td align="left">Short conversations where full fidelity matters — e.g., medical record review, compliance dialogue</td><td align="left">Checkpointer only (as above)</td></tr><tr><td align="left"><strong>Window</strong></td><td align="left">Keeps recent exchanges</td><td align="left">Window of recent messages. Token count depends on message length.</td><td align="left">Customer support, coding assistants — recent context matters most</td><td align="left">A small <code>@before_model</code> middleware that trims old messages (example below)</td></tr><tr><td align="left"><strong>Summary</strong></td><td align="left">Replaces older messages with an LLM-written summary</td><td align="left">Summary plus a small number of recent messages</td><td align="left">Long, multi-session discussions where decisions must persist but exact wording need not</td><td align="left"><code>SummarizationMiddleware</code> keeping very few recent messages</td></tr><tr><td align="left"><strong>Hybrid</strong></td><td align="left">Rolling summary of older turns + verbatim recent turns</td><td align="left">Summary plus a larger recent exchange history</td><td align="left">Long, dense conversations (debugging, iterative drafting) needing both recency and long-range context</td><td align="left"><code>SummarizationMiddleware</code> keeping a larger recent buffer</td></tr></tbody></table>
+<p><strong>Window memory: keep only the most recent messages</strong></p>
+<pre><code class="language-python">from langchain.agents.middleware import before_model
+from langchain.messages import RemoveMessage
+from langgraph.graph.message import REMOVE_ALL_MESSAGES
+
+@before_model
+def window_memory(state, runtime):
+    """Keep complete exchanges within a soft six-message window."""
+    messages = state["messages"]
+    # Begin at a user message so tool requests and their results stay together.
+    starts = [i for i, msg in enumerate(messages) if msg.type == "human"]
+    if not starts:
+        return None
+    prefix = messages[:starts[0]]
+    available = 6 - len(prefix)
+    # Keep the current exchange even if its tool calls exceed the soft limit.
+    start = next((i for i in starts if len(messages) - i &#x3C;= available), starts[-1])
+    if start == starts[0]:
+        return None
+    return {"messages": [RemoveMessage(id=REMOVE_ALL_MESSAGES), *prefix, *messages[start:]]}
+
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     middleware=[window_memory], checkpointer=InMemorySaver())
+</code></pre>
+<p>The limit here counts messages. A long tool exchange can exceed six messages, so check the model’s token limit separately.</p>
+<p><strong>Summary and Hybrid memory: summarize older turns</strong></p>
+<pre><code class="language-python">from langchain.agents.middleware import SummarizationMiddleware
+
+hybrid = SummarizationMiddleware(
+    model="openai:gpt-4o-mini",       # the model that writes the summary
+    trigger=("tokens", 3000),         # summarize once the history exceeds ~3,000 tokens
+    keep=("messages", 10),            # Hybrid: keep the 10 most recent messages verbatim
+)                                     # Summary: use a much smaller keep, e.g. ("messages", 2)
+
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     middleware=[hybrid], checkpointer=InMemorySaver())
+</code></pre>
+<p>An LLM writes the summary. Over several rounds, it may drop a name, change a number, or alter the meaning of someone’s words. This gradual change in meaning is called <em>semantic drift</em>. Check that the details your application needs survive each round.</p>
+<h3 id="persistent-memory-across-sessions">Persistent Memory Across Sessions</h3>
+<p><code>InMemorySaver</code> keeps memory only while the program runs. To keep conversations across restarts, use a database-backed checkpointer. The interface is the same:</p>
+<pre><code class="language-python">import sqlite3
+from langgraph.checkpoint.sqlite import SqliteSaver      # pip install langgraph-checkpoint-sqlite
+
+conn = sqlite3.connect("agent_memory.db", check_same_thread=False)
+agent = create_agent(model="openai:gpt-4o-mini", tools=[search_policies],
+                     checkpointer=SqliteSaver(conn))
+</code></pre>
+<p>To resume a conversation after restarting Python, reopen the same database file and reuse the conversation’s thread ID. In Colab, the file must also survive a runtime reset.</p>
+<p>Production systems typically use a server database such as PostgreSQL in the same way. Module 5 returns to the data governance decisions that come with storing conversations. Which messages will your team keep, for how long, and who can read them?</p>
+<h3 id="looking-ahead-memory-in-multi-agent-systems">Looking Ahead: Memory in Multi-Agent Systems</h3>
+<p><code>create_agent</code> is built on LangGraph, so the message state you used here is already a LangGraph state. In Module 4 you will extend that state with your own typed fields and share it among several agents. The memory patterns from this chapter carry over unchanged.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Choosing a memory pattern: token cost and context fidelity</strong> <br>
+If a medical record review agent needs every message exactly as written, Buffer keeps that detail while the history fits in the context window. Sending the full history costs more tokens as it grows. A support team handling thousands of long chats a day might choose Window or Hybrid memory to limit that cost. The trade-off is that the agent can lose earlier details.</p>
+</blockquote>
+<blockquote>
+<p>[!TIP]
+<strong>Older code.</strong> Tutorials written before LangChain 1.0 often implement memory with <code>RunnableWithMessageHistory</code> or with classes such as <code>ConversationBufferMemory</code> and <code>ConversationSummaryMemory</code>. The four patterns are the same; only the mechanism differs. New work in this course uses checkpointers and middleware, as shown above.</p>
+</blockquote>
+<h3 id="ii-learning-resources-2">ii. Learning Resources</h3>
+<ul>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/short-term-memory">Short-term memory</a>: checkpointers, trimming, deleting, and summarizing messages.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/middleware/built-in">Built-in middleware</a>: <code>SummarizationMiddleware</code> and related options.</li>
+<li>LangChain Documentation — <a href="https://docs.langchain.com/oss/python/langchain/agents">Agents</a>: how <code>create_agent</code> manages state.</li>
+<li>Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... &#x26; Wang, H. (2023). <a href="https://arxiv.org/pdf/2312.10997">Retrieval-augmented generation for large language models: A survey</a>. arXiv preprint arXiv:2312.10997.</li>
+</ul>
+<h3 id="iii-chapter-3-quiz">iii. Chapter 3 Quiz</h3>
+<hr>
+<h2 id="d-chapter-4-retrieval-optimization-and-context-window-management">d Chapter 4: Retrieval Optimization and Context Window Management</h2>
+<h3 id="i-chapter-4-lesson">i. Chapter 4 Lesson</h3>
+<p>Suppose you ask who can approve an exception to the travel policy. The first four search results repeat the same disclaimer. All four use space in the model’s context window, yet none supplies the approval rule. Instructions, the question and earlier messages also take up space. The system must leave room for the answer. Two choices affect what evidence reaches the model: how documents are split and which passages the system retrieves.</p>
+<p><strong>Chunking strategy selection</strong></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Chunking-Strategy-Selection.png" width="800" alt="Four ways to split documents for retrieval. The table below explains each choice and its risks." loading="lazy"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Strategy</th><th>How it works and when to use it</th><th>What to check</th></tr></thead><tbody><tr><td>Fixed size</td><td>Split uniform text after a set number of characters or tokens, with optional overlap.</td><td>A boundary can separate a rule from its exception.</td></tr><tr><td>Recursive character splitting</td><td>Try progressively finer boundaries. The default order is blank line → newline → space → individual character. Useful for documents with uneven paragraph lengths.</td><td>An oversized paragraph or sentence can still be split. Inspect actual chunks.</td></tr><tr><td>Semantic chunking</td><td>Compare embeddings of neighboring sentences and split where meaning shifts. Useful for a report with several topics.</td><td>Embedding sentences costs time and can produce too many short chunks in dense material.</td></tr><tr><td>Sentence window</td><td>Retrieve a matching sentence, then include surrounding sentences in the generation prompt. Useful when a precise match needs more context.</td><td>Check the chosen window. Too little text can omit a condition, while too much uses space needed elsewhere.</td></tr></tbody></table>
+<p><strong>Retrieval methods and context compression</strong></p>
+<ul>
+<li><strong>Similarity search and maximum marginal relevance (MMR).</strong> Similarity search ranks chunks by their match to the question. If the top results repeat a disclaimer, try MMR. It balances relevance with diversity among the selected passages. Check that the new passages still answer the question.</li>
+<li><strong>Metadata filtering.</strong> To search policies published after 2023, restrict the search to records tagged with the appropriate category and date. Missing or incorrect tags can exclude the very document you need.</li>
+<li><strong>Reranking.</strong> After initial retrieval, a cross-encoder scores the question and each candidate together. Compare the new ordering and the extra processing time with the original results.</li>
+<li><strong>Context compression.</strong> LLMLingua uses a smaller language model to help select which parts of a prompt to retain, down to individual tokens. Compare input tokens, total response time, and answer quality. Check that the shorter context still includes any exception, date or qualification the answer needs.</li>
+</ul>
+<blockquote>
+<p>[!NOTE]
+<strong>Practitioner tip:</strong> <br>
+When optimizing RAG, vary one parameter at a time (chunk size, retrieval method). Hold all others constant, and measure the impact on RAGAS metrics (covered in Chapter 5).
+If you change both chunk size and retrieval method in the same run, you cannot tell which change affected the score.</p>
+</blockquote>
+<h3 id="ii-learning-resources-3">ii. Learning Resources</h3>
+<ul>
+<li>Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... &#x26; Wang, H. (2023). <a href="https://arxiv.org/pdf/2312.10997">Retrieval-augmented generation for large language models: A survey</a>. arXiv preprint arxiv:2312.10997, 2(1), 32. Selected passages: §II-B (Advanced RAG), §III-B (indexing), and §IV-A (reranking and compression).</li>
+<li>LangChain Expression Language <a href="https://www.langchain.com/blog/langchain-expression-language">LCEL Documentation</a></li>
+<li>Es, S., James, J., Espinosa-Anke, L., &#x26; Schockaert, S. (2024, March). <a href="https://aclanthology.org/2024.eacl-demo.16.pdf">RAGAS: Automated evaluation of retrieval augmented generation</a>. In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158) (for optimization feedback loops)</li>
+</ul>
+<h3 id="iii-chapter-4-quiz">iii. Chapter 4 Quiz</h3>
+<hr>
+<h2 id="e-chapter-5-ragas-evaluation--from-subjective-impression-to-structured-reproducible-diagnosis">e. Chapter 5: RAGAS Evaluation — From Subjective Impression to Structured, Reproducible Diagnosis</h2>
+<h3 id="i-chapter-5-lesson">i. Chapter 5 Lesson</h3>
+<p>Es et al. (2024) introduced RAGAS (Retrieval Augmented Generation Assessment) to automate parts of evaluation. You can test a change to a pipeline using the same questions as before. A language model helps score the responses. Inspect individual examples when a score changes or the judge’s decision seems surprising.</p>
+<p>Es et al. ask three questions. <strong>Faithfulness:</strong> Do the retrieved passages support the answer’s claims? <strong>Answer relevance:</strong> Does the answer address the question? <strong>Context relevance:</strong> How much of the retrieved text is useful for answering the question?</p>
+<p>This course uses the first two metrics and two others from the RAGAS library. <strong>Context precision</strong> checks whether useful passages rank near the top. <strong>Context recall</strong> checks how much of a reference answer the retrieved passages support. For that check, you need reference answers for your test questions.</p>
+<p><strong>Four metrics used in this course</strong></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Four-RAGAS-Metrics.png" width="800" alt="Four RAGAS metrics. Use the table below for their interpretation, including how ranking affects context precision." loading="lazy"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Metric</th><th>What it checks</th><th>Where to look when a score drops</th></tr></thead><tbody><tr><td>Faithfulness</td><td>Which claims in the answer are supported by the passages supplied to the model?</td><td>Compare each claim with the passages. A correct fact can still be unsupported in this answer.</td></tr><tr><td>Answer relevance</td><td>Does the answer address what the user actually asked? The paper compares the original question with questions inferred from the answer.</td><td>Identify the part of the question the answer missed. An answer can stay on topic and still miss the request.</td></tr><tr><td>Context precision</td><td>How early do useful passages appear in the ranked results? A useful passage near the top counts more than the same passage buried below irrelevant results.</td><td>Inspect the ranked list before changing retrieval, filtering or reranking.</td></tr><tr><td>Context recall</td><td>How much of the information in the reference answer do the retrieved passages support?</td><td>Identify the missing reference fact. Check whether its source was available, indexed and retrieved.</td></tr></tbody></table>
+<p><strong>Three failure modes to investigate</strong></p>
+<p><img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Three-RAG-Failure-Modes.png" width="800" alt="Three possible failure modes. The checks below distinguish missing evidence, unsupported claims and excess context." loading="lazy"></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>What you observe</th><th>What to inspect</th><th>What to test</th></tr></thead><tbody><tr><td><strong>Hallucination.</strong> A plausible answer includes an unsupported claim.</td><td>Compare the claim with the exact text the generator received. Was the relevant evidence there?</td><td>If it was present, test a grounding instruction. If it was absent, investigate retrieval.</td></tr><tr><td><strong>Possible retrieval failure.</strong> The answer uses the available evidence faithfully but misses a required fact.</td><td>Find the missing fact in the reference answer. Inspect the collection, chunks and query.</td><td>Try a different query, chunk boundary or retrieval depth, then check whether the needed passage appears.</td></tr><tr><td><strong>Context irrelevance or overflow.</strong> Irrelevant passages may outrank useful ones, or the input may exceed the context window.</td><td>Check the ordering, token count and any truncation separately. A low precision score alone cannot establish overflow.</td><td>Test filtering, MMR, reranking or compression according to the observed problem. Compare the revised passages and answer.</td></tr></tbody></table>
+<h3 id="ii-learning-resources-4">ii. Learning Resources</h3>
+<ul>
+<li>Es, S., James, J., Espinosa-Anke, L., &#x26; Schockaert, S. (2024, March). <a href="https://aclanthology.org/2024.eacl-demo.16.pdf">RAGAS: Automated evaluation of retrieval augmented generation</a>. In Proceedings of the 18th conference of the european chapter of the association for computational linguistics: system demonstrations (pp. 150-158)</li>
+<li>Gao, Y., Xiong, Y., Gao, X., Jia, K., Pan, J., Bi, Y., ... &#x26; Wang, H. (2023). <a href="https://arxiv.org/pdf/2312.10997">Retrieval-augmented generation for large language models: A survey</a>. arXiv preprint arxiv:2312.10997, 2(1), 32.</li>
+</ul>
+<p><strong>Reading 5 — Es et al. (2024): RAGAS Framework [~15 min]</strong></p>
+<ul>
+<li>Es, S., James, J., Espinosa-Anke, L., &#x26; Schockaert, S. (2024). <a href="https://aclanthology.org/2024.eacl-demo.16.pdf">RAGAS: Automated evaluation of retrieval augmented generation</a>. <em>Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations</em>, 150–158.
+<ul>
+<li>Read: Abstract and Sections 1–3.</li>
+<li>Extract: How does the paper measure faithfulness, answer relevance, and context relevance? Which one captures the failure of an answer that sounds plausible but contradicts the retrieved documents?</li>
+<li>Compare the paper’s context relevance with context precision and context recall in the table above. What can ranking tell you about the passages you retrieved? What can a reference answer tell you about evidence you missed?</li>
+</ul>
+</li>
+</ul>
+<h3 id="iii-chapter-5-quiz">iii. Chapter 5 Quiz</h3>
+<hr>
+<p>Created: 05/10/2026 (C. Lizárraga) <br>
+Updated: 08/10/2026 (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-3-overview.html">← Overview</a><a href="module-3-2-addendum.html">Reading guides →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-3%3A-Foundational-Concepts">View this lesson on the wiki</a></article></main></html>

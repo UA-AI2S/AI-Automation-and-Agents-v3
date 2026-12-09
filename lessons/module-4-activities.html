@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 4 · Activities | AI Automation and Agents</title><link rel="stylesheet" href="reader.css">
+<a class="skip" href="#lesson">Skip to lesson</a><header><a href="index.html">AI Automation and Agents</a></header>
+<main><aside><nav aria-label="Course contents"><details><summary>Course guides</summary><a href="index.html">Course overview</a><a href="github-portfolio-tutorial.html">Optional GitHub portfolio guide</a></details><details><summary>Module 1</summary><a href="module-1-overview.html">Overview</a><a href="module-1-foundational-concepts.html">Foundational Concepts</a><a href="module-1-2-addendum.html">Reading guides</a><a href="module-1-activities.html">Activities</a><a href="module-1-additional-suggested-resources.html">Additional Suggested Resources</a><a href="module-1-intelligent-agents-book-summary.html">Intelligent Agents (book summary)</a></details><details><summary>Module 2</summary><a href="module-2-overview.html">Overview</a><a href="module-2-foundational-concepts.html">Foundational Concepts</a><a href="module-2-2-addendum.html">Reading guides</a><a href="module-2-activities.html">Activities</a><a href="module-2-additional-suggested-resources.html">Additional Suggested Resources</a></details><details><summary>Module 3</summary><a href="module-3-overview.html">Overview</a><a href="module-3-foundational-concepts.html">Foundational Concepts</a><a href="module-3-2-addendum.html">Reading guides</a><a href="module-3-activities.html">Activities</a><a href="module-3-additional-suggested-resources.html">Additional Suggested Resources</a></details><details open><summary>Module 4</summary><a href="module-4-overview.html">Overview</a><a href="module-4-foundational-concepts.html">Foundational Concepts</a><a href="module-4-2-addendum.html">Reading guides</a><a href="module-4-activities.html" aria-current="page">Activities</a></details><details><summary>Module 5</summary><a href="module-5-overview.html">Overview</a><a href="module-5-foundational-concepts.html">Foundational Concepts</a><a href="module-5-2-addendum.html">Reading guides</a><a href="module-5-activities.html">Activities</a></details></nav></aside><article id="lesson"><h1>Module 4 · Activities</h1>
+<img src="https://raw.githubusercontent.com/UA-AI2S/AI-Automation-and-Agents-v3/b32c8e25873ae91f16048a8f5735d51734b43455/images/Multi-Agent-Orchestration-Map.png" width="900" alt="Module 4 roadmap, described below" loading="lazy">
+<p>Follow one report from the Researcher to the Analyst to the Critic. The Critic can return a draft to the Analyst for up to two revisions. If a handoff fails, use the execution log to see what each role received and returned.</p>
+<p>The project asks you to make two comparisons. First, compare how you built the three-role team in LangGraph and CrewAI. Then compare the LangGraph team with a single agent on the same task and model. Passing drafts and feedback between agents can take extra time and tokens. This is <em>coordination overhead</em>. Does the team’s result justify its time and token cost?</p>
+<h2 id="a-self-check-prompts-30-minutes">a. Self-Check Prompts (~30 minutes)</h2>
+<p>Answer the three prompts in your notes or on paper. They are for practice and carry no grade. If you get stuck, revisit the relevant reading.</p>
+<p><strong>Prompt 1 - When Not to Use Multi-Agent Architecture</strong></p>
+<p>Describe one concrete scenario where a single ReAct agent would be a better choice than a multi-agent pipeline. What characteristic of that task makes it unsuitable for multi-agent decomposition?</p>
+<p><strong>Prompt 2 - Coordination Architectures</strong></p>
+<p>Compare two of the four coordination architectures, hierarchical supervisor-worker and role-based sequential pipeline. For each, identify a workflow from your own domain that would naturally fit and explain why in two to three sentences.</p>
+<p><strong>Prompt 3 - Coordination Failure Diagnosis</strong></p>
+<p>A three-agent pipeline (Researcher → Analyst → Critic) keeps running. The Critic rejects the Analyst’s drafts and sends them back. Which change to routing or state would prevent the run from continuing indefinitely? What would you look for in the log to explain why the drafts keep coming back?</p>
+<hr>
+<h2 id="b-lab-exercise-2-hrs">b. Lab Exercise (~2 hrs)</h2>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">PLATFORM SETUP — READ BEFORE STARTING</th></tr></thead><tbody><tr><td align="left">Open the notebook in Google Colab with a Google account. Choose one model provider in the notebook: Hugging Face inference providers, OpenAI, Groq, or Ollama. Enter any required key at the masked prompt. Model-provider charges and usage allowances are separate from Colab access. For Ollama on your own computer, run the notebook there or use a server your Colab runtime can reach.</td></tr></tbody></table>
+<p>In this lab, you will specify, implement, and run a three-role sequential pipeline (Researcher → Analyst → Critic) in LangGraph. The pipeline uses a typed state schema, a deterministic quality gate, and critic-triggered revision cycles capped at two iterations. This is the Role-Based Sequential Pipeline pattern from Chapter 2, extended with a bounded feedback loop.</p>
+<p><strong>Open the lab notebook:</strong> <a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/blob/main/materials/module4/Module4_Learner_Starter.ipynb">Module4_Learner_Starter.ipynb</a></p>
+<h3 id="notebook-flow-summary">Notebook Flow Summary</h3>
+<p>The notebook walks you through a complete multi-agent pipeline build sequence in two phases:</p>
+<ul>
+<li><strong>Phase 1: Role specification.</strong> Before writing code, describe each of the three roles. Give its name and responsibility, input format, output format, handoff condition, and one likely failure with a structural mitigation.</li>
+<li><strong>Phase 2:</strong> LangGraph implementation. Define the state schema, implement the nodes with structured logging, wire conditional routing with a hard revision limit, and run the pipeline on a complex topic of your choice.</li>
+</ul>
+<p>All detailed instructions, checks, and logging prompts are embedded directly in the notebook.</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">WHAT TO SUBMIT</th></tr></thead><tbody><tr><td align="left">Submit the completed lab notebook through the course assignment. Complete sections 1–2, run the lab cells, and leave the outputs visible. Answer all three debrief questions in at least two sentences each. Filename: <code>Module4_Lab_[YourName].ipynb</code>.</td></tr></tbody></table>
+<h2 id="c-hands-on-project-framework-comparison-2-hours">c. Hands-On Project: Framework Comparison (~2 hours)</h2>
+<p>In this project, you will continue in the same notebook from the guided lab to implement an equivalent three-role pipeline in CrewAI and write an evidence-based comparison between the two frameworks.</p>
+<h3 id="notebook-flow-summary-1">Notebook Flow Summary</h3>
+<p>The notebook walks you through a controlled framework comparison:</p>
+<ol>
+<li><strong>CrewAI implementation.</strong> Build the same Researcher → Analyst → Critic pipeline with CrewAI's Agent, Task, and Crew abstractions, using the same topic, model, and quality criteria as the LangGraph version.</li>
+<li><strong>Framework comparison report.</strong> Write at least 200 words comparing implementation verbosity (measured lines of code), observability, customization flexibility, and developer experience. Use the evidence table in section 4 of the starter to organize what you observed in each framework.</li>
+<li><strong>Single-agent baseline.</strong> Run one ReAct agent on the same topic and model. Record the results for the LangGraph pipeline and the single-agent run in a table:</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">Measure</th><th align="left">LangGraph pipeline</th><th align="left">Single agent</th></tr></thead><tbody><tr><td align="left">Task accuracy (1–5 rubric below)</td><td align="left"> </td><td align="left"> </td></tr><tr><td align="left">Total tokens</td><td align="left"> </td><td align="left"> </td></tr><tr><td align="left">Wall-clock latency (s)</td><td align="left"> </td><td align="left"> </td></tr></tbody></table>
+<p>Compare the totals. Pipeline tokens above baseline (%) = 100 × (pipeline tokens − single-agent tokens) ÷ single-agent tokens.</p>
+<p>Score accuracy with this rubric: 1 = incorrect or hallucinated; 2 = partially correct; 3 = correct but incomplete; 4 = complete; 5 = complete, well-structured, and evidence-grounded.</p>
+<p><strong>4. Qualified recommendation.</strong> In 3–5 sentences, state whether the multi-agent pipeline is justified for this task. Cite your metric values, state the conditions under which your conclusion holds, and say what result would change it. A statement that "both approaches have trade-offs" is not a recommendation.</p>
+<p><em>Note:</em> with a single run per configuration, state this as a limitation (scores can vary between runs).</p>
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">WHAT TO SUBMIT</th></tr></thead><tbody><tr><td align="left">Submit through the course assignment. <br> <strong>Lab:</strong> <code>Module4_Lab_[YourName].ipynb</code> (sections 1–2). <br> <strong>Project:</strong> <code>Module4_Project_[YourName].ipynb</code> (sections 1–4: Lab sections plus CrewAI, comparison, and baseline). Both frameworks must use the same topic and model.</td></tr></tbody></table>
+<hr>
+<h2 id="d-peer-discussion">d. Peer Discussion</h2>
+<h3 id="part-a-discussion-post-30-minutes">Part A: Discussion Post (~30 minutes)</h3>
+<p>For this discussion post, identify a complex workflow from your domain that you think would translate well to a multi-agent system. Choose one that you understand deeply enough to analyze its structure. Your post should include the following:</p>
+<ul>
+<li><strong>Workflow description:</strong> Briefly describe the workflow and why it is a good candidate for a multi-agent system.</li>
+<li><strong>Coordination architecture:</strong> Name your coordination pattern. In two sentences, explain how the work divides into tasks and which tasks depend on another task’s output. Use those details to show why the pattern fits.</li>
+<li><strong>Agent roles:</strong> List each agent role with a one-sentence responsibility, what it receives as input, and what it passes as output.</li>
+<li><strong>Failure modes:</strong> Identify at least two coordination failure modes specific to your workflow, named using the MAST taxonomy. For each, describe at least one structural mitigation (a change to routing logic, state schema design, or termination conditions). If you also propose a prompt-level fix, explain why it is not sufficient on its own.</li>
+</ul>
+<p>Optional: Feel free to mention anything surprising or unexpected about the multi-agent systems you built in the lab/hands-on.</p>
+<h3 id="part-b-peer-response">Part B: Peer Response</h3>
+<p>Reply to at least one classmate's post with substantive feedback to their proposal. Consider: does their mitigation strategy actually prevent the failure they described, or does a structural gap remain? Would a different agent division or coordination pattern serve their workflow better, and why?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th align="left">DISCUSSION SUBMISSION</th></tr></thead><tbody><tr><td align="left">* Forum post: MAS Architecture Outline. Post directly in LMS Discussion Forum - no file attachment needed for the post itself.</td></tr><tr><td align="left">* Forum reply: substantive critique of one classmate's outline - failure mode gap or alternative architecture argument.</td></tr></tbody></table>
+<hr>
+<p>Created: 05/14/2026 (C. Lizárraga) <br>
+Updated: 10/14/2026 (M. Yung)</p><nav class="turn" aria-label="Previous and next pages"><a href="module-4-2-addendum.html">← Reading guides</a><a href="module-5-overview.html">Overview →</a></nav>
+<a href="https://github.com/UA-AI2S/AI-Automation-and-Agents-v3/wiki/Module-4%3A-Activities">View this lesson on the wiki</a></article></main></html>
